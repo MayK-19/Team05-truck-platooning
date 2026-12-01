@@ -1,4 +1,4 @@
-# Communication between trucks (DPS Task 1)
+# Communication between trucks
 
 ## What does a truck need to know?
 
