@@ -1,4 +1,4 @@
-# Concurrency, synchronization and performance (DPS Task 3)
+# Concurrency, synchronization and performance
 
 ## Idea: logic first, threads second
 
