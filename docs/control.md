@@ -1,4 +1,4 @@
-# Distance control (DPS Task 2)
+# Distance control
 
 Code: [src/platoon.h](../src/platoon.h). State machine: [communication.md](communication.md#truck-state-machine).
 
