@@ -1,4 +1,4 @@
-# System models (ESE Tasks 1 and 2)
+# System models
 
 First versions, drawn with Mermaid so they can be viewed and reviewed on GitHub. To be redrawn in a SysML tool.
 Sequence diagrams and the state machine are in [communication.md](communication.md).
