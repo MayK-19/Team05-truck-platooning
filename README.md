@@ -44,11 +44,11 @@ gcc -Wall -O2 -fopenmp platoon_openmp.c -o platoon_openmp
 
 | Member | Area |
 |---|---|
-| M1 (name) | Communication |
-| M2 (name) | Distance control |
-| M3 (name) | Pthreads, synchronization, timing |
-| M4 (name) | OpenMP, performance, testing |
-| M5 (name) | Requirements, models, safety (ESE) |
+| Devashish Despande | Communication |
+| Deepa Halapeti | Distance control |
+| Prasad Hule | Pthreads, synchronization, timing |
+| Mayuresh Kumbhar | OpenMP, performance, testing |
+| Daniel Rfaiee | Requirements, models, safety (ESE) |
 
 ## How we work on GitHub
 
@@ -64,18 +64,18 @@ Order of work: requirements → design and models → code → tests.
 
 | Issue | Task | Done when | Req. | Owner / Reviewer | Priority | Needs | Status |
 |---|---|---|---|---|---|---|---|
-| #1 | Write requirements | Each has an ID and a check method | all | M5 / M1 | High | - | Review |
-| #2 | Use case, block, activity diagrams | Diagrams show on GitHub | R1, R2 | M5 / M1 | High | #1 | Review |
-| #3 | Communication design | Data, state machine, sequence diagram | R5-R7 | M1 / M2 | High | #1 | Review |
-| #4 | Distance control design | Formula and assumptions written | R3, R4, R9 | M2 / M3 | High | #1 | Review |
-| #5 | Pthreads simulation | Runs with 3 trucks and stops cleanly | R10 | M3 / M4 | High | #3, #4 | Review |
-| #6 | OpenMP speed test | Same result with 1, 2, 4, 8 threads | R11 | M4 / M5 | Medium | #4 | Review |
-| #7 | Detect lost messages | Follower switches to radar after 300 ms, tested | R7 | M1 / M2 | High | #3, #5 | In progress |
-| #8 | Test cases | One test each for R3-R7 | R3-R7 | M4 / M5 | High | #5 | To do |
-| #9 | Timing analysis | Execution times measured, RMS check | - | M3 / M4 | Medium | #5 | To do |
-| #10 | Fault tree and parametric diagram | 2 fault trees, 1 parametric diagram | R4, R12 | M5 / M1 | Medium | #2 | To do |
-| #11 | Stability check | 5 trucks, distance error does not grow | R13 | M2 / M3 | High | #5 | To do |
-| #12 | Join, leave, emergency | Works in the simulation | R8, R14 | M1 / M2 | Medium | #7 | To do |
+| #1 | Write requirements | Each has an ID and a check method | all | Daniel Rfaiee / Devashish Despande | High | - | Review |
+| #2 | Use case, block, activity diagrams | Diagrams show on GitHub | R1, R2 | Daniel Rfaiee / Devashish Despande | High | #1 | Review |
+| #3 | Communication design | Data, state machine, sequence diagram | R5-R7 | Devashish Despande / Deepa Halapeti | High | #1 | Review |
+| #4 | Distance control design | Formula and assumptions written | R3, R4, R9 | Deepa Halapeti / Prasad Hule | High | #1 | Review |
+| #5 | Pthreads simulation | Runs with 3 trucks and stops cleanly | R10 | Prasad Hule / Mayuresh Kumbhar | High | #3, #4 | Review |
+| #6 | OpenMP speed test | Same result with 1, 2, 4, 8 threads | R11 | Mayuresh Kumbhar / Daniel Rfaiee | Medium | #4 | Review |
+| #7 | Detect lost messages | Follower switches to radar after 300 ms, tested | R7 | Devashish Despande / Deepa Halapeti | High | #3, #5 | In progress |
+| #8 | Test cases | One test each for R3-R7 | R3-R7 | Mayuresh Kumbhar / Daniel Rfaiee | High | #5 | To do |
+| #9 | Timing analysis | Execution times measured, RMS check | - | Prasad Hule / Mayuresh Kumbhar | Medium | #5 | To do |
+| #10 | Fault tree and parametric diagram | 2 fault trees, 1 parametric diagram | R4, R12 | Daniel Rfaiee / Devashish Despande | Medium | #2 | To do |
+| #11 | Stability check | 5 trucks, distance error does not grow | R13 | Deepa Halapeti / Prasad Hule | High | #5 | To do |
+| #12 | Join, leave, emergency | Works in the simulation | R8, R14 | Devashish Despande / Deepa Halapeti | Medium | #7 | To do |
 
 ## Next sprint
 
@@ -92,8 +92,3 @@ Order of work: requirements → design and models → code → tests.
 | Threads in one program are not a real distributed system | Later: one process per truck with network messages |
 | Values (300 ms, control gains) are first guesses | Test them in the simulation |
 | The ESE-only member needs input from the others | Short meeting before each work step |
-
-**Questions for the lecturers**
-1. Is a documented or virtual (Tinkercad) hardware mapping enough?
-2. Is simulation enough to show stability?
-3. Is a simulated wireless link inside one program acceptable?
