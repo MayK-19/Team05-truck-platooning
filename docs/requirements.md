@@ -21,4 +21,3 @@ Values are first proposals and can change after testing.
 
 **In scope:** driving forward and braking on a straight road, up to 25 m/s, software simulation.
 
-**Not in scope:** steering, security, replacing a failed leader, real hardware.
