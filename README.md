@@ -50,48 +50,6 @@ You can also start the DDS trucks by hand, each in its own terminal: `./platoon_
 
 What you should see: the trucks drive in CACC (messages + radar), at 4 s the link breaks and the followers switch to ACC (radar only), at 7 s the messages are back and they switch back. The smallest gap stays far above 3 m.
 
-## Why DDS and not MQTT?
-
-Both are "publish and subscribe": a sender writes to a topic, receivers subscribe to the topic. The big difference is **who is in the middle**.
-
-![MQTT versus DDS](docs/diagrams/mqtt_vs_dds.svg)
-
-### Advantages and disadvantages
-
-| | Advantages | Disadvantages |
-|---|---|---|
-| **MQTT** | Very simple, small, quick to learn<br>Runs on very small devices<br>Huge number of tutorials, tools and brokers<br>Works over the internet and through firewalls easily | **Needs a broker.** If the broker or the link to it fails, nobody gets any message (single point of failure)<br>All messages take a detour: sender → broker → receiver<br>Runs over TCP: a lost packet is re-sent and blocks the newer data behind it<br>No way to say "this data must arrive within 300 ms"<br>Message content is not described (just bytes or text)<br>A dead sender is noticed only after a keep-alive timer (often seconds) |
-| **DDS** | **No broker**, the trucks talk directly<br>Automatic discovery, no addresses to configure<br>Many QoS settings: deadline, liveliness, history, reliability, latency budget<br>Runs over UDP: lost data can be skipped, newest data is not blocked<br>Typed messages from an IDL file, so sender and receiver cannot disagree about the format<br>Standard in robotics (ROS 2) and used in vehicles<br>Has a security standard (DDS Security) | Harder to learn, more settings<br>Bigger library than an MQTT client<br>Fewer beginner tutorials<br>Automatic discovery often uses multicast, which can be blocked in some networks (for example Wi-Fi or WSL)<br>Needs a build step for the IDL file |
-
-### Comparison for our platoon
-
-| Question | MQTT | DDS | Why it matters for platooning |
-|---|---|---|---|
-| Central server? | Yes, the broker | No | A truck platoon on a road cannot depend on one server that can fail |
-| Path of a message | sender → broker → receiver | sender → receiver | Less delay, and less that can break |
-| Transport | TCP | UDP (RTPS) | We want the newest data, not old data that is re-sent |
-| Detect missing data | only by own timer | built in: **Deadline** and **Liveliness** QoS | This is our 300 ms rule (R7) |
-| Old data | Retained message or queue may deliver old values | **History keep-last 1**: only the newest value | An old brake command is dangerous |
-| Lost message | QoS 1 or 2 re-sends it (more delay) | best effort: skip it, the next comes in 100 ms | In control, late data is worse than missing data |
-| Message format | free text or bytes | typed (IDL) | Fewer mistakes between sender and receiver |
-| Many receivers | each through the broker | one write, DDS delivers to all | Leader data goes to all followers |
-| Security | TLS and passwords on the broker | DDS Security (authentication, encryption, access control) | Out of scope for now |
-| Effort | low | medium | The price of DDS: more to learn |
-
-### What this means for safety
-
-- **No single point of failure.** If one truck fails, the other trucks still talk to each other.
-- **Failure is detected, not guessed.** DDS has settings to say "I expect new data every 100 ms" (Deadline) and "tell me if the sender is gone" (Liveliness). That is the safety rule R7 as a setting. Today we count the missed cycles ourselves in `link_update()`. Using the DDS deadline instead is a planned improvement.
-- **Newest data wins.** Keep-last-1 and best-effort mean a follower never acts on a queue of old messages.
-- **The fallback does not depend on the network.** In any case the follower switches to radar-only (ACC) when messages stop. DDS makes the detection simple, but the safe behaviour is our own control logic.
-
-### What we do NOT claim
-
-- Neither DDS nor MQTT is a safety-certified protocol by itself. The safety comes from our design (timeout, fallback, bigger distance).
-- We did not measure the delay of MQTT in this project. The advantages above come from how the two protocols work, not from our own measurement. Our simulation runs on one PC, so it does not show real wireless delay.
-- Real V2V platooning on the road uses special vehicle radio standards (for example ITS-G5 or C-V2X). DDS here is the software layer in our prototype.
-- MQTT would still be the better choice for sending slow data (for example truck status) to a cloud server. It does not have to be either-or in a full system.
-
 ## Status (Sprint 1)
 
 | Done (first version) | Ongoing | Planned |
@@ -165,3 +123,45 @@ Order of work: requirements → design and models → code → tests.
 1. Is a documented or virtual (Tinkercad) hardware mapping enough?
 2. Is simulation enough to show stability?
 3. Is DDS between programs on one PC (no real wireless link) acceptable?
+
+## Why DDS and not MQTT?
+
+Both are "publish and subscribe": a sender writes to a topic, receivers subscribe to the topic. The big difference is **who is in the middle**.
+
+![MQTT versus DDS](docs/diagrams/mqtt_vs_dds.svg)
+
+### Advantages and disadvantages
+
+| | Advantages | Disadvantages |
+|---|---|---|
+| **MQTT** | Very simple, small, quick to learn<br>Runs on very small devices<br>Huge number of tutorials, tools and brokers<br>Works over the internet and through firewalls easily | **Needs a broker.** If the broker or the link to it fails, nobody gets any message (single point of failure)<br>All messages take a detour: sender → broker → receiver<br>Runs over TCP: a lost packet is re-sent and blocks the newer data behind it<br>No way to say "this data must arrive within 300 ms"<br>Message content is not described (just bytes or text)<br>A dead sender is noticed only after a keep-alive timer (often seconds) |
+| **DDS** | **No broker**, the trucks talk directly<br>Automatic discovery, no addresses to configure<br>Many QoS settings: deadline, liveliness, history, reliability, latency budget<br>Runs over UDP: lost data can be skipped, newest data is not blocked<br>Typed messages from an IDL file, so sender and receiver cannot disagree about the format<br>Standard in robotics (ROS 2) and used in vehicles<br>Has a security standard (DDS Security) | Harder to learn, more settings<br>Bigger library than an MQTT client<br>Fewer beginner tutorials<br>Automatic discovery often uses multicast, which can be blocked in some networks (for example Wi-Fi or WSL)<br>Needs a build step for the IDL file |
+
+### Comparison for our platoon
+
+| Question | MQTT | DDS | Why it matters for platooning |
+|---|---|---|---|
+| Central server? | Yes, the broker | No | A truck platoon on a road cannot depend on one server that can fail |
+| Path of a message | sender → broker → receiver | sender → receiver | Less delay, and less that can break |
+| Transport | TCP | UDP (RTPS) | We want the newest data, not old data that is re-sent |
+| Detect missing data | only by own timer | built in: **Deadline** and **Liveliness** QoS | This is our 300 ms rule (R7) |
+| Old data | Retained message or queue may deliver old values | **History keep-last 1**: only the newest value | An old brake command is dangerous |
+| Lost message | QoS 1 or 2 re-sends it (more delay) | best effort: skip it, the next comes in 100 ms | In control, late data is worse than missing data |
+| Message format | free text or bytes | typed (IDL) | Fewer mistakes between sender and receiver |
+| Many receivers | each through the broker | one write, DDS delivers to all | Leader data goes to all followers |
+| Security | TLS and passwords on the broker | DDS Security (authentication, encryption, access control) | Out of scope for now |
+| Effort | low | medium | The price of DDS: more to learn |
+
+### What this means for safety
+
+- **No single point of failure.** If one truck fails, the other trucks still talk to each other.
+- **Failure is detected, not guessed.** DDS has settings to say "I expect new data every 100 ms" (Deadline) and "tell me if the sender is gone" (Liveliness). That is the safety rule R7 as a setting. Today we count the missed cycles ourselves in `link_update()`. Using the DDS deadline instead is a planned improvement.
+- **Newest data wins.** Keep-last-1 and best-effort mean a follower never acts on a queue of old messages.
+- **The fallback does not depend on the network.** In any case the follower switches to radar-only (ACC) when messages stop. DDS makes the detection simple, but the safe behaviour is our own control logic.
+
+### What we do NOT claim
+
+- Neither DDS nor MQTT is a safety-certified protocol by itself. The safety comes from our design (timeout, fallback, bigger distance).
+- We did not measure the delay of MQTT in this project. The advantages above come from how the two protocols work, not from our own measurement. Our simulation runs on one PC, so it does not show real wireless delay.
+- Real V2V platooning on the road uses special vehicle radio standards (for example ITS-G5 or C-V2X). DDS here is the software layer in our prototype.
+- MQTT would still be the better choice for sending slow data (for example truck status) to a cloud server. It does not have to be either-or in a full system.
