@@ -1,0 +1,145 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850" role="img" font-family="Helvetica, Arial, sans-serif" aria-labelledby="title desc">
+  <title id="title">act - emergency braking: follower response</title>
+  <desc id="desc">Existing DDS cycle plus the marked, planned R14 emergency branch. Current SafeStop takes priority; the emergency message is not implemented yet.</desc>
+  <rect width="1200" height="850" fill="white" />
+  <text x="48" y="42" fill="#222222" font-size="25" text-anchor="start">
+    <tspan x="48" y="42.0">act - emergency braking: follower response</tspan>
+  </text>
+  <text x="48" y="72" fill="#222222" font-size="14" text-anchor="start">
+    <tspan x="48" y="72.0">Existing DDS cycle plus the marked, planned R14 emergency branch. Current SafeStop takes priority; the emergency message is not implemented yet.</tspan>
+  </text>
+  <polyline points="503.0,116 502.5,130" fill="none" stroke="#666666" stroke-width="1.8" stroke-linejoin="round" />
+  <polygon points="502.5,130 498.87704943764606,121.76141825174143 506.7014405964658,122.04086079312785" fill="#666666" />
+  <polyline points="502.5,180 502.5,196" fill="none" stroke="#666666" stroke-width="1.8" stroke-linejoin="round" />
+  <polygon points="502.5,196 498.5853101929989,187.8959760788259 506.4146898070011,187.8959760788259" fill="#666666" />
+  <polyline points="502.5,239 502.5,255" fill="none" stroke="#666666" stroke-width="1.8" stroke-linejoin="round" />
+  <polygon points="502.5,255 498.5853101929989,246.8959760788259 506.4146898070011,246.8959760788259" fill="#666666" />
+  <polyline points="502.5,305 502.5,321" fill="none" stroke="#666666" stroke-width="1.8" stroke-linejoin="round" />
+  <polygon points="502.5,321 498.5853101929989,312.8959760788259 506.4146898070011,312.8959760788259" fill="#666666" />
+  <polyline points="502.5,377 503.0,399" fill="none" stroke="#666666" stroke-width="1.8" stroke-linejoin="round" />
+  <polygon points="503.0,399 498.90218601425386,390.9870155036826 506.72954436073456,390.80912099580803" fill="#666666" />
+  <polyline points="503.0,676 502.5,690" fill="none" stroke="#666666" stroke-width="1.8" stroke-linejoin="round" />
+  <polygon points="502.5,690 498.87704943764606,681.7614182517415 506.7014405964658,682.0408607931279" fill="#666666" />
+  <polyline points="502.5,728 503.0,739" fill="none" stroke="#666666" stroke-width="1.8" stroke-linejoin="round" />
+  <polygon points="503.0,739 498.7213632678347,731.0820919609934 506.5426671915867,730.7265781462773" fill="#666666" />
+  <polyline points="503.0,761 502.5,772" fill="none" stroke="#666666" stroke-width="1.8" stroke-linejoin="round" />
+  <polygon points="502.5,772 498.9573328084133,763.7265781462773 506.7786367321653,764.0820919609934" fill="#666666" />
+  <polyline points="502.5,814 503.0,824" fill="none" stroke="#666666" stroke-width="1.8" stroke-linejoin="round" />
+  <polygon points="503.0,824 498.6854987569967,816.1015774344415 506.5051099584438,815.7105968743692" fill="#666666" />
+  <polyline points="503,459 503,486" fill="none" stroke="#666666" stroke-width="1.8" stroke-linejoin="round" />
+  <polygon points="503,486 499.0853101929989,477.8959760788259 506.9146898070011,477.8959760788259" fill="#666666" />
+  <rect x="489.992" y="452.5" width="26.016" height="17" fill="white" />
+  <text x="503.0" y="465.5" fill="#222222" font-size="12" text-anchor="middle">
+    <tspan x="503.0" y="465.5">[no]</tspan>
+  </text>
+  <polyline points="558,429 820,429" fill="none" stroke="#666666" stroke-width="1.8" stroke-linejoin="round" />
+  <polygon points="820,429 811.8959760788259,432.9146898070011 811.8959760788259,425.0853101929989" fill="#666666" />
+  <rect x="673.328" y="409.0" width="31.344" height="17" fill="white" />
+  <text x="689.0" y="422.0" fill="#222222" font-size="12" text-anchor="middle">
+    <tspan x="689.0" y="422.0">[yes]</tspan>
+  </text>
+  <polyline points="1100,429 1150,429 1150,750 520,750" fill="none" stroke="#666666" stroke-width="1.8" stroke-linejoin="round" />
+  <polygon points="520,750 528.1040239211741,746.0853101929989 528.1040239211741,753.9146898070011" fill="#666666" />
+  <polyline points="440,516 232,516 232,578" fill="none" stroke="#666666" stroke-width="1.8" stroke-linejoin="round" />
+  <polygon points="232,578 228.08531019299892,569.8959760788259 235.91468980700108,569.8959760788259" fill="#666666" />
+  <rect x="322.992" y="496.0" width="26.016" height="17" fill="white" />
+  <text x="336.0" y="509.0" fill="#222222" font-size="12" text-anchor="middle">
+    <tspan x="336.0" y="509.0">[no]</tspan>
+  </text>
+  <polyline points="566,516 762,516 762,578" fill="none" stroke="#666666" stroke-width="1.8" stroke-linejoin="round" />
+  <polygon points="762,578 758.0853101929989,569.8959760788259 765.9146898070011,569.8959760788259" fill="#666666" />
+  <rect x="648.328" y="496.0" width="31.344" height="17" fill="white" />
+  <text x="664.0" y="509.0" fill="#222222" font-size="12" text-anchor="middle">
+    <tspan x="664.0" y="509.0">[yes]</tspan>
+  </text>
+  <polyline points="232,628 232,663 486,663" fill="none" stroke="#666666" stroke-width="1.8" stroke-linejoin="round" />
+  <polygon points="486,663 477.8959760788259,666.9146898070011 477.8959760788259,659.0853101929989" fill="#666666" />
+  <polyline points="762,628 762,663 520,663" fill="none" stroke="#666666" stroke-width="1.8" stroke-linejoin="round" />
+  <polygon points="520,663 528.1040239211741,659.0853101929989 528.1040239211741,666.9146898070011" fill="#666666" />
+  <circle cx="503.0" cy="106.0" r="10.0" fill="#222222" />
+  <rect x="335" y="130" width="335" height="50" rx="7" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.8" />
+  <text x="502.5" y="151.92000000000002" fill="#222222" font-size="14" text-anchor="middle">
+    <tspan x="502.5" y="151.92000000000002">Take WirelessMsg; require valid_data,</tspan>
+    <tspan x="502.5" y="168.3">truck_id = id - 1 and a higher seq</tspan>
+  </text>
+  <rect x="335" y="196" width="335" height="43" rx="7" fill="#d5e8d4" stroke="#82b366" stroke-width="1.8" />
+  <text x="502.5" y="214.42000000000002" fill="#222222" font-size="14" text-anchor="middle">
+    <tspan x="502.5" y="214.42000000000002">connected = link_update(link, front_seq)</tspan>
+    <tspan x="502.5" y="230.8">Three missed cycles -&gt; ACC</tspan>
+  </text>
+  <rect x="335" y="255" width="335" height="50" rx="7" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.8" />
+  <text x="502.5" y="276.92" fill="#222222" font-size="14" text-anchor="middle">
+    <tspan x="502.5" y="276.92">Take RoadState from id - 1;</tspan>
+    <tspan x="502.5" y="293.3">update front.position / front.speed</tspan>
+  </text>
+  <rect x="335" y="321" width="335" height="56" rx="7" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.8" />
+  <text x="502.5" y="345.92" fill="#222222" font-size="14" text-anchor="middle">
+    <tspan x="502.5" y="345.92">Update radar_missed from got_radar;</tspan>
+    <tspan x="502.5" y="362.3">if &gt;= 3: safe_stop = 1 (latched)</tspan>
+  </text>
+  <polygon points="503.0,399 558,429.0 503.0,459 448,429.0" fill="#fff2cc" stroke="#d6b656" stroke-width="1.8" />
+  <text x="503.0" y="425.92" fill="#222222" font-size="14" text-anchor="middle">
+    <tspan x="503.0" y="425.92">safe_stop</tspan>
+    <tspan x="503.0" y="442.3">== 1?</tspan>
+  </text>
+  <rect x="820" y="401" width="280" height="56" rx="7" fill="#f8cecc" stroke="#b85450" stroke-width="1.8" />
+  <text x="960.0" y="425.92" fill="#222222" font-size="14" text-anchor="middle">
+    <tspan x="960.0" y="425.92">Set accel = MAX_BRAKE (-6 m/s²)</tspan>
+    <tspan x="960.0" y="442.3">Current DDS SafeStop behaviour</tspan>
+  </text>
+  <polygon points="503.0,486 566,516.0 503.0,546 440,516.0" fill="#fff2cc" stroke="#d6b656" stroke-width="1.8" />
+  <text x="503.0" y="513.14" fill="#222222" font-size="13" text-anchor="middle">
+    <tspan x="503.0" y="513.14">Emergency?</tspan>
+    <tspan x="503.0" y="528.35">(planned)</tspan>
+  </text>
+  <rect x="65" y="578" width="335" height="50" rx="7" fill="#d5e8d4" stroke="#82b366" stroke-width="1.8" />
+  <text x="232.5" y="599.92" fill="#222222" font-size="14" text-anchor="middle">
+    <tspan x="232.5" y="599.92">Controller: normal following demand</tspan>
+    <tspan x="232.5" y="616.3">CACC / ACC according to connected</tspan>
+  </text>
+  <rect x="595" y="578" width="335" height="50" rx="7" fill="#fff2cc" stroke="#d6b656" stroke-width="1.8" />
+  <text x="762.5" y="599.92" fill="#222222" font-size="14" text-anchor="middle">
+    <tspan x="762.5" y="599.92">EmergencyHandler: braking demand</tspan>
+    <tspan x="762.5" y="616.3">EmergencyBrake event (planned)</tspan>
+  </text>
+  <polygon points="503.0,650 520,663.0 503.0,676 486,663.0" fill="#fff2cc" stroke="#d6b656" stroke-width="1.8" />
+  <rect x="335" y="690" width="335" height="38" rx="7" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.8" />
+  <text x="502.5" y="714.1099999999999" fill="#222222" font-size="14" text-anchor="middle">
+    <tspan x="502.5" y="714.1099999999999">Bound demand to [-6, +2] m/s²</tspan>
+  </text>
+  <polygon points="503.0,739 520,750.0 503.0,761 486,750.0" fill="#fff2cc" stroke="#d6b656" stroke-width="1.8" />
+  <rect x="335" y="772" width="335" height="42" rx="7" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.8" />
+  <text x="502.5" y="789.92" fill="#222222" font-size="14" text-anchor="middle">
+    <tspan x="502.5" y="789.92">move_truck(); publish RoadState;</tspan>
+    <tspan x="502.5" y="806.3">WirelessMsg only when link enabled</tspan>
+  </text>
+  <circle cx="503.0" cy="836.0" r="12.0" fill="#222222" />
+  <circle cx="503.0" cy="836.0" r="9.0" fill="white" />
+  <circle cx="503.0" cy="836.0" r="6.0" fill="#222222" />
+  <text x="48" y="157.97000000000003" fill="#222222" font-size="14" text-anchor="start">
+    <tspan x="48" y="157.97000000000003">Driving loop only.</tspan>
+    <tspan x="48" y="174.35000000000002">DDS startup/discovery is separate.</tspan>
+    <tspan x="48" y="190.73000000000002" />
+    <tspan x="48" y="207.11">WirelessMsg loss alone: ACC.</tspan>
+    <tspan x="48" y="223.49">RoadState loss: latched SafeStop.</tspan>
+    <tspan x="48" y="239.87">Both use local cycle counters,</tspan>
+    <tspan x="48" y="256.25">not DDS Deadline callbacks.</tspan>
+  </text>
+  <text x="798" y="155.09000000000003" fill="#222222" font-size="14" text-anchor="start">
+    <tspan x="798" y="155.09000000000003">PLANNED (R14): EmergencyBrake is not</tspan>
+    <tspan x="798" y="171.47000000000003">in the IDL or executable logic yet.</tspan>
+    <tspan x="798" y="187.85000000000002">Define its read/validation, accepted</tspan>
+    <tspan x="798" y="204.23000000000002">sources, braking profile and reset rule.</tspan>
+    <tspan x="798" y="220.61">Until then, the current path goes</tspan>
+    <tspan x="798" y="236.99">from safe_stop = 0 to normal control.</tspan>
+    <tspan x="798" y="253.37000000000003" />
+    <tspan x="798" y="269.75">A normal WirelessMsg must not clear</tspan>
+    <tspan x="798" y="286.13">the latched safe_stop flag.</tspan>
+  </text>
+  <text x="798" y="699.035" fill="#222222" font-size="13" text-anchor="start">
+    <tspan x="798" y="699.035">KEEP_LAST(1) is not an age guarantee.</tspan>
+    <tspan x="798" y="714.245">RoadState has no seq/timestamp.</tspan>
+    <tspan x="798" y="729.4549999999999">SafeStop has no recovery reset in code.</tspan>
+  </text>
+</svg>

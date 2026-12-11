@@ -1,0 +1,98 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="bdd" name="bdd - follower analysis architecture">
+    <mxGraphModel dx="1200" dy="850" grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1200" pageHeight="850" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="bdd - follower analysis architecture" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=26;fontColor=#222222;strokeColor=#6c8ebf;fillColor=#dae8fc;strokeWidth=2;shape=rectangle;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="48" y="20" width="1120" height="33" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Twelve logical responsibilities, aligned with the current DDS prototype. This is an analysis decomposition, not a claim that twelve separate code modules exist." style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=14;fontColor=#222222;strokeColor=#6c8ebf;fillColor=#dae8fc;strokeWidth=2;shape=rectangle;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="48" y="57" width="1120" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="root" value="«block»&lt;br&gt;FollowerTruckPlatooningSystem&lt;br&gt;&lt;br&gt;parts: B01-B12&lt;br&gt;Each part has multiplicity [1].&lt;br&gt;&lt;br&gt;One system instance per follower.&lt;br&gt;Leader authority is external." style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=18;fontColor=#222222;strokeColor=#6c8ebf;fillColor=#dae8fc;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="65" y="302" width="305" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="B01" value="«block» B01 RadioInterface&lt;br&gt;Exchange WirelessMsg; membership and emergency data are planned." style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#222222;strokeColor=#6c8ebf;fillColor=#dae8fc;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="620" y="102" width="545" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="B02" value="«block» B02 Radar&lt;br&gt;Provide front gap/speed through a simulated sensor interface." style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#222222;strokeColor=#6c8ebf;fillColor=#dae8fc;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="620" y="156" width="545" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="B03" value="«block» B03 SpeedSensor&lt;br&gt;Provide the truck&amp;#x27;s own speed for gap and control calculations." style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#222222;strokeColor=#6c8ebf;fillColor=#dae8fc;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="620" y="210" width="545" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="B04" value="«block» B04 MessageMonitor&lt;br&gt;Check peer ID, newer seq and missed WirelessMsg cycles." style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#222222;strokeColor=#6c8ebf;fillColor=#dae8fc;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="620" y="264" width="545" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="B05" value="«block» B05 ModeManager&lt;br&gt;Select CACC/ACC; SafeStop takes priority when latched." style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#222222;strokeColor=#82b366;fillColor=#d5e8d4;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="620" y="318" width="545" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="B06" value="«block» B06 GapPolicy&lt;br&gt;Compute target gap from speed and operating mode." style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#222222;strokeColor=#82b366;fillColor=#d5e8d4;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="620" y="372" width="545" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="B07" value="«block» B07 Controller&lt;br&gt;Calculate normal longitudinal acceleration demand." style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#222222;strokeColor=#82b366;fillColor=#d5e8d4;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="620" y="426" width="545" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="B08" value="«block» B08 AccelerationLimiter&lt;br&gt;Bound normal and future emergency control demand." style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#222222;strokeColor=#6c8ebf;fillColor=#dae8fc;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="620" y="480" width="545" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="B09" value="«block» B09 MotorAndBrakes&lt;br&gt;Apply longitudinal demand to the vehicle motion model." style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#222222;strokeColor=#6c8ebf;fillColor=#dae8fc;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="620" y="534" width="545" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="B10" value="«block» B10 MembershipManager&lt;br&gt;Request leader permission to join/leave; track own membership." style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#222222;strokeColor=#d6b656;fillColor=#fff2cc;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="620" y="588" width="545" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="B11" value="«block» B11 EmergencyHandler&lt;br&gt;Coordinate emergency events and select braking response." style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#222222;strokeColor=#d6b656;fillColor=#fff2cc;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="620" y="642" width="545" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="B12" value="«block» B12 SafetySupervisor&lt;br&gt;Count missing RoadState cycles and latch SafeStop." style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#222222;strokeColor=#b85450;fillColor=#f8cecc;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="620" y="696" width="545" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" value="Filled diamonds: composition (whole-part).&lt;br&gt;BEST_EFFORT + KEEP_LAST(1) are in code (R15).&lt;br&gt;DDS Deadline / Liveliness remain planned.&lt;br&gt;These links are not verification results." style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=15;fontColor=#222222;strokeColor=#6c8ebf;fillColor=#dae8fc;strokeWidth=2;shape=rectangle;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="55" y="687" width="500" height="118" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="Original roles retained: Radio, Radar, Speed sensor, Controller, Motor and brakes. Additional responsibilities are separated explicitly." style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=14;fontColor=#222222;strokeColor=#6c8ebf;fillColor=#dae8fc;strokeWidth=2;shape=rectangle;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="620" y="771" width="545" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" value="" style="html=1;rounded=0;strokeColor=#666666;fontSize=13;fontColor=#222222;labelBackgroundColor=#ffffff;exitX=1.0;exitY=0.08181818181818182;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;endArrow=none;startArrow=diamond;startFill=1;" edge="1" parent="1" source="root" target="B01">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="" style="html=1;rounded=0;strokeColor=#666666;fontSize=13;fontColor=#222222;labelBackgroundColor=#ffffff;exitX=1.0;exitY=0.15454545454545454;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;endArrow=none;startArrow=diamond;startFill=1;" edge="1" parent="1" source="root" target="B02">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="" style="html=1;rounded=0;strokeColor=#666666;fontSize=13;fontColor=#222222;labelBackgroundColor=#ffffff;exitX=1.0;exitY=0.22727272727272727;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;endArrow=none;startArrow=diamond;startFill=1;" edge="1" parent="1" source="root" target="B03">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="" style="html=1;rounded=0;strokeColor=#666666;fontSize=13;fontColor=#222222;labelBackgroundColor=#ffffff;exitX=1.0;exitY=0.3;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;endArrow=none;startArrow=diamond;startFill=1;" edge="1" parent="1" source="root" target="B04">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="" style="html=1;rounded=0;strokeColor=#666666;fontSize=13;fontColor=#222222;labelBackgroundColor=#ffffff;exitX=1.0;exitY=0.37272727272727274;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;endArrow=none;startArrow=diamond;startFill=1;" edge="1" parent="1" source="root" target="B05">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="" style="html=1;rounded=0;strokeColor=#666666;fontSize=13;fontColor=#222222;labelBackgroundColor=#ffffff;exitX=1.0;exitY=0.44545454545454544;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;endArrow=none;startArrow=diamond;startFill=1;" edge="1" parent="1" source="root" target="B06">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="" style="html=1;rounded=0;strokeColor=#666666;fontSize=13;fontColor=#222222;labelBackgroundColor=#ffffff;exitX=1.0;exitY=0.5181818181818182;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;endArrow=none;startArrow=diamond;startFill=1;" edge="1" parent="1" source="root" target="B07">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="" style="html=1;rounded=0;strokeColor=#666666;fontSize=13;fontColor=#222222;labelBackgroundColor=#ffffff;exitX=1.0;exitY=0.5909090909090909;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;endArrow=none;startArrow=diamond;startFill=1;" edge="1" parent="1" source="root" target="B08">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="" style="html=1;rounded=0;strokeColor=#666666;fontSize=13;fontColor=#222222;labelBackgroundColor=#ffffff;exitX=1.0;exitY=0.6636363636363637;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;endArrow=none;startArrow=diamond;startFill=1;" edge="1" parent="1" source="root" target="B09">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" value="" style="html=1;rounded=0;strokeColor=#666666;fontSize=13;fontColor=#222222;labelBackgroundColor=#ffffff;exitX=1.0;exitY=0.7363636363636363;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;endArrow=none;startArrow=diamond;startFill=1;" edge="1" parent="1" source="root" target="B10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="" style="html=1;rounded=0;strokeColor=#666666;fontSize=13;fontColor=#222222;labelBackgroundColor=#ffffff;exitX=1.0;exitY=0.8090909090909091;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;endArrow=none;startArrow=diamond;startFill=1;" edge="1" parent="1" source="root" target="B11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" value="" style="html=1;rounded=0;strokeColor=#666666;fontSize=13;fontColor=#222222;labelBackgroundColor=#ffffff;exitX=1.0;exitY=0.8818181818181818;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;endArrow=none;startArrow=diamond;startFill=1;" edge="1" parent="1" source="root" target="B12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
