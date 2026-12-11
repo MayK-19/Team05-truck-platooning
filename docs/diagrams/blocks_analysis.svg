@@ -1,0 +1,117 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850" role="img" font-family="Helvetica, Arial, sans-serif" aria-labelledby="title desc">
+  <title id="title">bdd - follower analysis architecture</title>
+  <desc id="desc">Twelve logical responsibilities, aligned with the current DDS prototype. This is an analysis decomposition, not a claim that twelve separate code modules exist.</desc>
+  <rect width="1200" height="850" fill="white" />
+  <text x="48" y="42" fill="#222222" font-size="25" text-anchor="start">
+    <tspan x="48" y="42.0">bdd - follower analysis architecture</tspan>
+  </text>
+  <text x="48" y="72" fill="#222222" font-size="14" text-anchor="start">
+    <tspan x="48" y="72.0">Twelve logical responsibilities, aligned with the current DDS prototype. This is an analysis decomposition, not a claim that twelve separate code modules exist.</tspan>
+  </text>
+  <polyline points="370,320 620,125" fill="none" stroke="#666666" stroke-width="1.8" stroke-linejoin="round" />
+  <polygon points="370,320 377.97964333690004,318.84878663321405 381.03903228424906,311.3895548182857 373.059388947349,312.5407681850717" fill="#222222" />
+  <polyline points="370,336 620,179" fill="none" stroke="#666666" stroke-width="1.8" stroke-linejoin="round" />
+  <polygon points="370,336 378.05528009667484,335.6646456141418 381.85596313640116,328.55445515034006 373.80068303972627,328.8898095361983" fill="#222222" />
+  <polyline points="370,352 620,233" fill="none" stroke="#666666" stroke-width="1.8" stroke-linejoin="round" />
+  <polygon points="370,352 378.03966439259,352.6031554148978 382.6409817493553,345.98289268730684 374.6013173567653,345.37973727240905" fill="#222222" />
+  <polyline points="370,368 620,287" fill="none" stroke="#666666" stroke-width="1.8" stroke-linejoin="round" />
+  <polygon points="370,368 377.892095297489,369.64767466914793 383.3183864711724,363.6848427833401 375.4262911736834,362.03716811419224" fill="#222222" />
+  <polyline points="370,384 620,341" fill="none" stroke="#666666" stroke-width="1.8" stroke-linejoin="round" />
+  <polygon points="370,384 377.57674170551076,386.75553717593755 383.79739644603933,381.6268478112812 376.2206547405286,378.87131063534366" fill="#222222" />
+  <polyline points="370,400 620,395" fill="none" stroke="#666666" stroke-width="1.8" stroke-linejoin="round" />
+  <polygon points="370,400 377.07858442465846,403.8592282315228 383.9972008397201,399.7200559832056 376.91861641506165,395.8608277516828" fill="#222222" />
+  <polyline points="370,416 620,449" fill="none" stroke="#666666" stroke-width="1.8" stroke-linejoin="round" />
+  <polygon points="370,416 376.41634222481616,420.8816546840227 383.87960308211166,417.83210760683875 377.4632608572955,412.950452922816" fill="#222222" />
+  <polyline points="370,432 620,503" fill="none" stroke="#666666" stroke-width="1.8" stroke-linejoin="round" />
+  <polygon points="370,432 375.6409237215224,437.7602065560157 383.46741679763187,435.82474637052746 377.8264930761095,430.06453981451176" fill="#222222" />
+  <polyline points="370,448 620,557" fill="none" stroke="#666666" stroke-width="1.8" stroke-linejoin="round" />
+  <polygon points="370,448 374.8179729658942,454.464297061546 382.83326132468017,453.5953019375605 378.01528835878594,447.1310048760145" fill="#222222" />
+  <polyline points="370,464 620,611" fill="none" stroke="#666666" stroke-width="1.8" stroke-linejoin="round" />
+  <polygon points="370,464 374.0066821689963,470.99617738458994 382.0683197861334,471.0961720342464 378.06163761713714,464.09999464965654" fill="#222222" />
+  <polyline points="370,480 620,665" fill="none" stroke="#666666" stroke-width="1.8" stroke-linejoin="round" />
+  <polygon points="370,480 373.24752127278055,487.3792686346845 381.2537865888434,488.3278020757441 378.0062653160629,480.9485334410596" fill="#222222" />
+  <polyline points="370,496 620,719" fill="none" stroke="#666666" stroke-width="1.8" stroke-linejoin="round" />
+  <polygon points="370,496 372.56114838715854,503.64463988288236 380.4475750058915,505.31923690525525 377.88642661873297,497.6745970223729" fill="#222222" />
+  <rect x="65" y="302" width="305" height="220" rx="0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.8" />
+  <text x="217.5" y="344.86" fill="#222222" font-size="18" text-anchor="middle">
+    <tspan x="217.5" y="344.86">«block»</tspan>
+    <tspan x="217.5" y="365.92">FollowerTruckPlatooningSystem</tspan>
+    <tspan x="217.5" y="386.98" />
+    <tspan x="217.5" y="408.04">parts: B01-B12</tspan>
+    <tspan x="217.5" y="429.1">Each part has multiplicity [1].</tspan>
+    <tspan x="217.5" y="450.16" />
+    <tspan x="217.5" y="471.22">One system instance per follower.</tspan>
+    <tspan x="217.5" y="492.28">Leader authority is external.</tspan>
+  </text>
+  <rect x="620" y="102" width="545" height="46" rx="0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.8" />
+  <text x="892.5" y="122.14" fill="#222222" font-size="13" text-anchor="middle">
+    <tspan x="892.5" y="122.14">«block» B01 RadioInterface</tspan>
+    <tspan x="892.5" y="137.35">Exchange WirelessMsg; membership and emergency data are planned.</tspan>
+  </text>
+  <rect x="620" y="156" width="545" height="46" rx="0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.8" />
+  <text x="892.5" y="176.14" fill="#222222" font-size="13" text-anchor="middle">
+    <tspan x="892.5" y="176.14">«block» B02 Radar</tspan>
+    <tspan x="892.5" y="191.35">Provide front gap/speed through a simulated sensor interface.</tspan>
+  </text>
+  <rect x="620" y="210" width="545" height="46" rx="0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.8" />
+  <text x="892.5" y="230.14" fill="#222222" font-size="13" text-anchor="middle">
+    <tspan x="892.5" y="230.14">«block» B03 SpeedSensor</tspan>
+    <tspan x="892.5" y="245.35">Provide the truck's own speed for gap and control calculations.</tspan>
+  </text>
+  <rect x="620" y="264" width="545" height="46" rx="0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.8" />
+  <text x="892.5" y="284.14000000000004" fill="#222222" font-size="13" text-anchor="middle">
+    <tspan x="892.5" y="284.14000000000004">«block» B04 MessageMonitor</tspan>
+    <tspan x="892.5" y="299.35">Check peer ID, newer seq and missed WirelessMsg cycles.</tspan>
+  </text>
+  <rect x="620" y="318" width="545" height="46" rx="0" fill="#d5e8d4" stroke="#82b366" stroke-width="1.8" />
+  <text x="892.5" y="338.14000000000004" fill="#222222" font-size="13" text-anchor="middle">
+    <tspan x="892.5" y="338.14000000000004">«block» B05 ModeManager</tspan>
+    <tspan x="892.5" y="353.35">Select CACC/ACC; SafeStop takes priority when latched.</tspan>
+  </text>
+  <rect x="620" y="372" width="545" height="46" rx="0" fill="#d5e8d4" stroke="#82b366" stroke-width="1.8" />
+  <text x="892.5" y="392.14000000000004" fill="#222222" font-size="13" text-anchor="middle">
+    <tspan x="892.5" y="392.14000000000004">«block» B06 GapPolicy</tspan>
+    <tspan x="892.5" y="407.35">Compute target gap from speed and operating mode.</tspan>
+  </text>
+  <rect x="620" y="426" width="545" height="46" rx="0" fill="#d5e8d4" stroke="#82b366" stroke-width="1.8" />
+  <text x="892.5" y="446.14000000000004" fill="#222222" font-size="13" text-anchor="middle">
+    <tspan x="892.5" y="446.14000000000004">«block» B07 Controller</tspan>
+    <tspan x="892.5" y="461.35">Calculate normal longitudinal acceleration demand.</tspan>
+  </text>
+  <rect x="620" y="480" width="545" height="46" rx="0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.8" />
+  <text x="892.5" y="500.14000000000004" fill="#222222" font-size="13" text-anchor="middle">
+    <tspan x="892.5" y="500.14000000000004">«block» B08 AccelerationLimiter</tspan>
+    <tspan x="892.5" y="515.35">Bound normal and future emergency control demand.</tspan>
+  </text>
+  <rect x="620" y="534" width="545" height="46" rx="0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.8" />
+  <text x="892.5" y="554.14" fill="#222222" font-size="13" text-anchor="middle">
+    <tspan x="892.5" y="554.14">«block» B09 MotorAndBrakes</tspan>
+    <tspan x="892.5" y="569.35">Apply longitudinal demand to the vehicle motion model.</tspan>
+  </text>
+  <rect x="620" y="588" width="545" height="46" rx="0" fill="#fff2cc" stroke="#d6b656" stroke-width="1.8" />
+  <text x="892.5" y="608.14" fill="#222222" font-size="13" text-anchor="middle">
+    <tspan x="892.5" y="608.14">«block» B10 MembershipManager</tspan>
+    <tspan x="892.5" y="623.35">Request leader permission to join/leave; track own membership.</tspan>
+  </text>
+  <rect x="620" y="642" width="545" height="46" rx="0" fill="#fff2cc" stroke="#d6b656" stroke-width="1.8" />
+  <text x="892.5" y="662.14" fill="#222222" font-size="13" text-anchor="middle">
+    <tspan x="892.5" y="662.14">«block» B11 EmergencyHandler</tspan>
+    <tspan x="892.5" y="677.35">Coordinate emergency events and select braking response.</tspan>
+  </text>
+  <rect x="620" y="696" width="545" height="46" rx="0" fill="#f8cecc" stroke="#b85450" stroke-width="1.8" />
+  <text x="892.5" y="716.14" fill="#222222" font-size="13" text-anchor="middle">
+    <tspan x="892.5" y="716.14">«block» B12 SafetySupervisor</tspan>
+    <tspan x="892.5" y="731.35">Count missing RoadState cycles and latch SafeStop.</tspan>
+  </text>
+  <text x="63" y="725.15" fill="#222222" font-size="15" text-anchor="start">
+    <tspan x="63" y="725.15">Filled diamonds: composition (whole-part).</tspan>
+    <tspan x="63" y="742.6999999999999">BEST_EFFORT + KEEP_LAST(1) are in code (R15).</tspan>
+    <tspan x="63" y="760.25">DDS Deadline / Liveliness remain planned.</tspan>
+    <tspan x="63" y="777.8">These links are not verification results.</tspan>
+  </text>
+  <text x="628" y="794.92" fill="#222222" font-size="14" text-anchor="start">
+    <tspan x="628" y="794.92">Original roles retained: Radio, Radar, Speed sensor, Controller, Motor and brakes.</tspan>
+    <tspan x="628" y="811.3">Additional responsibilities are separated explicitly.</tspan>
+  </text>
+</svg>
