@@ -1,85 +1,40 @@
-# System models
+# System models (ESE Tasks 1 and 2)
 
-First versions, drawn with Mermaid so they can be viewed and reviewed on GitHub. To be redrawn in a SysML tool.
+First versions. Every diagram is a [draw.io](https://www.drawio.com/) file in [diagrams/](diagrams/) (open the `.drawio` file in draw.io or diagrams.net to edit it). The `.svg` next to it is the picture shown here. To be redrawn in a SysML tool later.
+
 Sequence diagrams and the state machine are in [communication.md](communication.md).
+
+| Diagram | File |
+|---|---|
+| DDS architecture | `diagrams/dds_architecture.drawio` |
+| MQTT versus DDS | `diagrams/mqtt_vs_dds.drawio` |
+| Use cases | `diagrams/use_cases.drawio` |
+| Blocks | `diagrams/blocks.drawio` |
+| Activity: follow the front truck | `diagrams/activity_follow.drawio` |
+| Activity: join | `diagrams/activity_join.drawio` |
+| State machine | `diagrams/state_machine.drawio` |
+| Sequence: lost messages | `diagrams/sequence_lost.drawio` |
+| Sequence: join | `diagrams/sequence_join.drawio` |
+
+**After you change a diagram in draw.io:** use *File → Export as → SVG* and replace the `.svg` file with the same name, so GitHub shows the new picture.
 
 ## Use cases
 
-```mermaid
-flowchart LR
-    Driver((Driver))
-    Follower((Follower truck))
-    subgraph Platoon system
-        U1([Drive the platoon])
-        U2([Emergency brake])
-        U3([Join platoon])
-        U4([Follow front truck])
-        U5([Leave platoon])
-    end
-    Driver --- U1
-    Driver --- U2
-    Follower --- U3
-    Follower --- U4
-    Follower --- U5
-```
+![Use cases](diagrams/use_cases.svg)
 
 ## Blocks and system boundary
 
-Inside the box is our system. The driver, the road and the truck in front are outside.
+Inside the dashed box is our system. The truck in front and the road are outside.
 
-```mermaid
-flowchart LR
-    Driver
-    Front[Truck in front]
-    Road[Road]
-    subgraph Follower truck
-        Radio
-        Radar
-        Speed[Speed sensor]
-        Controller
-        Motor[Motor and brakes]
-    end
-    Leader[Leader truck]
-    Driver --> Leader
-    Front -- message --> Radio
-    Front -. distance .-> Radar
-    Radio --> Controller
-    Radar --> Controller
-    Speed --> Controller
-    Controller --> Motor
-    Motor --> Road
-```
+![Blocks](diagrams/blocks.svg)
 
 ## Activity diagram: follow the front truck (one cycle)
 
-```mermaid
-flowchart TD
-    A([Start cycle]) --> B{New message?}
-    B -- yes --> C[Set missed = 0]
-    B -- no --> D[missed = missed + 1]
-    C --> E{missed less than 3?}
-    D --> E
-    E -- yes --> F[CACC: time gap 0.8 s]
-    E -- no --> G[ACC: time gap 1.6 s]
-    F --> H[Read radar]
-    G --> H
-    H --> I[Calculate and limit acceleration]
-    I --> J[Drive and send own message]
-    J --> K([Wait 100 ms])
-```
+![Activity: follow](diagrams/activity_follow.svg)
 
 ## Activity diagram: join the platoon (planned)
 
-```mermaid
-flowchart TD
-    A([Start]) --> B[Send join request to leader]
-    B --> C{Platoon has fewer than 5 trucks?}
-    C -- no --> D([Rejected, stay alone])
-    C -- yes --> E[Drive up to the last truck]
-    E --> F{Distance reached?}
-    F -- no --> E
-    F -- yes --> G([Joined, CACC])
-```
+![Activity: join](diagrams/activity_join.svg)
 
 ## From model to code
 
@@ -87,23 +42,27 @@ flowchart TD
 |---|---|
 | Controller | `control()`, `desired_gap()` in `platoon.h` |
 | Motor and brakes | `move_truck()` in `platoon.h` |
-| Radio | `message[]` in `platoon_threads.c` |
-| Radar | reading `truck[id - 1]` in `follower_thread()` |
-| Follower activity diagram | `follower_thread()` |
+| Radio | the topic `WirelessMsg` in `platoon_dds.c` (in `platoon_threads.c`: the array `message[]`) |
+| Radar | the topic `RoadState` in `platoon_dds.c` (in `platoon_threads.c`: reading `truck[id - 1]`) |
+| Message check (timeout) | `link_update()` in `platoon.h` |
+| Follower activity diagram | the loop in `main()` of `platoon_dds.c`, or `follower_step()` in `platoon_threads.c` |
 
 ## Hardware idea (not built)
 
 | Block | Possible part |
 |---|---|
-| Controller | microcontroller board |
+| Controller | small Linux board (can run Cyclone DDS directly) |
 | Radar | distance sensor |
-| Radio | wireless module |
+| Radio | wireless module; DDS runs on top |
 | Motor and brakes | small motor with driver |
+
+For a very small microcontroller there is also Micro XRCE-DDS, where a small client talks to a DDS agent. We have not tried it.
 
 ## Safety: dangers to analyse
 
 1. A follower crashes into the truck in front (radar fails, brakes too weak, controller wrong).
 2. A follower trusts old messages (timeout not detected).
+3. A follower trusts old data from the communication layer (stale `RoadState`).
 
 ## Still to do
 

@@ -1,9 +1,14 @@
 /* platoon.h
- * The basic truck logic. There are no threads in this file.
- * Both programs (Pthreads and OpenMP) use these same functions.
+ * The truck logic. There are NO threads and NO network code in this file.
+ * All three programs (Pthreads, OpenMP, DDS) use these same functions.
+ *
+ * Parts:  1. settings   2. truck and driving   3. lost-message check
+ *         4. test scenario (same in every program)
  */
 #ifndef PLATOON_H
 #define PLATOON_H
+
+/* ---------- 1. Settings ---------- */
 
 #define TIME_STEP       0.1   /* one cycle = 0.1 s (100 ms)              */
 #define STOP_DISTANCE   5.0   /* distance we keep when standing [m]      */
@@ -11,6 +16,9 @@
 #define TIME_GAP_ACC    1.6   /* time gap with radar only [s]            */
 #define MAX_ACCEL       2.0   /* [m/s^2]                                 */
 #define MAX_BRAKE      -6.0   /* [m/s^2]                                 */
+#define TIMEOUT_CYCLES  3     /* 3 cycles without a message = 300 ms     */
+
+/* ---------- 2. Truck and driving ---------- */
 
 typedef struct {
     double position;   /* [m]     */
@@ -49,6 +57,49 @@ static inline void move_truck(Truck *t)
     t->speed += t->accel * TIME_STEP;
     if (t->speed < 0) t->speed = 0;       /* trucks do not drive backwards */
     t->position += t->speed * TIME_STEP;
+}
+
+/* ---------- 3. Lost-message check (requirements R6 and R7) ---------- */
+
+typedef struct {
+    int last_seq;      /* number of the newest message so far        */
+    int missed;        /* cycles in a row without a NEW message      */
+} LinkMonitor;
+
+/* Call once per cycle with the newest message number we know.
+ * Returns 1 = messages are fine (CACC), 0 = messages are lost (ACC).
+ * An old or repeated number is not higher than last_seq, so it does not count. */
+static inline int link_update(LinkMonitor *m, int newest_seq)
+{
+    if (newest_seq > m->last_seq) {
+        m->last_seq = newest_seq;
+        m->missed = 0;
+    } else {
+        m->missed++;
+    }
+    return m->missed < TIMEOUT_CYCLES;
+}
+
+/* ---------- 4. Test scenario ---------- */
+/* Start: all trucks drive 20 m/s (72 km/h) at the correct distance.
+ * From 4 s to 7 s the wireless link is broken.
+ * From 5 s to 7 s the leader brakes. */
+
+#define START_SPEED  20.0
+
+static inline double start_position(int truck_id)
+{
+    return -truck_id * desired_gap(START_SPEED, 1);
+}
+
+static inline int link_is_broken(double time)
+{
+    return time >= 4.0 && time < 7.0;
+}
+
+static inline double leader_accel(double time)
+{
+    return (time >= 5.0 && time < 7.0) ? -3.0 : 0.0;
 }
 
 #endif

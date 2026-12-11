@@ -1,4 +1,4 @@
-# Distance control
+# Distance control (DPS Task 2)
 
 Code: [src/platoon.h](../src/platoon.h). State machine: [communication.md](communication.md#truck-state-machine).
 
@@ -42,12 +42,14 @@ a is limited to between -6 and +2 m/s²
 | Failure | Reaction | In code? |
 |---|---|---|
 | Messages lost | ACC, bigger distance | Yes |
-| Radar fails | Safe stop, tell the other trucks | Planned |
+| Radar fails (in the DDS version: no `RoadState` for 300 ms) | Safe stop: maximum braking until standing. Telling the other trucks is planned | Partly |
 | Emergency braking of the leader | Emergency message to all | Planned |
 
 ## Is it safe and stable?
 
-**Tested:** 3 trucks, link broken from 4 s to 7 s, leader brakes with 3 m/s² from 5 s to 7 s. In our runs the smallest distance was about 16 to 17 m (limit: 3 m).
+**Tested:** 3 trucks, link broken from 4 s to 7 s, leader brakes with 3 m/s² from 5 s to 7 s. In our runs the smallest distance was about 16 to 17 m (limit: 3 m). This is true for the Pthreads version (16.1 m) and for the DDS version with 3 separate programs (17.0 m and 17.4 m for truck 1 and 2, one run each).
+
+**Note for the DDS version:** the follower measures the gap from the last `RoadState` it received, which can be up to 100 ms old. So the gap it prints and uses can be up to about 2 m bigger than the real one at 20 m/s. A real radar does not have this delay. The 3 m limit still has a large margin, but this should be checked in the tests.
 
 **Not shown yet:**
 - String stability: the error must not grow from truck to truck. We will test this with 5 trucks.

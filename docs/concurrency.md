@@ -1,17 +1,27 @@
-# Concurrency, synchronization and performance
+# Concurrency, synchronization and performance (DPS Task 3)
 
 ## Idea: logic first, threads second
 
-- `platoon.h` contains the truck logic. It knows nothing about threads.
-- `platoon_threads.c` runs this logic with **one thread per truck**.
+- `platoon.h` contains the truck logic. It knows nothing about threads or the network.
+- `platoon_threads.c` runs this logic with **one thread per truck** inside one program.
 - `platoon_openmp.c` runs the same logic for **many trucks in a parallel loop**.
+- `platoon_dds.c` runs the same logic with **one program per truck**, talking over DDS. See [communication.md](communication.md).
+
+| | Pthreads | DDS | OpenMP |
+|---|---|---|---|
+| One truck is | a thread | a program (process) | one loop pass |
+| Trucks share | memory (needs a mutex) | nothing, only messages | old/new arrays |
+| Needs a lock? | yes, one mutex | no | no |
+| Good for | learning threads and locks | the real platoon idea | speed test with many trucks |
 
 ## Pthreads: threads and timing
 
+Every truck thread is `truck_thread`. Each cycle it calls `leader_step()` or `follower_step()`.
+
 | Task | Thread | Period (= deadline) |
 |---|---|---|
-| Leader drives and sends | `leader_thread` | 100 ms |
-| Follower receives, decides, drives | `follower_thread` (one per truck) | 100 ms |
+| Leader drives and sends | `truck_thread` with id 0 | 100 ms |
+| Follower receives, decides, drives | `truck_thread` with id 1, 2 | 100 ms |
 | Monitor prints the platoon | `main` | 500 ms |
 
 Start: `pthread_create`. Stop: `main` sets `running = 0`, then `pthread_join`.
@@ -69,9 +79,14 @@ Smallest distance and average speed were the same for all thread counts. The tim
 
 ## Shared memory is not distributed
 
-Our threads share memory and run on one computer. Real trucks have their own computer, memory and clock, and can only exchange messages. A next step could be one process per truck that sends messages over the network (UDP).
+Our Pthreads trucks share memory and run in one program. Real trucks have their own computer, memory and clock, and can only exchange messages. That is why we also have the DDS version: **one process per truck, no shared memory, no mutex.** Each process only has its own data and what DDS delivers.
+
+Synchronization is then not done with a lock but with the data itself:
+- A follower **waits** at the start until the first data of the front truck arrives, and the leader waits until a truck behind it is connected. So the trucks start together.
+- The message number (`seq`) tells which message is newer.
+- DDS keeps only the newest value (history keep-last 1), so a slow follower never works through a queue of old data.
 
 ## Limits
 
-- `usleep` is not exact, so the period is a little longer than 100 ms.
-- Thread order can change, so Pthreads results differ slightly between runs.
+- `usleep` is not exact, so the Pthreads period is a little longer than 100 ms. The DDS version uses an absolute-time sleep and does not drift.
+- Thread order can change, so Pthreads results differ slightly between runs. The DDS runs also differ slightly, because the 3 programs do not start at exactly the same moment.
