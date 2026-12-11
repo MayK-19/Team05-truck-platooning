@@ -10,7 +10,7 @@
         <mxCell id="n6" value="JoinRequest (truck id)" style="html=1;rounded=0;strokeWidth=2;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;sketch=1;curveFitting=1;jiggle=1.5;" edge="1" parent="1" ><mxGeometry relative="1" as="geometry"><mxPoint x="160" y="120" as="sourcePoint"/><mxPoint x="460" y="120" as="targetPoint"/></mxGeometry></mxCell>
         <mxCell id="n7" value="JoinAnswer (yes or no)" style="html=1;rounded=0;strokeWidth=2;labelBackgroundColor=#ffffff;endArrow=block;endFill=1;sketch=1;curveFitting=1;jiggle=1.5;dashed=1;" edge="1" parent="1" ><mxGeometry relative="1" as="geometry"><mxPoint x="460" y="180" as="sourcePoint"/><mxPoint x="160" y="180" as="targetPoint"/></mxGeometry></mxCell>
         <mxCell id="n8" value="If yes: drive up to the&lt;br&gt;last truck of the platoon" style="shape=note;size=12;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;sketch=1;curveFitting=1;jiggle=1.5;" vertex="1" parent="1"><mxGeometry x="40" y="210" width="260" height="50" as="geometry"/></mxCell>
-        <mxCell id="n9" value="PLANNED, not in the code yet" style="shape=note;size=12;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;sketch=1;curveFitting=1;jiggle=1.5;" vertex="1" parent="1"><mxGeometry x="360" y="250" width="220" height="40" as="geometry"/></mxCell>
+        <mxCell id="n9" value="Later extension (not in the first version)" style="shape=note;size=12;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;sketch=1;curveFitting=1;jiggle=1.5;" vertex="1" parent="1"><mxGeometry x="360" y="250" width="220" height="40" as="geometry"/></mxCell>
     </root>
   </mxGraphModel>
 </diagram></mxfile>

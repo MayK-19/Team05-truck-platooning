@@ -1,5 +1,0 @@
-build/
-platoon_threads
-platoon_openmp
-platoon_dds
-*.log
