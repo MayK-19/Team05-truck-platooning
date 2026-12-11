@@ -84,7 +84,7 @@ When the link is broken, only `WirelessMsg` stops, like in reality.
 
 ## 3. Control behaviour (D3, D4, D5)
 
-Code idea: `control()` in `platoon.h`.
+Code idea: `control()` in `platoon.h` (in the Sprint 1 baseline, git tag `baseline-sprint1`).
 
 ### How big should the distance be?
 
@@ -213,7 +213,7 @@ Rate Monotonic Scheduling (RMS) is the planned way to check the schedule in Phas
 
 | Design element | Planned place in the code |
 |---|---|
-| Controller, desired gap, motor | `control()`, `desired_gap()`, `move_truck()` in `platoon.h` (kept from the baseline) |
+| Controller, desired gap, motor | `control()`, `desired_gap()`, `move_truck()` in `platoon.h` (kept from the baseline, tag `baseline-sprint1`) |
 | Message check (timeout) | one function used by all programs |
 | Topics and QoS | an IDL file and the DDS setup of each truck |
 | One program per truck | one source file, started once per truck |

@@ -18,7 +18,7 @@ We work in 9 phases. **Phases 1 to 4 (design) are done and in review. Phases 5 t
 | 2 | Requirements and system analysis (ESE) | Done, in review | [docs/02-requirements.md](docs/02-requirements.md) |
 | 3 | System architecture and behaviour modelling (ESE + DPS) | Done, in review | [docs/03-architecture-behaviour.md](docs/03-architecture-behaviour.md) |
 | 4 | Technical design and decisions (DPS + ESE) | Done, in review | [docs/04-technical-design.md](docs/04-technical-design.md) |
-| 5 | Implementation (DPS): improve the baseline, integrate DDS | **Open** (first DDS prototype on branch `phase5-dds`) | `src/` |
+| 5 | Implementation (DPS): improve the baseline, integrate DDS | **Open** (baseline: tag `baseline-sprint1`, first DDS prototype: branch `phase5-dds`) | - |
 | 6 | Scheduling and performance analysis | Open | - |
 | 7 | Verification, validation and safety (ESE) | Open | - |
 | 8 | Integration and final evaluation, comparison with the baseline | Open | - |
@@ -34,22 +34,15 @@ We work in 9 phases. **Phases 1 to 4 (design) are done and in review. Phases 5 t
 | [docs/04-technical-design.md](docs/04-technical-design.md) | Decisions: communication (DDS), control, concurrency, synchronization, timing |
 | [docs/diagrams/](docs/diagrams/) | All diagrams as editable draw.io files (+ SVG pictures) |
 | [docs/Truck_Platooning_Communication_Recommendation_EN.pdf](docs/Truck_Platooning_Communication_Recommendation_EN.pdf) | Written recommendation for the communication choice |
-| [src/platoon.h](src/platoon.h) | **Baseline** (Sprint 1): truck logic (no threads) |
-| [src/platoon_threads.c](src/platoon_threads.c) | **Baseline**: 3 trucks with Pthreads |
-| [src/platoon_openmp.c](src/platoon_openmp.c) | **Baseline**: speed test with OpenMP |
+| tag `baseline-sprint1` | **Baseline code** (Sprint 1: Pthreads and OpenMP). Not in the `test` branch, because Phase 5 has not started. |
+| branch `phase5-dds` | First DDS prototype (Phase 5 preview) |
 
-The code in `src/` is the Sprint 1 **baseline**. In Phase 8 we compare the improved implementation with it.
+## Code
 
-## How to run the baseline (Linux or WSL)
+There is no code on this branch. The code belongs to Phase 5 and later.
 
-```bash
-cd src
-gcc -Wall -pthread platoon_threads.c -o platoon_threads
-./platoon_threads
-
-gcc -Wall -O2 -fopenmp platoon_openmp.c -o platoon_openmp
-./platoon_openmp
-```
+- **Baseline (Sprint 1):** the Pthreads simulation and the OpenMP speed test. In Phase 5 we improve it, and in Phase 8 we compare the result with it. Get it with `git checkout baseline-sprint1`.
+- **DDS prototype:** one program per truck over DDS, with build instructions, on the branch `phase5-dds`.
 
 ## Team
 
