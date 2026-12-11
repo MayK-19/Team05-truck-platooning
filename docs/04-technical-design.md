@@ -219,4 +219,4 @@ Rate Monotonic Scheduling (RMS) is the planned way to check the schedule in Phas
 | One program per truck | one source file, started once per truck |
 | SafeStop | in the follower loop |
 
-A first prototype of this design exists on the branch `phase5-dds`. It is **not** part of the Phase 1 to 4 result.
+A first prototype of this design exists in the git history (commit `a1b2e25`). It is **not** part of the Phase 1 to 4 result.

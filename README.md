@@ -18,7 +18,7 @@ We work in 9 phases. **Phases 1 to 4 (design) are done and in review. Phases 5 t
 | 2 | Requirements and system analysis (ESE) | Done, in review | [docs/02-requirements.md](docs/02-requirements.md) |
 | 3 | System architecture and behaviour modelling (ESE + DPS) | Done, in review | [docs/03-architecture-behaviour.md](docs/03-architecture-behaviour.md) |
 | 4 | Technical design and decisions (DPS + ESE) | Done, in review | [docs/04-technical-design.md](docs/04-technical-design.md) |
-| 5 | Implementation (DPS): improve the baseline, integrate DDS | **Open** (baseline: tag `baseline-sprint1`, first DDS prototype: branch `phase5-dds`) | - |
+| 5 | Implementation (DPS): improve the baseline, integrate DDS | **Open** (baseline: tag `baseline-sprint1`, first DDS prototype: commit `a1b2e25` in the history) | - |
 | 6 | Scheduling and performance analysis | Open | - |
 | 7 | Verification, validation and safety (ESE) | Open | - |
 | 8 | Integration and final evaluation, comparison with the baseline | Open | - |
@@ -35,14 +35,14 @@ We work in 9 phases. **Phases 1 to 4 (design) are done and in review. Phases 5 t
 | [docs/diagrams/](docs/diagrams/) | All diagrams as editable draw.io files (+ SVG pictures) |
 | [docs/Truck_Platooning_Communication_Recommendation_EN.pdf](docs/Truck_Platooning_Communication_Recommendation_EN.pdf) | Written recommendation for the communication choice |
 | tag `baseline-sprint1` | **Baseline code** (Sprint 1: Pthreads and OpenMP). Not in the `test` branch, because Phase 5 has not started. |
-| branch `phase5-dds` | First DDS prototype (Phase 5 preview) |
+| commit `a1b2e25` | First DDS prototype (Phase 5 preview), only in the git history |
 
 ## Code
 
 There is no code on this branch. The code belongs to Phase 5 and later.
 
 - **Baseline (Sprint 1):** the Pthreads simulation and the OpenMP speed test. In Phase 5 we improve it, and in Phase 8 we compare the result with it. Get it with `git checkout baseline-sprint1`.
-- **DDS prototype:** one program per truck over DDS, with build instructions, on the branch `phase5-dds`.
+- **DDS prototype:** one program per truck over DDS, in the git history at commit `a1b2e25`. Look at it with `git show a1b2e25:src/platoon_dds.c`.
 
 ## Team
 
@@ -75,7 +75,7 @@ Order of work: requirements → design and models → code → analysis and test
 | #15 | Concurrency, synchronization and timing design | 4 | Decisions D6 to D9 written | R10, R11 | Prasad Hule / Mayuresh Kumbhar | Review |
 | #5 | Improve the Pthreads simulation | 5 | Runs with 3 trucks and stops cleanly | R10 | Prasad Hule / Mayuresh Kumbhar | Baseline exists |
 | #6 | Improve the OpenMP speed test | 5 | Same result with 1, 2, 4, 8 threads | R11 | Mayuresh Kumbhar / Daniel Rfaiee | Baseline exists |
-| #13 | Integrate DDS (one program per truck) | 5 | 3 trucks run as 3 programs | R2, R5 | Devashish Despande / Prasad Hule | To do (prototype on `phase5-dds`) |
+| #13 | Integrate DDS (one program per truck) | 5 | 3 trucks run as 3 programs | R2, R5 | Devashish Despande / Prasad Hule | To do (prototype in commit `a1b2e25`) |
 | #7 | Detect lost messages | 5 | Follower switches to radar after 300 ms | R7 | Devashish Despande / Deepa Halapeti | In progress |
 | #14 | Use DDS Deadline and Liveliness QoS | 5 | The 300 ms timeout comes from DDS | R7 | Devashish Despande / Deepa Halapeti | To do |
 | #12 | Join, leave, emergency | 5 | Works in the simulation | R8, R14 | Devashish Despande / Deepa Halapeti | To do |
