@@ -1,0 +1,21 @@
+name: Bug
+description: Something is wrong
+labels: ["type:bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: How can we see it? (steps, command, output)
+    validations:
+      required: true
+  - type: input
+    id: req
+    attributes:
+      label: Requirement affected
+      placeholder: R7

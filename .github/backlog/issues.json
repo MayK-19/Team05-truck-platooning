@@ -1,0 +1,932 @@
+{
+  "team": {
+    "dev": {
+      "name": "Devashish Despande",
+      "login": "",
+      "area": "communication"
+    },
+    "dee": {
+      "name": "Deepa Halapeti",
+      "login": "Deepa-FH",
+      "area": "control"
+    },
+    "pra": {
+      "name": "Prasad Hule",
+      "login": "prasadhule001",
+      "area": "concurrency"
+    },
+    "may": {
+      "name": "Mayuresh Kumbhar",
+      "login": "MayK-19",
+      "area": "testing"
+    },
+    "dan": {
+      "name": "Daniel Rfaiee",
+      "login": "danial-rafiee",
+      "area": "models-safety"
+    }
+  },
+  "phases": {
+    "1": "Problem definition",
+    "2": "Requirements and system analysis",
+    "3": "Architecture and behaviour modelling",
+    "4": "Technical design and decisions",
+    "5": "Implementation",
+    "6": "Scheduling and performance analysis",
+    "7": "Verification, validation and safety",
+    "8": "Integration and final evaluation",
+    "9": "Documentation and presentation"
+  },
+  "issues": [
+    {
+      "phase": 1,
+      "sprint": 1,
+      "owner": "pra",
+      "reviewer": "may",
+      "priority": "high",
+      "title": "Problem statement and motivation",
+      "req": "-",
+      "story": "As a reader I want to know the problem and why the project is needed.",
+      "done": [
+        "docs/01-problem-definition.md has problem, reasons, idea"
+      ],
+      "area": "concurrency",
+      "closed": true,
+      "key": 1
+    },
+    {
+      "phase": 1,
+      "sprint": 1,
+      "owner": "may",
+      "reviewer": "dan",
+      "priority": "medium",
+      "title": "Objectives, scope and success criteria",
+      "req": "-",
+      "story": "As a team we want clear objectives and a scope.",
+      "done": [
+        "Objectives per phase",
+        "In and out of scope listed",
+        "Success criteria written"
+      ],
+      "area": "testing",
+      "closed": true,
+      "key": 2
+    },
+    {
+      "phase": 2,
+      "sprint": 1,
+      "owner": "dan",
+      "reviewer": "dev",
+      "priority": "high",
+      "title": "Requirements R1 to R14 with verification method",
+      "req": "R1-R14",
+      "story": "As a tester I want every requirement to have a check method.",
+      "done": [
+        "docs/02-requirements.md: ID, shall, verification, design place, priority"
+      ],
+      "area": "models-safety",
+      "closed": true,
+      "key": 3
+    },
+    {
+      "phase": 2,
+      "sprint": 1,
+      "owner": "dan",
+      "reviewer": "dee",
+      "priority": "high",
+      "title": "System boundary, actors, use cases and operating scenarios",
+      "req": "R1,R8,R14",
+      "story": "As a reader I want to see what is inside and outside the system.",
+      "done": [
+        "Boundary table",
+        "Actors",
+        "Use case diagram",
+        "Scenarios S1 to S9"
+      ],
+      "area": "models-safety",
+      "closed": true,
+      "key": 4
+    },
+    {
+      "phase": 3,
+      "sprint": 1,
+      "owner": "dan",
+      "reviewer": "dev",
+      "priority": "high",
+      "title": "Block diagrams and follower context",
+      "req": "-",
+      "story": "As an engineer I want the structure of the follower truck.",
+      "done": [
+        "blocks, context and analysis block diagrams (draw.io + SVG)"
+      ],
+      "area": "models-safety",
+      "closed": true,
+      "key": 5
+    },
+    {
+      "phase": 3,
+      "sprint": 1,
+      "owner": "dee",
+      "reviewer": "pra",
+      "priority": "high",
+      "title": "State machine and activity diagrams",
+      "req": "R7,R12",
+      "story": "As an engineer I want the behaviour of one truck.",
+      "done": [
+        "State machine",
+        "Activity: follow, join, emergency"
+      ],
+      "area": "control",
+      "closed": true,
+      "key": 6
+    },
+    {
+      "phase": 3,
+      "sprint": 1,
+      "owner": "dev",
+      "reviewer": "dee",
+      "priority": "medium",
+      "title": "Sequence diagrams (normal, lost messages, join)",
+      "req": "R5-R8",
+      "story": "As an engineer I want the message order.",
+      "done": [
+        "Sequence diagrams exported as SVG"
+      ],
+      "area": "communication",
+      "closed": true,
+      "key": 7
+    },
+    {
+      "phase": 4,
+      "sprint": 1,
+      "owner": "dev",
+      "reviewer": "dee",
+      "priority": "high",
+      "title": "Communication architecture: DDS decision, topics, QoS",
+      "req": "R5,R6,R7",
+      "story": "As a team we want a reasoned choice of the communication.",
+      "done": [
+        "Decision D1 to D2",
+        "DDS vs MQTT table",
+        "Topics and QoS"
+      ],
+      "area": "communication",
+      "closed": true,
+      "key": 8
+    },
+    {
+      "phase": 4,
+      "sprint": 1,
+      "owner": "dee",
+      "reviewer": "pra",
+      "priority": "high",
+      "title": "Control behaviour design",
+      "req": "R3,R4,R9",
+      "story": "As a team we want a distance controller we can explain and test.",
+      "done": [
+        "Gap formula",
+        "Acceleration formula and limits",
+        "Assumptions and failures"
+      ],
+      "area": "control",
+      "closed": true,
+      "key": 9
+    },
+    {
+      "phase": 4,
+      "sprint": 1,
+      "owner": "pra",
+      "reviewer": "may",
+      "priority": "high",
+      "title": "Concurrency, synchronization and timing design",
+      "req": "R10,R11",
+      "story": "As a team we want a safe concurrency model and timing constraints.",
+      "done": [
+        "Decisions D6 to D9",
+        "Mutex vs alternatives",
+        "Timing constraint table"
+      ],
+      "area": "concurrency",
+      "closed": true,
+      "key": 10
+    },
+    {
+      "phase": 4,
+      "sprint": 1,
+      "owner": "may",
+      "reviewer": "dan",
+      "priority": "medium",
+      "title": "OpenMP use and performance approach",
+      "req": "R11",
+      "story": "As a team we want to know where OpenMP helps.",
+      "done": [
+        "Decision D8 written"
+      ],
+      "area": "testing",
+      "closed": true,
+      "key": 11
+    },
+    {
+      "phase": 5,
+      "sprint": 2,
+      "owner": "dev",
+      "reviewer": "pra",
+      "priority": "high",
+      "title": "DDS integration: one process per truck, topics, QoS",
+      "req": "R2,R5",
+      "story": "As a follower truck I want to receive the front truck's messages over DDS.",
+      "done": [
+        "IDL with WirelessMsg and RoadState",
+        "3 trucks run as 3 programs",
+        "Same result as baseline scenario",
+        "Instructions in docs/05"
+      ],
+      "area": "communication",
+      "closed": false,
+      "key": 12
+    },
+    {
+      "phase": 5,
+      "sprint": 2,
+      "owner": "dev",
+      "reviewer": "dee",
+      "priority": "high",
+      "title": "Shared message check (sequence number and 300 ms timeout)",
+      "req": "R6,R7",
+      "story": "As a follower I want to ignore old messages and detect loss.",
+      "done": [
+        "One function used by all programs",
+        "Unit test planned in Phase 7"
+      ],
+      "area": "communication",
+      "closed": false,
+      "key": 13
+    },
+    {
+      "phase": 5,
+      "sprint": 2,
+      "owner": "dee",
+      "reviewer": "dev",
+      "priority": "high",
+      "title": "Controller improvements and SafeStop on radar loss",
+      "req": "R9,R12",
+      "story": "As a follower I want to stop safely when radar data is lost.",
+      "done": [
+        "SafeStop in follower loop",
+        "Control behaviour unchanged for normal driving"
+      ],
+      "area": "control",
+      "closed": false,
+      "key": 14
+    },
+    {
+      "phase": 5,
+      "sprint": 2,
+      "owner": "pra",
+      "reviewer": "may",
+      "priority": "high",
+      "title": "Improve the Pthreads baseline (structure, clean shutdown)",
+      "req": "R10",
+      "story": "As a developer I want readable thread code without data races.",
+      "done": [
+        "One truck thread function",
+        "Stops cleanly",
+        "Runs with 3 trucks"
+      ],
+      "area": "concurrency",
+      "closed": false,
+      "key": 15
+    },
+    {
+      "phase": 5,
+      "sprint": 2,
+      "owner": "may",
+      "reviewer": "dan",
+      "priority": "medium",
+      "title": "Improve the OpenMP speed test",
+      "req": "R11",
+      "story": "As a developer I want the same result for 1, 2, 4, 8 threads.",
+      "done": [
+        "Result identical for all thread counts"
+      ],
+      "area": "testing",
+      "closed": false,
+      "key": 16
+    },
+    {
+      "phase": 5,
+      "sprint": 2,
+      "owner": "pra",
+      "reviewer": "may",
+      "priority": "medium",
+      "title": "Build system, run scripts and CI build",
+      "req": "-",
+      "story": "As a team member I want to build and run everything with one command.",
+      "done": [
+        "Makefile",
+        "Run script for 3 trucks",
+        "CI builds on a clean machine"
+      ],
+      "area": "concurrency",
+      "closed": false,
+      "key": 17
+    },
+    {
+      "phase": 5,
+      "sprint": 3,
+      "owner": "dev",
+      "reviewer": "dee",
+      "priority": "medium",
+      "title": "Use DDS Deadline and Liveliness QoS for the 300 ms timeout",
+      "req": "R7",
+      "story": "As a follower I want DDS to report missing data.",
+      "done": [
+        "Timeout comes from DDS",
+        "Behaviour compared with cycle counting"
+      ],
+      "area": "communication",
+      "closed": false,
+      "key": 18
+    },
+    {
+      "phase": 5,
+      "sprint": 3,
+      "owner": "dee",
+      "reviewer": "dev",
+      "priority": "medium",
+      "title": "Join and leave of a truck",
+      "req": "R8",
+      "story": "As a new truck I want to join the platoon after asking the leader.",
+      "done": [
+        "JoinRequest, JoinAnswer, Leave topics",
+        "Platoon of up to 5 trucks"
+      ],
+      "area": "control",
+      "closed": false,
+      "key": 19
+    },
+    {
+      "phase": 5,
+      "sprint": 3,
+      "owner": "dev",
+      "reviewer": "dan",
+      "priority": "medium",
+      "title": "Emergency brake message and follower response",
+      "req": "R14",
+      "story": "As a follower I want to be told at once when the leader brakes hard.",
+      "done": [
+        "EmergencyBrake topic",
+        "Event format, sources and reset agreed",
+        "Activity diagram matches"
+      ],
+      "area": "communication",
+      "closed": false,
+      "key": 20
+    },
+    {
+      "phase": 5,
+      "sprint": 3,
+      "owner": "dan",
+      "reviewer": "pra",
+      "priority": "low",
+      "title": "Implementation notes: design-to-code table",
+      "req": "-",
+      "story": "As a reader I want to find the code for each design element.",
+      "done": [
+        "docs/05-implementation.md filled"
+      ],
+      "area": "models-safety",
+      "closed": false,
+      "key": 21
+    },
+    {
+      "phase": 6,
+      "sprint": 3,
+      "owner": "pra",
+      "reviewer": "may",
+      "priority": "high",
+      "title": "Measure WCET of each task and check RMS",
+      "req": "-",
+      "story": "As a team we want proof that each task meets its 100 ms deadline.",
+      "done": [
+        "Execution times measured",
+        "RMS check written"
+      ],
+      "area": "concurrency",
+      "closed": false,
+      "key": 22
+    },
+    {
+      "phase": 6,
+      "sprint": 3,
+      "owner": "may",
+      "reviewer": "dee",
+      "priority": "medium",
+      "title": "OpenMP speed-up and scaling measurements",
+      "req": "R11",
+      "story": "As a team we want honest performance numbers.",
+      "done": [
+        "Table for 1, 2, 4, 8 threads",
+        "Explanation with Amdahl's law"
+      ],
+      "area": "testing",
+      "closed": false,
+      "key": 23
+    },
+    {
+      "phase": 6,
+      "sprint": 3,
+      "owner": "dev",
+      "reviewer": "pra",
+      "priority": "medium",
+      "title": "DDS message delay and jitter measurement",
+      "req": "R5",
+      "story": "As a team we want to know how late messages are.",
+      "done": [
+        "Delay and jitter numbers for 3 trucks"
+      ],
+      "area": "communication",
+      "closed": false,
+      "key": 24
+    },
+    {
+      "phase": 6,
+      "sprint": 3,
+      "owner": "dee",
+      "reviewer": "dan",
+      "priority": "medium",
+      "title": "Control step cost and period check",
+      "req": "R5",
+      "story": "As a team we want to know if the controller fits into 100 ms.",
+      "done": [
+        "Cost per control step"
+      ],
+      "area": "control",
+      "closed": false,
+      "key": 25
+    },
+    {
+      "phase": 6,
+      "sprint": 3,
+      "owner": "pra",
+      "reviewer": "dev",
+      "priority": "medium",
+      "title": "Write the timing and performance results (docs/06)",
+      "req": "-",
+      "story": "As a reader I want the results in one place.",
+      "done": [
+        "docs/06-timing-performance.md filled"
+      ],
+      "area": "concurrency",
+      "closed": false,
+      "key": 26
+    },
+    {
+      "phase": 7,
+      "sprint": 4,
+      "owner": "may",
+      "reviewer": "dan",
+      "priority": "high",
+      "title": "Test cases for R3 to R7",
+      "req": "R3-R7",
+      "story": "As a tester I want one automatic test per requirement.",
+      "done": [
+        "tests/ has a case per requirement",
+        "Results recorded"
+      ],
+      "area": "testing",
+      "closed": false,
+      "key": 27
+    },
+    {
+      "phase": 7,
+      "sprint": 4,
+      "owner": "dee",
+      "reviewer": "may",
+      "priority": "high",
+      "title": "Unit tests for control(), desired_gap(), move_truck()",
+      "req": "R3,R9",
+      "story": "As a developer I want the control functions tested alone.",
+      "done": [
+        "Unit tests pass in CI"
+      ],
+      "area": "control",
+      "closed": false,
+      "key": 28
+    },
+    {
+      "phase": 7,
+      "sprint": 4,
+      "owner": "may",
+      "reviewer": "dev",
+      "priority": "high",
+      "title": "Defect tests: message loss, repeat, radar loss, link recovery",
+      "req": "R6,R7,R12",
+      "story": "As a tester I want to show the failures are handled.",
+      "done": [
+        "Each failure scenario has a test and a result"
+      ],
+      "area": "testing",
+      "closed": false,
+      "key": 29
+    },
+    {
+      "phase": 7,
+      "sprint": 4,
+      "owner": "dev",
+      "reviewer": "may",
+      "priority": "medium",
+      "title": "Component and interface tests for the DDS topics",
+      "req": "R5,R6",
+      "story": "As a tester I want the topic interfaces checked.",
+      "done": [
+        "Interface test per topic"
+      ],
+      "area": "communication",
+      "closed": false,
+      "key": 30
+    },
+    {
+      "phase": 7,
+      "sprint": 4,
+      "owner": "pra",
+      "reviewer": "dee",
+      "priority": "high",
+      "title": "Data-race check with ThreadSanitizer",
+      "req": "R10",
+      "story": "As a developer I want proof of no data races.",
+      "done": [
+        "ThreadSanitizer run without warnings"
+      ],
+      "area": "concurrency",
+      "closed": false,
+      "key": 31
+    },
+    {
+      "phase": 7,
+      "sprint": 4,
+      "owner": "dee",
+      "reviewer": "pra",
+      "priority": "high",
+      "title": "Stability check with 5 trucks",
+      "req": "R13",
+      "story": "As a team we want to know the distance error does not grow.",
+      "done": [
+        "5 trucks, hard braking scenario",
+        "Result and plot in docs/07"
+      ],
+      "area": "control",
+      "closed": false,
+      "key": 32
+    },
+    {
+      "phase": 7,
+      "sprint": 4,
+      "owner": "dan",
+      "reviewer": "dev",
+      "priority": "high",
+      "title": "Fault tree: follower hits the truck in front",
+      "req": "R4,R12",
+      "story": "As a safety engineer I want the causes of hazard H1.",
+      "done": [
+        "Fault tree diagram (draw.io)",
+        "Mitigations listed"
+      ],
+      "area": "models-safety",
+      "closed": false,
+      "key": 33
+    },
+    {
+      "phase": 7,
+      "sprint": 4,
+      "owner": "dan",
+      "reviewer": "pra",
+      "priority": "high",
+      "title": "Fault tree: follower trusts old data",
+      "req": "R6,R7",
+      "story": "As a safety engineer I want the causes of hazards H2 and H3.",
+      "done": [
+        "Fault tree diagram",
+        "Mitigations listed"
+      ],
+      "area": "models-safety",
+      "closed": false,
+      "key": 34
+    },
+    {
+      "phase": 7,
+      "sprint": 4,
+      "owner": "dan",
+      "reviewer": "dee",
+      "priority": "medium",
+      "title": "Parametric and internal block diagram",
+      "req": "R3,R4",
+      "story": "As an engineer I want the key parameters modelled.",
+      "done": [
+        "Both diagrams added to docs/03"
+      ],
+      "area": "models-safety",
+      "closed": false,
+      "key": 35
+    },
+    {
+      "phase": 7,
+      "sprint": 4,
+      "owner": "dan",
+      "reviewer": "dev",
+      "priority": "medium",
+      "title": "Inspection of requirements, models and code (checklist)",
+      "req": "all",
+      "story": "As a team we want a recorded inspection.",
+      "done": [
+        "Checklist",
+        "Findings and fixes recorded"
+      ],
+      "area": "models-safety",
+      "closed": false,
+      "key": 36
+    },
+    {
+      "phase": 8,
+      "sprint": 5,
+      "owner": "pra",
+      "reviewer": "dee",
+      "priority": "high",
+      "title": "Full run: 5 trucks, scenarios S1 to S9",
+      "req": "all",
+      "story": "As a team we want to run the complete platoon.",
+      "done": [
+        "All scenarios run",
+        "Logs stored"
+      ],
+      "area": "concurrency",
+      "closed": false,
+      "key": 37
+    },
+    {
+      "phase": 8,
+      "sprint": 5,
+      "owner": "may",
+      "reviewer": "dan",
+      "priority": "high",
+      "title": "Evaluation: improved implementation versus baseline",
+      "req": "all",
+      "story": "As a team we want to show what improved (tag baseline-sprint1).",
+      "done": [
+        "Same scenarios on both",
+        "Comparison table in docs/08"
+      ],
+      "area": "testing",
+      "closed": false,
+      "key": 38
+    },
+    {
+      "phase": 8,
+      "sprint": 5,
+      "owner": "dan",
+      "reviewer": "dev",
+      "priority": "medium",
+      "title": "Results versus requirements and traceability matrix",
+      "req": "all",
+      "story": "As a reviewer I want to see each requirement's result.",
+      "done": [
+        "Requirement to test to result table"
+      ],
+      "area": "models-safety",
+      "closed": false,
+      "key": 39
+    },
+    {
+      "phase": 8,
+      "sprint": 5,
+      "owner": "dev",
+      "reviewer": "may",
+      "priority": "medium",
+      "title": "Communication results: DDS behaviour under message loss",
+      "req": "R5-R7",
+      "story": "As a team we want the communication results.",
+      "done": [
+        "Results written"
+      ],
+      "area": "communication",
+      "closed": false,
+      "key": 40
+    },
+    {
+      "phase": 8,
+      "sprint": 5,
+      "owner": "dee",
+      "reviewer": "pra",
+      "priority": "medium",
+      "title": "Control results and tuning notes",
+      "req": "R3,R4,R13",
+      "story": "As a team we want the control results.",
+      "done": [
+        "Results and chosen gains written"
+      ],
+      "area": "control",
+      "closed": false,
+      "key": 41
+    },
+    {
+      "phase": 9,
+      "sprint": 6,
+      "owner": "dan",
+      "reviewer": "pra",
+      "priority": "high",
+      "title": "IEEE paper: introduction, problem and requirements",
+      "req": "-",
+      "story": "As a reader I want the problem and requirements in the paper.",
+      "done": [
+        "Section drafted and reviewed"
+      ],
+      "area": "models-safety",
+      "closed": false,
+      "key": 42
+    },
+    {
+      "phase": 9,
+      "sprint": 6,
+      "owner": "dev",
+      "reviewer": "dee",
+      "priority": "high",
+      "title": "IEEE paper: communication and DDS",
+      "req": "-",
+      "story": "As a reader I want the communication choice in the paper.",
+      "done": [
+        "Section drafted and reviewed"
+      ],
+      "area": "communication",
+      "closed": false,
+      "key": 43
+    },
+    {
+      "phase": 9,
+      "sprint": 6,
+      "owner": "dee",
+      "reviewer": "may",
+      "priority": "high",
+      "title": "IEEE paper: control and stability",
+      "req": "-",
+      "story": "As a reader I want the control design in the paper.",
+      "done": [
+        "Section drafted and reviewed"
+      ],
+      "area": "control",
+      "closed": false,
+      "key": 44
+    },
+    {
+      "phase": 9,
+      "sprint": 6,
+      "owner": "pra",
+      "reviewer": "dev",
+      "priority": "high",
+      "title": "IEEE paper: concurrency, timing and performance",
+      "req": "-",
+      "story": "As a reader I want the concurrency work in the paper.",
+      "done": [
+        "Section drafted and reviewed"
+      ],
+      "area": "concurrency",
+      "closed": false,
+      "key": 45
+    },
+    {
+      "phase": 9,
+      "sprint": 6,
+      "owner": "may",
+      "reviewer": "dan",
+      "priority": "high",
+      "title": "IEEE paper: verification, evaluation and conclusion",
+      "req": "-",
+      "story": "As a reader I want the results and conclusion.",
+      "done": [
+        "Section drafted and reviewed"
+      ],
+      "area": "testing",
+      "closed": false,
+      "key": 46
+    },
+    {
+      "phase": 9,
+      "sprint": 6,
+      "owner": "pra",
+      "reviewer": "may",
+      "priority": "medium",
+      "title": "GitHub repository cleanup, README and final tags",
+      "req": "-",
+      "story": "As the professor I want a clean repository.",
+      "done": [
+        "README final",
+        "Tags for each phase",
+        "No stale branches"
+      ],
+      "area": "concurrency",
+      "closed": false,
+      "key": 47
+    },
+    {
+      "phase": 9,
+      "sprint": 6,
+      "owner": "dan",
+      "reviewer": "pra",
+      "priority": "medium",
+      "title": "Final presentation slides (every member prepares own part)",
+      "req": "-",
+      "story": "As an audience I want a clear presentation.",
+      "done": [
+        "Slides in docs/09-documentation/",
+        "Each member has a part"
+      ],
+      "area": "models-safety",
+      "closed": false,
+      "key": 48
+    },
+    {
+      "phase": 9,
+      "sprint": 6,
+      "owner": "dev",
+      "reviewer": "dee",
+      "priority": "medium",
+      "title": "Individual contribution record: Devashish Despande",
+      "req": "-",
+      "story": "As the professor I want to see each member's own work.",
+      "done": [
+        "Own section in docs/09-documentation/contribution-record.md",
+        "Lists own issues, pull requests and commits"
+      ],
+      "area": "communication",
+      "closed": false,
+      "key": 49
+    },
+    {
+      "phase": 9,
+      "sprint": 6,
+      "owner": "dee",
+      "reviewer": "pra",
+      "priority": "medium",
+      "title": "Individual contribution record: Deepa Halapeti",
+      "req": "-",
+      "story": "As the professor I want to see each member's own work.",
+      "done": [
+        "Own section in docs/09-documentation/contribution-record.md",
+        "Lists own issues, pull requests and commits"
+      ],
+      "area": "control",
+      "closed": false,
+      "key": 50
+    },
+    {
+      "phase": 9,
+      "sprint": 6,
+      "owner": "pra",
+      "reviewer": "may",
+      "priority": "medium",
+      "title": "Individual contribution record: Prasad Hule",
+      "req": "-",
+      "story": "As the professor I want to see each member's own work.",
+      "done": [
+        "Own section in docs/09-documentation/contribution-record.md",
+        "Lists own issues, pull requests and commits"
+      ],
+      "area": "concurrency",
+      "closed": false,
+      "key": 51
+    },
+    {
+      "phase": 9,
+      "sprint": 6,
+      "owner": "may",
+      "reviewer": "dan",
+      "priority": "medium",
+      "title": "Individual contribution record: Mayuresh Kumbhar",
+      "req": "-",
+      "story": "As the professor I want to see each member's own work.",
+      "done": [
+        "Own section in docs/09-documentation/contribution-record.md",
+        "Lists own issues, pull requests and commits"
+      ],
+      "area": "testing",
+      "closed": false,
+      "key": 52
+    },
+    {
+      "phase": 9,
+      "sprint": 6,
+      "owner": "dan",
+      "reviewer": "dev",
+      "priority": "medium",
+      "title": "Individual contribution record: Daniel Rfaiee",
+      "req": "-",
+      "story": "As the professor I want to see each member's own work.",
+      "done": [
+        "Own section in docs/09-documentation/contribution-record.md",
+        "Lists own issues, pull requests and commits"
+      ],
+      "area": "models-safety",
+      "closed": false,
+      "key": 53
+    }
+  ]
+}

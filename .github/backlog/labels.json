@@ -1,0 +1,127 @@
+[
+  {
+    "name": "phase-1",
+    "color": "0e8a16",
+    "description": "Phase 1 - Problem definition"
+  },
+  {
+    "name": "phase-2",
+    "color": "1d76db",
+    "description": "Phase 2 - Requirements and system analysis"
+  },
+  {
+    "name": "phase-3",
+    "color": "5319e7",
+    "description": "Phase 3 - Architecture and behaviour modelling"
+  },
+  {
+    "name": "phase-4",
+    "color": "fbca04",
+    "description": "Phase 4 - Technical design and decisions"
+  },
+  {
+    "name": "phase-5",
+    "color": "d93f0b",
+    "description": "Phase 5 - Implementation"
+  },
+  {
+    "name": "phase-6",
+    "color": "b60205",
+    "description": "Phase 6 - Scheduling and performance analysis"
+  },
+  {
+    "name": "phase-7",
+    "color": "0052cc",
+    "description": "Phase 7 - Verification, validation and safety"
+  },
+  {
+    "name": "phase-8",
+    "color": "006b75",
+    "description": "Phase 8 - Integration and final evaluation"
+  },
+  {
+    "name": "phase-9",
+    "color": "c5def5",
+    "description": "Phase 9 - Documentation and presentation"
+  },
+  {
+    "name": "area:communication",
+    "color": "1d76db",
+    "description": "Area: communication"
+  },
+  {
+    "name": "area:control",
+    "color": "0e8a16",
+    "description": "Area: control"
+  },
+  {
+    "name": "area:concurrency",
+    "color": "5319e7",
+    "description": "Area: concurrency"
+  },
+  {
+    "name": "area:testing",
+    "color": "fbca04",
+    "description": "Area: testing"
+  },
+  {
+    "name": "area:models-safety",
+    "color": "d93f0b",
+    "description": "Area: models-safety"
+  },
+  {
+    "name": "priority:high",
+    "color": "b60205",
+    "description": "priority:high"
+  },
+  {
+    "name": "priority:medium",
+    "color": "fbca04",
+    "description": "priority:medium"
+  },
+  {
+    "name": "priority:low",
+    "color": "c2e0c6",
+    "description": "priority:low"
+  },
+  {
+    "name": "sprint-1",
+    "color": "ededed",
+    "description": "Sprint 1"
+  },
+  {
+    "name": "sprint-2",
+    "color": "ededed",
+    "description": "Sprint 2"
+  },
+  {
+    "name": "sprint-3",
+    "color": "ededed",
+    "description": "Sprint 3"
+  },
+  {
+    "name": "sprint-4",
+    "color": "ededed",
+    "description": "Sprint 4"
+  },
+  {
+    "name": "sprint-5",
+    "color": "ededed",
+    "description": "Sprint 5"
+  },
+  {
+    "name": "sprint-6",
+    "color": "ededed",
+    "description": "Sprint 6"
+  },
+  {
+    "name": "type:task",
+    "color": "c5def5",
+    "description": "Planned task from the backlog"
+  },
+  {
+    "name": "type:bug",
+    "color": "d73a4a",
+    "description": "Something is wrong"
+  }
+]

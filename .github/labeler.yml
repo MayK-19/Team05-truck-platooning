@@ -1,0 +1,21 @@
+area:communication:
+  - changed-files:
+      - any-glob-to-any-file: ['src/*dds*', 'src/*.idl']
+area:control:
+  - changed-files:
+      - any-glob-to-any-file: ['src/platoon.h']
+area:concurrency:
+  - changed-files:
+      - any-glob-to-any-file: ['src/platoon_threads.c', 'docs/06-*']
+area:testing:
+  - changed-files:
+      - any-glob-to-any-file: ['tests/**', 'src/platoon_openmp.c']
+area:models-safety:
+  - changed-files:
+      - any-glob-to-any-file: ['docs/02-*', 'docs/03-*', 'docs/07-*', 'docs/diagrams/**']
+documentation:
+  - changed-files:
+      - any-glob-to-any-file: ['docs/**', 'README.md']
+agile:
+  - changed-files:
+      - any-glob-to-any-file: ['.github/**', 'docs/agile/**', 'CONTRIBUTING.md']
