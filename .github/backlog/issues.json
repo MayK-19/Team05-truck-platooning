@@ -2,27 +2,27 @@
   "team": {
     "dev": {
       "name": "Devashish Despande",
-      "login": "",
+      "github": "",
       "area": "communication"
     },
     "dee": {
       "name": "Deepa Halapeti",
-      "login": "Deepa-FH",
+      "github": "Deepa-FH",
       "area": "control"
     },
     "pra": {
       "name": "Prasad Hule",
-      "login": "prasadhule001",
+      "github": "prasadhule001",
       "area": "concurrency"
     },
     "may": {
       "name": "Mayuresh Kumbhar",
-      "login": "MayK-19",
+      "github": "MayK-19",
       "area": "testing"
     },
     "dan": {
       "name": "Daniel Rfaiee",
-      "login": "danial-rafiee",
+      "github": "danial-rafiee",
       "area": "models-safety"
     }
   },
@@ -51,7 +51,10 @@
         "docs/01-problem-definition.md has problem, reasons, idea"
       ],
       "area": "concurrency",
-      "closed": true,
+      "closed": false,
+      "draft": [
+        "docs/01-problem-definition.md"
+      ],
       "key": 1
     },
     {
@@ -69,7 +72,10 @@
         "Success criteria written"
       ],
       "area": "testing",
-      "closed": true,
+      "closed": false,
+      "draft": [
+        "docs/01-problem-definition.md"
+      ],
       "key": 2
     },
     {
@@ -85,7 +91,10 @@
         "docs/02-requirements.md: ID, shall, verification, design place, priority"
       ],
       "area": "models-safety",
-      "closed": true,
+      "closed": false,
+      "draft": [
+        "docs/02-requirements.md"
+      ],
       "key": 3
     },
     {
@@ -104,7 +113,11 @@
         "Scenarios S1 to S9"
       ],
       "area": "models-safety",
-      "closed": true,
+      "closed": false,
+      "draft": [
+        "docs/02-requirements.md",
+        "docs/diagrams/use_cases.drawio"
+      ],
       "key": 4
     },
     {
@@ -120,7 +133,13 @@
         "blocks, context and analysis block diagrams (draw.io + SVG)"
       ],
       "area": "models-safety",
-      "closed": true,
+      "closed": false,
+      "draft": [
+        "docs/03-architecture-behaviour.md",
+        "docs/diagrams/blocks.drawio",
+        "docs/diagrams/context_onboard.drawio",
+        "docs/diagrams/blocks_analysis.drawio"
+      ],
       "key": 5
     },
     {
@@ -137,7 +156,13 @@
         "Activity: follow, join, emergency"
       ],
       "area": "control",
-      "closed": true,
+      "closed": false,
+      "draft": [
+        "docs/diagrams/state_machine.drawio",
+        "docs/diagrams/activity_follow.drawio",
+        "docs/diagrams/activity_join.drawio",
+        "docs/diagrams/activity_emergency.drawio"
+      ],
       "key": 6
     },
     {
@@ -153,12 +178,16 @@
         "Sequence diagrams exported as SVG"
       ],
       "area": "communication",
-      "closed": true,
+      "closed": false,
+      "draft": [
+        "docs/diagrams/sequence_lost.drawio",
+        "docs/diagrams/sequence_join.drawio"
+      ],
       "key": 7
     },
     {
       "phase": 4,
-      "sprint": 1,
+      "sprint": 2,
       "owner": "dev",
       "reviewer": "dee",
       "priority": "high",
@@ -171,12 +200,18 @@
         "Topics and QoS"
       ],
       "area": "communication",
-      "closed": true,
+      "closed": false,
+      "draft": [
+        "docs/04-technical-design.md",
+        "docs/diagrams/dds_architecture.drawio",
+        "docs/diagrams/mqtt_vs_dds.drawio",
+        "docs/Truck_Platooning_Communication_Recommendation_EN.pdf"
+      ],
       "key": 8
     },
     {
       "phase": 4,
-      "sprint": 1,
+      "sprint": 2,
       "owner": "dee",
       "reviewer": "pra",
       "priority": "high",
@@ -189,12 +224,15 @@
         "Assumptions and failures"
       ],
       "area": "control",
-      "closed": true,
+      "closed": false,
+      "draft": [
+        "docs/04-technical-design.md"
+      ],
       "key": 9
     },
     {
       "phase": 4,
-      "sprint": 1,
+      "sprint": 2,
       "owner": "pra",
       "reviewer": "may",
       "priority": "high",
@@ -207,12 +245,15 @@
         "Timing constraint table"
       ],
       "area": "concurrency",
-      "closed": true,
+      "closed": false,
+      "draft": [
+        "docs/04-technical-design.md"
+      ],
       "key": 10
     },
     {
       "phase": 4,
-      "sprint": 1,
+      "sprint": 2,
       "owner": "may",
       "reviewer": "dan",
       "priority": "medium",
@@ -223,7 +264,10 @@
         "Decision D8 written"
       ],
       "area": "testing",
-      "closed": true,
+      "closed": false,
+      "draft": [
+        "docs/04-technical-design.md"
+      ],
       "key": 11
     },
     {
@@ -243,6 +287,7 @@
       ],
       "area": "communication",
       "closed": false,
+      "draft": [],
       "key": 12
     },
     {
@@ -260,6 +305,7 @@
       ],
       "area": "communication",
       "closed": false,
+      "draft": [],
       "key": 13
     },
     {
@@ -277,6 +323,7 @@
       ],
       "area": "control",
       "closed": false,
+      "draft": [],
       "key": 14
     },
     {
@@ -295,6 +342,7 @@
       ],
       "area": "concurrency",
       "closed": false,
+      "draft": [],
       "key": 15
     },
     {
@@ -311,6 +359,7 @@
       ],
       "area": "testing",
       "closed": false,
+      "draft": [],
       "key": 16
     },
     {
@@ -329,6 +378,7 @@
       ],
       "area": "concurrency",
       "closed": false,
+      "draft": [],
       "key": 17
     },
     {
@@ -346,6 +396,7 @@
       ],
       "area": "communication",
       "closed": false,
+      "draft": [],
       "key": 18
     },
     {
@@ -363,6 +414,7 @@
       ],
       "area": "control",
       "closed": false,
+      "draft": [],
       "key": 19
     },
     {
@@ -381,6 +433,7 @@
       ],
       "area": "communication",
       "closed": false,
+      "draft": [],
       "key": 20
     },
     {
@@ -397,6 +450,7 @@
       ],
       "area": "models-safety",
       "closed": false,
+      "draft": [],
       "key": 21
     },
     {
@@ -414,6 +468,7 @@
       ],
       "area": "concurrency",
       "closed": false,
+      "draft": [],
       "key": 22
     },
     {
@@ -431,6 +486,7 @@
       ],
       "area": "testing",
       "closed": false,
+      "draft": [],
       "key": 23
     },
     {
@@ -447,6 +503,7 @@
       ],
       "area": "communication",
       "closed": false,
+      "draft": [],
       "key": 24
     },
     {
@@ -463,6 +520,7 @@
       ],
       "area": "control",
       "closed": false,
+      "draft": [],
       "key": 25
     },
     {
@@ -479,6 +537,7 @@
       ],
       "area": "concurrency",
       "closed": false,
+      "draft": [],
       "key": 26
     },
     {
@@ -496,6 +555,7 @@
       ],
       "area": "testing",
       "closed": false,
+      "draft": [],
       "key": 27
     },
     {
@@ -512,6 +572,7 @@
       ],
       "area": "control",
       "closed": false,
+      "draft": [],
       "key": 28
     },
     {
@@ -528,6 +589,7 @@
       ],
       "area": "testing",
       "closed": false,
+      "draft": [],
       "key": 29
     },
     {
@@ -544,6 +606,7 @@
       ],
       "area": "communication",
       "closed": false,
+      "draft": [],
       "key": 30
     },
     {
@@ -560,6 +623,7 @@
       ],
       "area": "concurrency",
       "closed": false,
+      "draft": [],
       "key": 31
     },
     {
@@ -577,6 +641,7 @@
       ],
       "area": "control",
       "closed": false,
+      "draft": [],
       "key": 32
     },
     {
@@ -594,6 +659,7 @@
       ],
       "area": "models-safety",
       "closed": false,
+      "draft": [],
       "key": 33
     },
     {
@@ -611,6 +677,7 @@
       ],
       "area": "models-safety",
       "closed": false,
+      "draft": [],
       "key": 34
     },
     {
@@ -627,6 +694,7 @@
       ],
       "area": "models-safety",
       "closed": false,
+      "draft": [],
       "key": 35
     },
     {
@@ -644,6 +712,7 @@
       ],
       "area": "models-safety",
       "closed": false,
+      "draft": [],
       "key": 36
     },
     {
@@ -661,6 +730,7 @@
       ],
       "area": "concurrency",
       "closed": false,
+      "draft": [],
       "key": 37
     },
     {
@@ -678,6 +748,7 @@
       ],
       "area": "testing",
       "closed": false,
+      "draft": [],
       "key": 38
     },
     {
@@ -694,6 +765,7 @@
       ],
       "area": "models-safety",
       "closed": false,
+      "draft": [],
       "key": 39
     },
     {
@@ -710,6 +782,7 @@
       ],
       "area": "communication",
       "closed": false,
+      "draft": [],
       "key": 40
     },
     {
@@ -726,6 +799,7 @@
       ],
       "area": "control",
       "closed": false,
+      "draft": [],
       "key": 41
     },
     {
@@ -742,6 +816,7 @@
       ],
       "area": "models-safety",
       "closed": false,
+      "draft": [],
       "key": 42
     },
     {
@@ -758,6 +833,7 @@
       ],
       "area": "communication",
       "closed": false,
+      "draft": [],
       "key": 43
     },
     {
@@ -774,6 +850,7 @@
       ],
       "area": "control",
       "closed": false,
+      "draft": [],
       "key": 44
     },
     {
@@ -790,6 +867,7 @@
       ],
       "area": "concurrency",
       "closed": false,
+      "draft": [],
       "key": 45
     },
     {
@@ -806,6 +884,7 @@
       ],
       "area": "testing",
       "closed": false,
+      "draft": [],
       "key": 46
     },
     {
@@ -824,6 +903,7 @@
       ],
       "area": "concurrency",
       "closed": false,
+      "draft": [],
       "key": 47
     },
     {
@@ -841,6 +921,7 @@
       ],
       "area": "models-safety",
       "closed": false,
+      "draft": [],
       "key": 48
     },
     {
@@ -858,6 +939,7 @@
       ],
       "area": "communication",
       "closed": false,
+      "draft": [],
       "key": 49
     },
     {
@@ -875,6 +957,7 @@
       ],
       "area": "control",
       "closed": false,
+      "draft": [],
       "key": 50
     },
     {
@@ -892,6 +975,7 @@
       ],
       "area": "concurrency",
       "closed": false,
+      "draft": [],
       "key": 51
     },
     {
@@ -909,6 +993,7 @@
       ],
       "area": "testing",
       "closed": false,
+      "draft": [],
       "key": 52
     },
     {
@@ -926,6 +1011,7 @@
       ],
       "area": "models-safety",
       "closed": false,
+      "draft": [],
       "key": 53
     }
   ]
