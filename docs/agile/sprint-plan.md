@@ -1,6 +1,6 @@
 # Sprint plan and workload
 
-Generated from `.github/backlog/issues.json` when the board was created. The live status is always on the **Projects** board and in the **Milestones**; this page is the plan.
+Generated from `.github/backlog/issues.json`. The live status is always on the **Projects** board and in the **Milestones**; this page is the plan. Everything starts as *not done*.
 
 Sprint length: 2 weeks. Dates are set by the team at sprint planning (they depend on the deadline).
 
@@ -8,8 +8,8 @@ Sprint length: 2 weeks. Dates are set by the team at sprint planning (they depen
 
 | Sprint | Goal | Issues |
 |---|---|---|
-| 1 | Phases 1 to 4: problem, requirements, models, technical design (DONE) | 11 |
-| 2 | Phase 5 core: DDS integration, message check, SafeStop, baseline improvements, build and CI | 6 |
+| 1 | Phases 1 to 3: problem definition, requirements, models | 7 |
+| 2 | Phase 4 (technical design) and Phase 5 core: DDS integration, message check, SafeStop, baseline improvements, build and CI | 10 |
 | 3 | Phase 5 rest (QoS, join, leave, emergency) and Phase 6 (timing and performance) | 9 |
 | 4 | Phase 7: tests, safety analysis, stability | 10 |
 | 5 | Phase 8: full run, evaluation against the baseline, results | 5 |
@@ -17,17 +17,15 @@ Sprint length: 2 weeks. Dates are set by the team at sprint planning (they depen
 
 ## Workload per member
 
-| Member | Area | Issues owned | Open now | Reviews |
-|---|---|---|---|---|
-| Devashish Despande | communication | 11 | 9 | 11 |
-| Deepa Halapeti | control | 10 | 8 | 11 |
-| Prasad Hule | concurrency | 11 | 9 | 11 |
-| Mayuresh Kumbhar | testing | 9 | 7 | 11 |
-| Daniel Rfaiee | models-safety | 12 | 9 | 9 |
+| Member | Area | Issues owned | Reviews |
+|---|---|---|---|
+| Devashish Despande | communication | 11 | 11 |
+| Deepa Halapeti | control | 10 | 11 |
+| Prasad Hule | concurrency | 11 | 11 |
+| Mayuresh Kumbhar | testing | 9 | 11 |
+| Daniel Rfaiee | models-safety | 12 | 9 |
 
 ## All tasks by phase
-
-Issue numbers are assigned by GitHub when the backlog is created (they follow this order).
 
 | Phase | Task | Owner | Reviewer | Sprint | Priority | Req. |
 |---|---|---|---|---|---|---|
@@ -38,10 +36,10 @@ Issue numbers are assigned by GitHub when the backlog is created (they follow th
 | 3 | Block diagrams and follower context | Daniel Rfaiee | Devashish Despande | 1 | high | - |
 | 3 | State machine and activity diagrams | Deepa Halapeti | Prasad Hule | 1 | high | R7,R12 |
 | 3 | Sequence diagrams (normal, lost messages, join) | Devashish Despande | Deepa Halapeti | 1 | medium | R5-R8 |
-| 4 | Communication architecture: DDS decision, topics, QoS | Devashish Despande | Deepa Halapeti | 1 | high | R5,R6,R7 |
-| 4 | Control behaviour design | Deepa Halapeti | Prasad Hule | 1 | high | R3,R4,R9 |
-| 4 | Concurrency, synchronization and timing design | Prasad Hule | Mayuresh Kumbhar | 1 | high | R10,R11 |
-| 4 | OpenMP use and performance approach | Mayuresh Kumbhar | Daniel Rfaiee | 1 | medium | R11 |
+| 4 | Communication architecture: DDS decision, topics, QoS | Devashish Despande | Deepa Halapeti | 2 | high | R5,R6,R7 |
+| 4 | Control behaviour design | Deepa Halapeti | Prasad Hule | 2 | high | R3,R4,R9 |
+| 4 | Concurrency, synchronization and timing design | Prasad Hule | Mayuresh Kumbhar | 2 | high | R10,R11 |
+| 4 | OpenMP use and performance approach | Mayuresh Kumbhar | Daniel Rfaiee | 2 | medium | R11 |
 | 5 | DDS integration: one process per truck, topics, QoS | Devashish Despande | Prasad Hule | 2 | high | R2,R5 |
 | 5 | Shared message check (sequence number and 300 ms timeout) | Devashish Despande | Deepa Halapeti | 2 | high | R6,R7 |
 | 5 | Controller improvements and SafeStop on radar loss | Deepa Halapeti | Devashish Despande | 2 | high | R9,R12 |
