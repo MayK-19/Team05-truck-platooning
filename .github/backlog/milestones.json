@@ -1,0 +1,38 @@
+[
+  {
+    "title": "Phase 1 - Problem definition",
+    "description": "Scope, objectives, why the project is needed, the problem."
+  },
+  {
+    "title": "Phase 2 - Requirements and system analysis",
+    "description": "Requirements, system boundary, actors, use cases, operating scenarios."
+  },
+  {
+    "title": "Phase 3 - Architecture and behaviour modelling",
+    "description": "SysML-style blocks, activity, sequence and state diagrams."
+  },
+  {
+    "title": "Phase 4 - Technical design and decisions",
+    "description": "Communication (DDS), control, concurrency, synchronization, timing constraints."
+  },
+  {
+    "title": "Phase 5 - Implementation",
+    "description": "Improve the baseline, integrate DDS, keep the control functionality."
+  },
+  {
+    "title": "Phase 6 - Scheduling and performance analysis",
+    "description": "Task timing, execution time, scheduling (RMS) and performance."
+  },
+  {
+    "title": "Phase 7 - Verification, validation and safety",
+    "description": "Inspections, unit, defect and interface tests, fault-tree analysis."
+  },
+  {
+    "title": "Phase 8 - Integration and final evaluation",
+    "description": "Run the complete platoon and compare with the baseline."
+  },
+  {
+    "title": "Phase 9 - Documentation and presentation",
+    "description": "IEEE paper, GitHub repository, final presentation, contribution record."
+  }
+]

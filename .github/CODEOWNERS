@@ -1,0 +1,18 @@
+# The owners of a path are asked to review changes to it automatically.
+# Every path has at least two owners, because nobody can approve their own pull request.
+# Devashish Despande (communication): add his GitHub login to the DDS lines once we know it.
+
+/docs/02-requirements.md           @danial-rafiee @Deepa-FH
+/docs/03-architecture-behaviour.md @danial-rafiee @Deepa-FH
+/docs/07-*                         @danial-rafiee @MayK-19
+/docs/diagrams/                    @danial-rafiee @Deepa-FH
+/docs/04-technical-design.md       @prasadhule001 @Deepa-FH @MayK-19
+/docs/06-*                         @prasadhule001 @MayK-19
+/src/platoon.h                     @Deepa-FH @prasadhule001
+/src/platoon_threads.c             @prasadhule001 @MayK-19
+/src/platoon_openmp.c              @MayK-19 @danial-rafiee
+/src/*dds*                         @prasadhule001 @Deepa-FH
+/src/*.idl                         @prasadhule001 @Deepa-FH
+/tests/                            @MayK-19 @Deepa-FH
+/.github/                          @prasadhule001 @MayK-19
+/docs/agile/                       @prasadhule001 @MayK-19

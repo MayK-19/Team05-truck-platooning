@@ -1,0 +1,56 @@
+# Automatic checks on every pull request and on main.
+# A red cross on a pull request means: fix it before the merge.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  docs:
+    name: Docs - links and diagrams
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check markdown links and diagram pairs
+        run: python3 tools/check_docs.py
+
+  build:
+    name: Build - code compiles
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build (only when the repository has code)
+        run: |
+          if [ ! -f src/Makefile ] && ! ls src/*.c >/dev/null 2>&1; then
+            echo "No code in this branch yet (Phase 5 not started). Nothing to build."
+            exit 0
+          fi
+          sudo apt-get update
+          sudo apt-get install -y build-essential cyclonedds-dev || sudo apt-get install -y build-essential
+          cd src
+          if [ -f Makefile ]; then make; else
+            gcc -Wall -pthread platoon_threads.c -o platoon_threads
+            gcc -Wall -O2 -fopenmp platoon_openmp.c -o platoon_openmp
+          fi
+
+  tests:
+    name: Tests - run test cases
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run tests (only when tests exist)
+        run: |
+          if [ ! -d tests ] || [ -z "$(ls -A tests 2>/dev/null)" ]; then
+            echo "No tests yet (Phase 7). Nothing to run."
+            exit 0
+          fi
+          sudo apt-get update
+          sudo apt-get install -y build-essential cyclonedds-dev || sudo apt-get install -y build-essential
+          make -C src
+          if [ -f tests/Makefile ]; then make -C tests test; else bash tests/run_all.sh; fi

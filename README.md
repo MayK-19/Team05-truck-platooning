@@ -18,11 +18,13 @@ We work in 9 phases. **Phases 1 to 4 (design) are done and in review. Phases 5 t
 | 2 | Requirements and system analysis (ESE) | Done, in review | [docs/02-requirements.md](docs/02-requirements.md) |
 | 3 | System architecture and behaviour modelling (ESE + DPS) | Done, in review | [docs/03-architecture-behaviour.md](docs/03-architecture-behaviour.md) |
 | 4 | Technical design and decisions (DPS + ESE) | Done, in review | [docs/04-technical-design.md](docs/04-technical-design.md) |
-| 5 | Implementation (DPS): improve the baseline, integrate DDS | **Open** (baseline: tag `baseline-sprint1`, first DDS prototype: commit `a1b2e25` in the history) | - |
-| 6 | Scheduling and performance analysis | Open | - |
-| 7 | Verification, validation and safety (ESE) | Open | - |
-| 8 | Integration and final evaluation, comparison with the baseline | Open | - |
-| 9 | Documentation and presentation (IEEE paper, repository, slides, contribution record) | Open | - |
+| 5 | Implementation (DPS): improve the baseline, integrate DDS | **Open** (baseline: tag `baseline-sprint1`, first DDS prototype: commit `a1b2e25` in the history) | [docs/05-implementation.md](docs/05-implementation.md) |
+| 6 | Scheduling and performance analysis | Open | [docs/06-timing-performance.md](docs/06-timing-performance.md) |
+| 7 | Verification, validation and safety (ESE) | Open | [docs/07-verification-safety.md](docs/07-verification-safety.md) |
+| 8 | Integration and final evaluation, comparison with the baseline | Open | [docs/08-evaluation.md](docs/08-evaluation.md) |
+| 9 | Documentation and presentation (IEEE paper, repository, slides, contribution record) | Open | [docs/09-documentation/](docs/09-documentation/README.md) |
+
+**Live progress:** every phase is a [Milestone](https://github.com/MayK-19/Team05-truck-platooning/milestones) with a progress bar. Every task is an issue on the [Project board](https://github.com/MayK-19/Team05-truck-platooning/projects). See [Where to see the progress](#where-to-see-the-progress) below.
 
 ## Files
 
@@ -32,6 +34,9 @@ We work in 9 phases. **Phases 1 to 4 (design) are done and in review. Phases 5 t
 | [docs/02-requirements.md](docs/02-requirements.md) | Boundary, actors, use cases, scenarios, requirements R1 to R14 |
 | [docs/03-architecture-behaviour.md](docs/03-architecture-behaviour.md) | Block, activity, sequence and state diagrams |
 | [docs/04-technical-design.md](docs/04-technical-design.md) | Decisions: communication (DDS), control, concurrency, synchronization, timing |
+| [docs/05-implementation.md](docs/05-implementation.md) to [docs/09-documentation/](docs/09-documentation/README.md) | Phases 5 to 9 (filled as the work is done) |
+| [docs/agile/](docs/agile/) | Working agreement, sprint plan, sprint reviews, board setup |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | **How to work: branches, commits, pull requests, review** |
 | [docs/diagrams/](docs/diagrams/) | All diagrams as editable draw.io files (+ SVG pictures) |
 | [docs/Truck_Platooning_Communication_Recommendation_EN.pdf](docs/Truck_Platooning_Communication_Recommendation_EN.pdf) | Written recommendation for the communication choice |
 | tag `baseline-sprint1` | **Baseline code** (Sprint 1: Pthreads and OpenMP). Not in the `test` branch, because Phase 5 has not started. |
@@ -54,37 +59,36 @@ There is no code on this branch. The code belongs to Phase 5 and later.
 | Mayuresh Kumbhar | OpenMP, performance, testing |
 | Daniel Rfaiee | Requirements, models, safety (ESE) |
 
-## How we work on GitHub
+## How we work (agile)
 
-1. Every task is an **issue** with a goal, a "done when" list, an owner and a reviewer.
-2. The board has the columns **To do, In progress, Review, Done**.
-3. We work on a **branch** (for example `issue-7-timeout`) and open a **pull request** that says `Closes #7`.
-4. The reviewer checks it and merges it. Nobody merges their own work.
-5. A task is **done** when the "done when" list is met, it is reviewed, and the status here is updated.
+We work in 2-week **sprints**. Every task is a **GitHub issue** with an owner, a reviewer, a phase and a "done when" list. Every task is finished by a **pull request** from a short branch (`<name>/<issue>-<short-title>`) into `main`, reviewed by another team member and merged with a merge commit, so every commit stays visible under its author.
+
+Full rules: [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/agile/working-agreement.md](docs/agile/working-agreement.md).
+
+## Where to see the progress
+
+| Question | Where |
+|---|---|
+| How much of each phase is done? | **Issues → Milestones** (Phase 1 to Phase 9, with progress bars) |
+| What is pending, who owns it, what is next? | **Projects** → backlog table (grouped by phase), sprint board, roadmap |
+| What did each member do? | **Insights → Contributors** (commits on `main`), pull requests by author, `docs/09-documentation/contribution-record.md` |
+| Who reviewed what? | **Pull requests** → closed, filter "reviewed-by" |
+| Do the checks pass? | **Actions** tab (build, tests, docs links) |
+| What is the plan? | [docs/agile/sprint-plan.md](docs/agile/sprint-plan.md) |
+| What happened in a sprint? | [docs/agile/sprint-1.md](docs/agile/sprint-1.md), `sprint-2.md`, ... |
 
 ## Backlog
 
-Order of work: requirements → design and models → code → analysis and tests.
+The backlog lives on the **Project board**, not in this file, so there is one single source of truth. It has 53 tasks over the 9 phases. The plan and the workload per member are in [docs/agile/sprint-plan.md](docs/agile/sprint-plan.md).
 
-| Issue | Task | Phase | Done when | Req. | Owner / Reviewer | Status |
-|---|---|---|---|---|---|---|
-| #1 | Write requirements | 2 | Each has an ID and a check method | all | Daniel Rfaiee / Devashish Despande | Review |
-| #2 | Use case, block, activity diagrams | 2, 3 | Diagrams show on GitHub | R1, R2 | Daniel Rfaiee / Devashish Despande | Review |
-| #3 | Communication design (DDS topics, QoS) | 4 | Data, state machine, sequence diagram | R5-R7 | Devashish Despande / Deepa Halapeti | Review |
-| #4 | Distance control design | 4 | Formula and assumptions written | R3, R4, R9 | Deepa Halapeti / Prasad Hule | Review |
-| #15 | Concurrency, synchronization and timing design | 4 | Decisions D6 to D9 written | R10, R11 | Prasad Hule / Mayuresh Kumbhar | Review |
-| #5 | Improve the Pthreads simulation | 5 | Runs with 3 trucks and stops cleanly | R10 | Prasad Hule / Mayuresh Kumbhar | Baseline exists |
-| #6 | Improve the OpenMP speed test | 5 | Same result with 1, 2, 4, 8 threads | R11 | Mayuresh Kumbhar / Daniel Rfaiee | Baseline exists |
-| #13 | Integrate DDS (one program per truck) | 5 | 3 trucks run as 3 programs | R2, R5 | Devashish Despande / Prasad Hule | To do (prototype in commit `a1b2e25`) |
-| #7 | Detect lost messages | 5 | Follower switches to radar after 300 ms | R7 | Devashish Despande / Deepa Halapeti | In progress |
-| #14 | Use DDS Deadline and Liveliness QoS | 5 | The 300 ms timeout comes from DDS | R7 | Devashish Despande / Deepa Halapeti | To do |
-| #12 | Join, leave, emergency | 5 | Works in the simulation | R8, R14 | Devashish Despande / Deepa Halapeti | To do |
-| #9 | Timing analysis (WCET, RMS) | 6 | Execution times measured, RMS check | - | Prasad Hule / Mayuresh Kumbhar | To do |
-| #8 | Test cases | 7 | One test each for R3-R7 | R3-R7 | Mayuresh Kumbhar / Daniel Rfaiee | To do |
-| #10 | Fault trees and parametric diagram | 7 | 2 fault trees, 1 parametric diagram | R4, R12 | Daniel Rfaiee / Devashish Despande | To do |
-| #11 | Stability check | 7 | 5 trucks, distance error does not grow | R13 | Deepa Halapeti / Prasad Hule | To do |
-| #16 | Final evaluation against the baseline | 8 | Same scenarios, results compared | all | to assign | To do |
-| #17 | IEEE paper, presentation, contribution record | 9 | Handed in | - | to assign | To do |
+| Sprint | Goal |
+|---|---|
+| 1 | Phases 1 to 4 (done) |
+| 2 | Phase 5 core: DDS integration, message check, SafeStop, baseline improvements, build and CI |
+| 3 | Phase 5 rest (QoS, join, leave, emergency) and Phase 6 (timing and performance) |
+| 4 | Phase 7: tests, safety analysis, stability |
+| 5 | Phase 8: full run and evaluation against the baseline |
+| 6 | Phase 9: paper, slides, repository cleanup, contribution record |
 
 ## Risks and open points
 

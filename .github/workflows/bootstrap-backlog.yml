@@ -1,0 +1,97 @@
+# Creates the labels, the 9 phase milestones and all backlog issues from .github/backlog/*.json
+# Run ONCE by hand: Actions tab -> "Bootstrap backlog" -> Run workflow.
+# It is safe to run again: things that already exist are skipped.
+name: Bootstrap backlog
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only print what would be created"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  bootstrap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create labels, milestones and issues
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const dry = ${{ inputs.dry_run }};
+            const read = f => JSON.parse(fs.readFileSync('.github/backlog/' + f, 'utf8'));
+            const labels = read('labels.json');
+            const milestones = read('milestones.json');
+            const backlog = read('issues.json');
+            const { owner, repo } = context.repo;
+
+            // ---- labels ----
+            const haveLabels = new Set((await github.paginate(github.rest.issues.listLabelsForRepo,
+              { owner, repo, per_page: 100 })).map(l => l.name));
+            for (const l of labels) {
+              if (haveLabels.has(l.name)) continue;
+              core.info('label: ' + l.name);
+              if (!dry) await github.rest.issues.createLabel({ owner, repo, ...l });
+            }
+
+            // ---- milestones ----
+            const haveMs = {};
+            for (const m of await github.paginate(github.rest.issues.listMilestones,
+              { owner, repo, state: 'all', per_page: 100 })) haveMs[m.title] = m.number;
+            for (const m of milestones) {
+              if (haveMs[m.title]) continue;
+              core.info('milestone: ' + m.title);
+              if (!dry) {
+                const r = await github.rest.issues.createMilestone({ owner, repo, title: m.title, description: m.description });
+                haveMs[m.title] = r.data.number;
+              }
+            }
+
+            // ---- issues ----
+            const haveIssues = new Set((await github.paginate(github.rest.issues.listForRepo,
+              { owner, repo, state: 'all', per_page: 100 })).filter(i => !i.pull_request).map(i => i.title));
+            const team = backlog.team;
+            const msTitle = p => milestones[p - 1].title;
+            let created = 0;
+            for (const i of backlog.issues) {
+              const title = `[P${i.phase}] ${i.title}`;
+              if (haveIssues.has(title)) continue;
+              const o = team[i.owner], r = team[i.reviewer];
+              const body = [
+                `**User story:** ${i.story}`,
+                '',
+                `| Phase | Sprint | Owner | Reviewer | Priority | Requirements |`,
+                `|---|---|---|---|---|---|`,
+                `| ${i.phase} - ${backlog.phases[i.phase]} | ${i.sprint} | ${o.name} | ${r.name} | ${i.priority} | ${i.req} |`,
+                '',
+                '**Done when**',
+                ...i.done.map(d => `- [ ] ${d}`),
+                '',
+                '**Definition of Done:** criteria above met, pull request reviewed by the reviewer and merged, status and docs updated.',
+                '',
+                i.closed ? '_This work was finished in Sprint 1, before this board existed. See the commit history of `docs/`._'
+                         : '_Work on a branch `<name>/<issue>-<short-title>`, open a pull request with `Closes #<this issue>`._'
+              ].join('\n');
+              const lbls = [`phase-${i.phase}`, `area:${i.area}`, `priority:${i.priority}`, `sprint-${i.sprint}`, 'type:task'];
+              core.info(`issue: ${title}  (${o.name} -> ${r.name})`);
+              if (dry) continue;
+              const res = await github.rest.issues.create({
+                owner, repo, title, body, labels: lbls,
+                milestone: haveMs[msTitle(i.phase)],
+                assignees: o.github ? [o.github] : []
+              });
+              created++;
+              if (i.closed) {
+                await github.rest.issues.update({ owner, repo, issue_number: res.data.number,
+                  state: 'closed', state_reason: 'completed' });
+              }
+            }
+            core.info(`done, ${created} issues created`);
