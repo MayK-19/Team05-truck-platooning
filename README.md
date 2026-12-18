@@ -1,4 +1,4 @@
-# Truck Platooning (DPS + ESE) ..
+# Truck Platooning (DPS + ESE) .
 
 Semester project, FH Dortmund. A **leader truck** is driven by a person. **Follower trucks** drive behind it automatically and keep a safe distance, using their radar and wireless messages (DDS) from the truck in front.
 
