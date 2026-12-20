@@ -82,11 +82,42 @@ Braking delay is not considered in the initial controller design.
 
 ## 7. Failure Handling
 
-V2V message loss: Switch to radar-based ACC operation with a larger following gap.
-
-Radar data loss: Enter SafeStop and apply braking until the truck stops.
-
-Emergency braking: An emergency-brake message is used to inform other trucks.
 
 
+7.1 V2V Communication Failure
 
+If valid V2V communication is unavailable:
+
+The follower switches from CACC to ACC.
+
+The controller stops using the front truck's V2V acceleration information.
+
+The desired following gap is increased.
+
+The follower continues driving using radar information.
+
+When valid V2V messages return, the follower can switch back to CACC.
+
+7.2 Radar Data Loss
+
+If radar data becomes unavailable:
+
+The follower enters SafeStop behaviour.
+
+The follower applies maximum braking using the configured deceleration limit.
+
+The truck continues braking until it reaches a standstill.
+
+The controller must not continue normal distance control using the last available radar value.
+
+Other trucks should be notified about the emergency condition.
+
+7.3 Emergency Braking
+
+If the leader performs emergency braking:
+
+Emergency braking information is communicated through the EmergencyBrake topic.
+
+Follower trucks use the available emergency information to respond.
+
+The controller applies the configured acceleration limits.
