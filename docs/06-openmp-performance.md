@@ -95,7 +95,7 @@ The machines, compilers and cache sizes are different, so the columns show how m
 
 ## Limits
 
-- The virtual machine shares its hardware with others. Single runs differ by up to about 50 % from each other.
+- The virtual machine shares its hardware with others. For one setting, the slowest run took up to 1.9 times as long as the fastest (4 threads, 1 000 trucks).
 - 8 threads were only tested on 4 CPUs. The same script should run on a computer with at least 8 hardware threads.
 - Only the default loop schedule was tested. All trucks need nearly the same work, so an equal split fits.
 - These are average run times. They are no worst case times and prove no deadline (that is issue #25).
