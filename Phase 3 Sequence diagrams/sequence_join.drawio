@@ -1,0 +1,247 @@
+<mxfile host="app.diagrams.net" version="24.7.17">
+  <diagram id="page-join" name="Joining (R8)">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="&lt;b&gt;Phase 3 Sequence Diagram 3 — Platoon Joining (R8)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#475569&quot;&gt;JoinRequest(truckId), JoinAnswer(ACCEPT/REJECT), rear-slot maneuver &amp; CACC engagement&lt;/font&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="60" y="18" width="1470" height="48" as="geometry" />
+        </mxCell>
+
+        <mxCell id="3" value="&lt;b&gt;Joining Truck&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ccfbf1;strokeColor=#0d9488;fontColor=#0f172a;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="95" width="170" height="46" as="geometry" />
+        </mxCell>
+
+        <mxCell id="4" value="" style="endArrow=none;dashed=1;html=1;strokeColor=#94a3b8;strokeWidth=1.5;dashPattern=6 6;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="145" y="141" as="sourcePoint" />
+            <mxPoint x="145" y="1025" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="5" value="Joining Truck" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ccfbf1;strokeColor=#0d9488;fontColor=#334155;fontSize=10;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="1025" width="170" height="34" as="geometry" />
+        </mxCell>
+
+        <mxCell id="6" value="&lt;b&gt;DDS / Network&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0e7ff;strokeColor=#4f46e5;fontColor=#0f172a;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="270" y="95" width="170" height="46" as="geometry" />
+        </mxCell>
+
+        <mxCell id="7" value="" style="endArrow=none;dashed=1;html=1;strokeColor=#94a3b8;strokeWidth=1.5;dashPattern=6 6;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="355" y="141" as="sourcePoint" />
+            <mxPoint x="355" y="1025" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="8" value="DDS / Network" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0e7ff;strokeColor=#4f46e5;fontColor=#334155;fontSize=10;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="270" y="1025" width="170" height="34" as="geometry" />
+        </mxCell>
+
+        <mxCell id="9" value="&lt;b&gt;Front / Leader Truck&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#0f172a;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="480" y="95" width="170" height="46" as="geometry" />
+        </mxCell>
+
+        <mxCell id="10" value="" style="endArrow=none;dashed=1;html=1;strokeColor=#94a3b8;strokeWidth=1.5;dashPattern=6 6;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="565" y="141" as="sourcePoint" />
+            <mxPoint x="565" y="1025" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="11" value="Front / Leader Truck" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#334155;fontSize=10;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="480" y="1025" width="170" height="34" as="geometry" />
+        </mxCell>
+
+        <mxCell id="12" value="&lt;b&gt;Follower Comm Check&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#d97706;fontColor=#0f172a;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="690" y="95" width="170" height="46" as="geometry" />
+        </mxCell>
+
+        <mxCell id="13" value="" style="endArrow=none;dashed=1;html=1;strokeColor=#94a3b8;strokeWidth=1.5;dashPattern=6 6;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="775" y="141" as="sourcePoint" />
+            <mxPoint x="775" y="1025" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="14" value="Follower Comm Check" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#d97706;fontColor=#334155;fontSize=10;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="690" y="1025" width="170" height="34" as="geometry" />
+        </mxCell>
+
+        <mxCell id="15" value="&lt;b&gt;Radar / Sensors&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;fontColor=#0f172a;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="900" y="95" width="170" height="46" as="geometry" />
+        </mxCell>
+
+        <mxCell id="16" value="" style="endArrow=none;dashed=1;html=1;strokeColor=#94a3b8;strokeWidth=1.5;dashPattern=6 6;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="985" y="141" as="sourcePoint" />
+            <mxPoint x="985" y="1025" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="17" value="Radar / Sensors" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;fontColor=#334155;fontSize=10;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="900" y="1025" width="170" height="34" as="geometry" />
+        </mxCell>
+
+        <mxCell id="18" value="&lt;b&gt;Controller (CACC/ACC)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3e8ff;strokeColor=#7c3aed;fontColor=#0f172a;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="95" width="170" height="46" as="geometry" />
+        </mxCell>
+
+        <mxCell id="19" value="" style="endArrow=none;dashed=1;html=1;strokeColor=#94a3b8;strokeWidth=1.5;dashPattern=6 6;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1195" y="141" as="sourcePoint" />
+            <mxPoint x="1195" y="1025" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="20" value="Controller (CACC/ACC)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3e8ff;strokeColor=#7c3aed;fontColor=#334155;fontSize=10;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="1025" width="170" height="34" as="geometry" />
+        </mxCell>
+
+        <mxCell id="21" value="&lt;b&gt;Actuators&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#dc2626;fontColor=#0f172a;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1320" y="95" width="170" height="46" as="geometry" />
+        </mxCell>
+
+        <mxCell id="22" value="" style="endArrow=none;dashed=1;html=1;strokeColor=#94a3b8;strokeWidth=1.5;dashPattern=6 6;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1405" y="141" as="sourcePoint" />
+            <mxPoint x="1405" y="1025" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="23" value="Actuators" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#dc2626;fontColor=#334155;fontSize=10;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1320" y="1025" width="170" height="34" as="geometry" />
+        </mxCell>
+
+        <mxCell id="24" value="JoinRequest(truckId)" style="endArrow=classic;html=1;rounded=0;strokeColor=#0f172a;strokeWidth=1.6;labelBackgroundColor=#ffffff;fontSize=10;fontColor=#0f172a;align=center;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="145" y="177" as="sourcePoint" />
+            <mxPoint x="355" y="177" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="25" value="deliver(JoinRequest)" style="endArrow=classic;html=1;rounded=0;strokeColor=#0f172a;strokeWidth=1.6;dashed=1;dashPattern=5 4;labelBackgroundColor=#ffffff;fontSize=10;fontColor=#0f172a;align=center;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="355" y="223" as="sourcePoint" />
+            <mxPoint x="565" y="223" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="26" value="JoinAnswer(ACCEPT, rearSlot)" style="endArrow=classic;html=1;rounded=0;strokeColor=#0d9488;strokeWidth=1.6;labelBackgroundColor=#ffffff;fontSize=10;fontColor=#0d9488;align=center;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="565" y="303" as="sourcePoint" />
+            <mxPoint x="355" y="303" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="27" value="deliver(JoinAnswer: ACCEPT)" style="endArrow=classic;html=1;rounded=0;strokeColor=#0d9488;strokeWidth=1.6;dashed=1;dashPattern=5 4;labelBackgroundColor=#ffffff;fontSize=10;fontColor=#0d9488;align=center;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="355" y="349" as="sourcePoint" />
+            <mxPoint x="145" y="349" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="28" value="monitorRearGapAndLane()" style="endArrow=classic;html=1;rounded=0;strokeColor=#0f172a;strokeWidth=1.6;labelBackgroundColor=#ffffff;fontSize=10;fontColor=#0f172a;align=center;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="145" y="395" as="sourcePoint" />
+            <mxPoint x="985" y="395" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="29" value="maneuver behind last platoon truck" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#0d9488;strokeWidth=1.5;fontSize=10;fontColor=#0d9488;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="145" y="441" as="sourcePoint" />
+            <mxPoint x="145" y="467" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="210" y="441" />
+              <mxPoint x="210" y="467" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="30" value="enableCACC(rearSlot)" style="endArrow=classic;html=1;rounded=0;strokeColor=#0f172a;strokeWidth=1.6;labelBackgroundColor=#ffffff;fontSize=10;fontColor=#0f172a;align=center;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="145" y="495" as="sourcePoint" />
+            <mxPoint x="1195" y="495" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="31" value="publish(WirelessMsg, RoadState)" style="endArrow=classic;html=1;rounded=0;strokeColor=#0f172a;strokeWidth=1.6;labelBackgroundColor=#ffffff;fontSize=10;fontColor=#0f172a;align=center;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="565" y="541" as="sourcePoint" />
+            <mxPoint x="355" y="541" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="32" value="deliver(WirelessMsg, RoadState)" style="endArrow=classic;html=1;rounded=0;strokeColor=#0f172a;strokeWidth=1.6;dashed=1;dashPattern=5 4;labelBackgroundColor=#ffffff;fontSize=10;fontColor=#0f172a;align=center;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="355" y="587" as="sourcePoint" />
+            <mxPoint x="775" y="587" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="33" value="telemetry -&gt; begin following (0.8s)" style="endArrow=classic;html=1;rounded=0;strokeColor=#0f172a;strokeWidth=1.6;labelBackgroundColor=#ffffff;fontSize=10;fontColor=#0f172a;align=center;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="775" y="633" as="sourcePoint" />
+            <mxPoint x="1195" y="633" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="34" value="applyAccelBrakeCmd(cmd)" style="endArrow=classic;html=1;rounded=0;strokeColor=#0f172a;strokeWidth=1.6;labelBackgroundColor=#ffffff;fontSize=10;fontColor=#0f172a;align=center;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1195" y="679" as="sourcePoint" />
+            <mxPoint x="1405" y="679" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="35" value="JoinAnswer(REJECT, reason)" style="endArrow=classic;html=1;rounded=0;strokeColor=#dc2626;strokeWidth=1.6;labelBackgroundColor=#ffffff;fontSize=10;fontColor=#dc2626;align=center;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="565" y="755" as="sourcePoint" />
+            <mxPoint x="355" y="755" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="36" value="deliver(JoinAnswer: REJECT)" style="endArrow=classic;html=1;rounded=0;strokeColor=#dc2626;strokeWidth=1.6;dashed=1;dashPattern=5 4;labelBackgroundColor=#ffffff;fontSize=10;fontColor=#dc2626;align=center;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="355" y="801" as="sourcePoint" />
+            <mxPoint x="145" y="801" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="37" value="remain standalone / abort join" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#dc2626;strokeWidth=1.5;fontSize=10;fontColor=#dc2626;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="145" y="847" as="sourcePoint" />
+            <mxPoint x="145" y="873" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="210" y="847" />
+              <mxPoint x="210" y="873" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="38" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#0d9488;strokeWidth=1.6;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="259" width="1450" height="638" as="geometry" />
+        </mxCell>
+
+        <mxCell id="39" value="&lt;b&gt;alt&lt;/b&gt; [Platoon accepts join]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ecfdf5;strokeColor=#0d9488;fontSize=10;align=left;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="50" y="259" width="191" height="22" as="geometry" />
+        </mxCell>
+
+        <mxCell id="40" value="" style="endArrow=none;dashed=1;dashPattern=4 4;html=1;strokeColor=#0d9488;strokeWidth=1.4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="50" y="717" as="sourcePoint" />
+            <mxPoint x="1500" y="717" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="41" value="[Platoon rejects join]" style="text;html=1;strokeColor=none;fillColor=#ffffff;fontSize=10;fontStyle=bold;align=left;" vertex="1" parent="1">
+          <mxGeometry x="58" y="699" width="180" height="18" as="geometry" />
+        </mxCell>
+
+        <mxCell id="42" value="Branch: test | Requirements: R8 | File: sequence_join.drawio" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=10;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="60" y="1069" width="1470" height="24" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

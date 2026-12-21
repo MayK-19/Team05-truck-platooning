@@ -1,0 +1,247 @@
+<mxfile host="app.diagrams.net" version="24.7.17">
+  <diagram id="page-lost" name="Lost &amp; Restored (R6, R7)">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="&lt;b&gt;Phase 3 Sequence Diagram 2 — Lost, Stale &amp; Restored Messages (R6, R7)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot; color=&quot;#475569&quot;&gt;Dropped/duplicate/out-of-order handling, 300 ms timeout -&gt; ACC (1.6 s gap), CACC recovery&lt;/font&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="60" y="18" width="1260" height="48" as="geometry" />
+        </mxCell>
+
+        <mxCell id="3" value="&lt;b&gt;Front / Leader Truck&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#0f172a;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="95" width="170" height="46" as="geometry" />
+        </mxCell>
+
+        <mxCell id="4" value="" style="endArrow=none;dashed=1;html=1;strokeColor=#94a3b8;strokeWidth=1.5;dashPattern=6 6;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="145" y="141" as="sourcePoint" />
+            <mxPoint x="145" y="1145" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="5" value="Front / Leader Truck" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;fontColor=#334155;fontSize=10;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="1145" width="170" height="34" as="geometry" />
+        </mxCell>
+
+        <mxCell id="6" value="&lt;b&gt;DDS / Network&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0e7ff;strokeColor=#4f46e5;fontColor=#0f172a;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="270" y="95" width="170" height="46" as="geometry" />
+        </mxCell>
+
+        <mxCell id="7" value="" style="endArrow=none;dashed=1;html=1;strokeColor=#94a3b8;strokeWidth=1.5;dashPattern=6 6;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="355" y="141" as="sourcePoint" />
+            <mxPoint x="355" y="1145" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="8" value="DDS / Network" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0e7ff;strokeColor=#4f46e5;fontColor=#334155;fontSize=10;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="270" y="1145" width="170" height="34" as="geometry" />
+        </mxCell>
+
+        <mxCell id="9" value="&lt;b&gt;Follower Comm Check&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#d97706;fontColor=#0f172a;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="480" y="95" width="170" height="46" as="geometry" />
+        </mxCell>
+
+        <mxCell id="10" value="" style="endArrow=none;dashed=1;html=1;strokeColor=#94a3b8;strokeWidth=1.5;dashPattern=6 6;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="565" y="141" as="sourcePoint" />
+            <mxPoint x="565" y="1145" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="11" value="Follower Comm Check" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#d97706;fontColor=#334155;fontSize=10;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="480" y="1145" width="170" height="34" as="geometry" />
+        </mxCell>
+
+        <mxCell id="12" value="&lt;b&gt;Radar / Sensors&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;fontColor=#0f172a;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="690" y="95" width="170" height="46" as="geometry" />
+        </mxCell>
+
+        <mxCell id="13" value="" style="endArrow=none;dashed=1;html=1;strokeColor=#94a3b8;strokeWidth=1.5;dashPattern=6 6;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="775" y="141" as="sourcePoint" />
+            <mxPoint x="775" y="1145" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="14" value="Radar / Sensors" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;fontColor=#334155;fontSize=10;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="690" y="1145" width="170" height="34" as="geometry" />
+        </mxCell>
+
+        <mxCell id="15" value="&lt;b&gt;Controller (CACC/ACC)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3e8ff;strokeColor=#7c3aed;fontColor=#0f172a;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="900" y="95" width="170" height="46" as="geometry" />
+        </mxCell>
+
+        <mxCell id="16" value="" style="endArrow=none;dashed=1;html=1;strokeColor=#94a3b8;strokeWidth=1.5;dashPattern=6 6;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="985" y="141" as="sourcePoint" />
+            <mxPoint x="985" y="1145" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="17" value="Controller (CACC/ACC)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3e8ff;strokeColor=#7c3aed;fontColor=#334155;fontSize=10;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="900" y="1145" width="170" height="34" as="geometry" />
+        </mxCell>
+
+        <mxCell id="18" value="&lt;b&gt;Actuators&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#dc2626;fontColor=#0f172a;fontSize=11;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="95" width="170" height="46" as="geometry" />
+        </mxCell>
+
+        <mxCell id="19" value="" style="endArrow=none;dashed=1;html=1;strokeColor=#94a3b8;strokeWidth=1.5;dashPattern=6 6;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1195" y="141" as="sourcePoint" />
+            <mxPoint x="1195" y="1145" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="20" value="Actuators" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#dc2626;fontColor=#334155;fontSize=10;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="1145" width="170" height="34" as="geometry" />
+        </mxCell>
+
+        <mxCell id="21" value="WirelessMsg(seq=k)" style="endArrow=classic;html=1;rounded=0;strokeColor=#0f172a;strokeWidth=1.6;labelBackgroundColor=#ffffff;fontSize=10;fontColor=#0f172a;align=center;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="145" y="177" as="sourcePoint" />
+            <mxPoint x="355" y="177" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="22" value="deliver(seq=k)" style="endArrow=classic;html=1;rounded=0;strokeColor=#0f172a;strokeWidth=1.6;dashed=1;dashPattern=5 4;labelBackgroundColor=#ffffff;fontSize=10;fontColor=#0f172a;align=center;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="355" y="223" as="sourcePoint" />
+            <mxPoint x="565" y="223" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="23" value="validTelemetry(seq=k) -&gt; CACC (0.8s)" style="endArrow=classic;html=1;rounded=0;strokeColor=#0f172a;strokeWidth=1.6;labelBackgroundColor=#ffffff;fontSize=10;fontColor=#0f172a;align=center;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="565" y="269" as="sourcePoint" />
+            <mxPoint x="985" y="269" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="24" value="WirelessMsg(seq=k+1) [LOST]" style="endArrow=none;dashed=1;dashPattern=5 4;html=1;strokeColor=#dc2626;strokeWidth=1.6;fontSize=10;fontColor=#dc2626;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="145" y="315" as="sourcePoint" />
+            <mxPoint x="250.0" y="315" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="25" value="X" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#dc2626;fontStyle=bold;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="238.0" y="303" width="24" height="24" as="geometry" />
+        </mxCell>
+
+        <mxCell id="26" value="deliver(seq=k) [duplicate]" style="endArrow=classic;html=1;rounded=0;strokeColor=#d97706;strokeWidth=1.6;dashed=1;dashPattern=5 4;labelBackgroundColor=#ffffff;fontSize=10;fontColor=#d97706;align=center;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="355" y="361" as="sourcePoint" />
+            <mxPoint x="565" y="361" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="27" value="dropDuplicate(seq&lt;=lastSeq)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#d97706;strokeWidth=1.5;fontSize=10;fontColor=#d97706;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="565" y="407" as="sourcePoint" />
+            <mxPoint x="565" y="433" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="630" y="407" />
+              <mxPoint x="630" y="433" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="28" value="deliver(seq=k-1) [out-of-order]" style="endArrow=classic;html=1;rounded=0;strokeColor=#d97706;strokeWidth=1.6;dashed=1;dashPattern=5 4;labelBackgroundColor=#ffffff;fontSize=10;fontColor=#d97706;align=center;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="355" y="461" as="sourcePoint" />
+            <mxPoint x="565" y="461" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="29" value="dropStale(seq&lt;=lastSeq)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#d97706;strokeWidth=1.5;fontSize=10;fontColor=#d97706;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="565" y="507" as="sourcePoint" />
+            <mxPoint x="565" y="533" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="630" y="507" />
+              <mxPoint x="630" y="533" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="30" value="300 ms elapsed without valid new WirelessMsg" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#fef2f2;strokeColor=#dc2626;fontSize=10;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="455" y="547" width="240" height="34" as="geometry" />
+        </mxCell>
+
+        <mxCell id="31" value="timeout_300ms -&gt; switchToRadarACC()" style="endArrow=classic;html=1;rounded=0;strokeColor=#dc2626;strokeWidth=1.6;labelBackgroundColor=#ffffff;fontSize=10;fontColor=#dc2626;align=center;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="565" y="605" as="sourcePoint" />
+            <mxPoint x="985" y="605" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="32" value="readRadarAndOwnSpeed()" style="endArrow=classic;html=1;rounded=0;strokeColor=#0f172a;strokeWidth=1.6;labelBackgroundColor=#ffffff;fontSize=10;fontColor=#0f172a;align=center;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="985" y="685" as="sourcePoint" />
+            <mxPoint x="775" y="685" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="33" value="dist, relSpeed, v_own" style="endArrow=classic;html=1;rounded=0;strokeColor=#0f172a;strokeWidth=1.6;dashed=1;dashPattern=5 4;labelBackgroundColor=#ffffff;fontSize=10;fontColor=#0f172a;align=center;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="775" y="731" as="sourcePoint" />
+            <mxPoint x="985" y="731" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="34" value="gap = 5m + 1.6s*v_own; boundCmd()" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;strokeColor=#dc2626;strokeWidth=1.5;fontSize=10;fontColor=#dc2626;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="985" y="777" as="sourcePoint" />
+            <mxPoint x="985" y="803" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="1050" y="777" />
+              <mxPoint x="1050" y="803" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="35" value="applyAccelBrakeCmd(cmd)" style="endArrow=classic;html=1;rounded=0;strokeColor=#0f172a;strokeWidth=1.6;labelBackgroundColor=#ffffff;fontSize=10;fontColor=#0f172a;align=center;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="985" y="831" as="sourcePoint" />
+            <mxPoint x="1195" y="831" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="36" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#dc2626;strokeWidth=1.6;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="680" y="641" width="610" height="232" as="geometry" />
+        </mxCell>
+
+        <mxCell id="37" value="&lt;b&gt;loop&lt;/b&gt; [degraded ACC until valid msg]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fef2f2;strokeColor=#dc2626;fontSize=10;align=left;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="680" y="641" width="254" height="22" as="geometry" />
+        </mxCell>
+
+        <mxCell id="38" value="WirelessMsg(seq=k+2)" style="endArrow=classic;html=1;rounded=0;strokeColor=#16a34a;strokeWidth=1.6;labelBackgroundColor=#ffffff;fontSize=10;fontColor=#16a34a;align=center;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="145" y="895" as="sourcePoint" />
+            <mxPoint x="355" y="895" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="39" value="deliver(seq=k+2)" style="endArrow=classic;html=1;rounded=0;strokeColor=#16a34a;strokeWidth=1.6;dashed=1;dashPattern=5 4;labelBackgroundColor=#ffffff;fontSize=10;fontColor=#16a34a;align=center;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="355" y="941" as="sourcePoint" />
+            <mxPoint x="565" y="941" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="40" value="restoreCACC(seq=k+2) -&gt; 0.8s gap" style="endArrow=classic;html=1;rounded=0;strokeColor=#16a34a;strokeWidth=1.6;labelBackgroundColor=#ffffff;fontSize=10;fontColor=#16a34a;align=center;verticalAlign=bottom;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="565" y="987" as="sourcePoint" />
+            <mxPoint x="985" y="987" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="41" value="Branch: test | Requirements: R6, R7 | File: sequence_lost.drawio" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=10;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="60" y="1189" width="1260" height="24" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
