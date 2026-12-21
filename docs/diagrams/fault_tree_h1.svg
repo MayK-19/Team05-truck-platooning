@@ -1,0 +1,60 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1432" height="508" viewBox="0 0 1432 508" role="img">
+  <title>H1 fault tree — follower strikes the preceding truck</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#465566" />
+    </marker>
+  </defs>
+  <rect width="1432" height="508" fill="#ffffff" />
+  <text x="716.0" y="25.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#263746">H1 fault tree — follower strikes the preceding truck</text>
+  <text x="716.0" y="55.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="normal" fill="#263746">Scope: a following pair in straight-road simulation during a braking demand</text>
+  <rect x="496" y="82" width="440" height="48" fill="#f5f5f5" stroke="#666666" />
+  <text x="716.0" y="106.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#263746">H1: simulated gap reaches zero</text>
+  <rect x="685" y="150" width="62" height="32" fill="#dae8fc" stroke="#6c8ebf" />
+  <text x="716.0" y="166.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#263746">OR</text>
+  <polyline points="716.0,130 716.0,150" fill="none" stroke="#465566" stroke-width="1.5" />
+  <rect x="74" y="222" width="344" height="49" fill="#d5e8d4" stroke="#82b366" />
+  <text x="246.0" y="246.5" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#263746">A. Insufficient braking margin</text>
+  <polyline points="716.0,182 716,198 246,198 246.0,222" fill="none" stroke="#465566" stroke-width="1.5" />
+  <rect x="215" y="291" width="62" height="32" fill="#dae8fc" stroke="#6c8ebf" />
+  <text x="246.0" y="307.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#263746">OR</text>
+  <polyline points="246.0,271 246.0,291" fill="none" stroke="#465566" stroke-width="1.5" />
+  <rect x="20" y="363" width="216" height="95" fill="#f5f5f5" stroke="#666666" />
+  <text x="128.0" y="402.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#263746">E1. Starting gap too short</text>
+  <text x="128.0" y="419.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="normal" fill="#263746">Even with timely braking</text>
+  <polyline points="246.0,323 246,341 128,341 128.0,363" fill="none" stroke="#465566" stroke-width="1.5" />
+  <rect x="256" y="363" width="216" height="95" fill="#f5f5f5" stroke="#666666" />
+  <text x="364.0" y="402.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#263746">E2. Predecessor brakes harder</text>
+  <text x="364.0" y="419.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="normal" fill="#263746">Follower cannot match</text>
+  <polyline points="246.0,323 246,341 364,341 364.0,363" fill="none" stroke="#465566" stroke-width="1.5" />
+  <rect x="544" y="222" width="344" height="49" fill="#d5e8d4" stroke="#82b366" />
+  <text x="716.0" y="246.5" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#263746">B. Command insufficient or late</text>
+  <polyline points="716.0,182 716.0,222" fill="none" stroke="#465566" stroke-width="1.5" />
+  <rect x="685" y="291" width="62" height="32" fill="#dae8fc" stroke="#6c8ebf" />
+  <text x="716.0" y="307.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#263746">OR</text>
+  <polyline points="716.0,271 716.0,291" fill="none" stroke="#465566" stroke-width="1.5" />
+  <rect x="490" y="363" width="216" height="95" fill="#f5f5f5" stroke="#666666" />
+  <text x="598.0" y="402.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#263746">E3. Radar-loss handling late</text>
+  <text x="598.0" y="419.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="normal" fill="#263746">SafeStop starts too late</text>
+  <polyline points="716.0,323 716,341 598,341 598.0,363" fill="none" stroke="#465566" stroke-width="1.5" />
+  <rect x="726" y="363" width="216" height="95" fill="#f5f5f5" stroke="#666666" />
+  <text x="834.0" y="402.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#263746">E4. Invalid V2V data used</text>
+  <text x="834.0" y="419.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="normal" fill="#263746">Brake command too weak</text>
+  <polyline points="716.0,323 716,341 834,341 834.0,363" fill="none" stroke="#465566" stroke-width="1.5" />
+  <rect x="1014" y="222" width="344" height="49" fill="#d5e8d4" stroke="#82b366" />
+  <text x="1186.0" y="246.5" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#263746">C. Brake response insufficient</text>
+  <polyline points="716.0,182 716,198 1186,198 1186.0,222" fill="none" stroke="#465566" stroke-width="1.5" />
+  <rect x="1155" y="291" width="62" height="32" fill="#dae8fc" stroke="#6c8ebf" />
+  <text x="1186.0" y="307.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#263746">OR</text>
+  <polyline points="1186.0,271 1186.0,291" fill="none" stroke="#465566" stroke-width="1.5" />
+  <rect x="960" y="363" width="216" height="95" fill="#f5f5f5" stroke="#666666" />
+  <text x="1068.0" y="402.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#263746">E5. Brake command applied late</text>
+  <text x="1068.0" y="419.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="normal" fill="#263746">Vehicle response delayed</text>
+  <polyline points="1186.0,323 1186,341 1068,341 1068.0,363" fill="none" stroke="#465566" stroke-width="1.5" />
+  <rect x="1196" y="363" width="216" height="95" fill="#f5f5f5" stroke="#666666" />
+  <text x="1304.0" y="402.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#263746">E6. Less braking than requested</text>
+  <text x="1304.0" y="419.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="normal" fill="#263746">Vehicle response too weak</text>
+  <polyline points="1186.0,323 1186,341 1304,341 1304.0,363" fill="none" stroke="#465566" stroke-width="1.5" />
+  <text x="716.0" y="485.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="normal" fill="#263746">Count an event only when its effect uses up the braking margin.</text>
+</svg>
