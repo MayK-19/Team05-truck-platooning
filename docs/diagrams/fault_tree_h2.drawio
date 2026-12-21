@@ -1,0 +1,82 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="H2 — follower keeps using an expired update" id="fault_tree_h2">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1120" pageHeight="459">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b&gt;H2 — follower keeps using an expired update&lt;/b&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=none;strokeColor=none;fontSize=21;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="0" y="7" width="1120" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="top" value="&lt;b&gt;Expired V2V input still used&lt;/b&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontSize=16;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="300" y="58" width="520" height="51" as="geometry" />
+        </mxCell>
+        <mxCell id="and" value="&lt;b&gt;AND&lt;/b&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="529" y="125" width="62" height="33" as="geometry" />
+        </mxCell>
+        <mxCell id="first" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#465566;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;endArrow=none;" edge="1" parent="1" source="top" target="and">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="condition" value="&lt;b&gt;H2.1 Update stream expired&lt;/b&gt;&lt;br&gt;No valid update for 300 ms" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontSize=14;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="33" y="195" width="300" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="branch" value="&lt;b&gt;Control still uses cached acceleration&lt;/b&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=15;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="505" y="195" width="370" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="to_condition" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#465566;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;endArrow=none;" edge="1" parent="1" source="and" target="condition">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="560" y="176" />
+              <mxPoint x="183" y="176" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="to_branch" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#465566;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;endArrow=none;" edge="1" parent="1" source="and" target="branch">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="560" y="176" />
+              <mxPoint x="690" y="176" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="or" value="&lt;b&gt;OR&lt;/b&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="659" y="278" width="62" height="33" as="geometry" />
+        </mxCell>
+        <mxCell id="to_or" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#465566;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;endArrow=none;" edge="1" parent="1" source="branch" target="or">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="H2.2" value="&lt;b&gt;H2.2 Timer expires late&lt;/b&gt;&lt;br&gt;Invalid input resets the timer" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontSize=13;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="328" y="347" width="232" height="69" as="geometry" />
+        </mxCell>
+        <mxCell id="to_H2.2" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#465566;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;endArrow=none;" edge="1" parent="1" source="or" target="H2.2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="690" y="329" />
+              <mxPoint x="444" y="329" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="H2.3" value="&lt;b&gt;H2.3 ACC transition late&lt;/b&gt;&lt;br&gt;Control switches to ACC too late" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontSize=13;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="574" y="347" width="232" height="69" as="geometry" />
+        </mxCell>
+        <mxCell id="to_H2.3" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#465566;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;endArrow=none;" edge="1" parent="1" source="or" target="H2.3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="H2.4" value="&lt;b&gt;H2.4 ACC still uses V2V&lt;/b&gt;&lt;br&gt;Cached acceleration still enabled" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontSize=13;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="820" y="347" width="232" height="69" as="geometry" />
+        </mxCell>
+        <mxCell id="to_H2.4" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#465566;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;endArrow=none;" edge="1" parent="1" source="or" target="H2.4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="690" y="329" />
+              <mxPoint x="936" y="329" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="note" value="Scope: the follower is already following and simulated radar remains usable." style="html=1;whiteSpace=wrap;rounded=0;fillColor=none;strokeColor=none;fontSize=14;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="0" y="424" width="1120" height="28" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

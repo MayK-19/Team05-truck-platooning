@@ -1,0 +1,82 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="H3 — follower uses a stale received sample" id="fault_tree_h3">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1120" pageHeight="459">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b&gt;H3 — follower uses a stale received sample&lt;/b&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=none;strokeColor=none;fontSize=21;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="0" y="7" width="1120" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="top" value="&lt;b&gt;Stale received update used&lt;/b&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontSize=16;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="300" y="58" width="520" height="51" as="geometry" />
+        </mxCell>
+        <mxCell id="and" value="&lt;b&gt;AND&lt;/b&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="529" y="125" width="62" height="33" as="geometry" />
+        </mxCell>
+        <mxCell id="first" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#465566;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;endArrow=none;" edge="1" parent="1" source="top" target="and">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="condition" value="&lt;b&gt;H3.4 Sample used in CACC&lt;/b&gt;&lt;br&gt;Accepted value reaches control" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontSize=14;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="787" y="195" width="300" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="branch" value="&lt;b&gt;Stale sample passes validation&lt;/b&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=15;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="245" y="195" width="370" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="to_condition" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#465566;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;endArrow=none;" edge="1" parent="1" source="and" target="condition">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="560" y="176" />
+              <mxPoint x="937" y="176" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="to_branch" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#465566;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;endArrow=none;" edge="1" parent="1" source="and" target="branch">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="560" y="176" />
+              <mxPoint x="430" y="176" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="or" value="&lt;b&gt;OR&lt;/b&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="399" y="278" width="62" height="33" as="geometry" />
+        </mxCell>
+        <mxCell id="to_or" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#465566;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;endArrow=none;" edge="1" parent="1" source="branch" target="or">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="H3.1" value="&lt;b&gt;H3.1 Old sequence accepted&lt;/b&gt;&lt;br&gt;Duplicate or out-of-order sample" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontSize=13;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="68" y="347" width="232" height="69" as="geometry" />
+        </mxCell>
+        <mxCell id="to_H3.1" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#465566;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;endArrow=none;" edge="1" parent="1" source="or" target="H3.1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="430" y="329" />
+              <mxPoint x="184" y="329" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="H3.2" value="&lt;b&gt;H3.2 Delayed update accepted&lt;/b&gt;&lt;br&gt;New sequence, old measurement" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontSize=13;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="314" y="347" width="232" height="69" as="geometry" />
+        </mxCell>
+        <mxCell id="to_H3.2" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#465566;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;endArrow=none;" edge="1" parent="1" source="or" target="H3.2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="H3.3" value="&lt;b&gt;H3.3 Old sender session accepted&lt;/b&gt;&lt;br&gt;Earlier data survives restart" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontSize=13;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="560" y="347" width="232" height="69" as="geometry" />
+        </mxCell>
+        <mxCell id="to_H3.3" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#465566;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;endArrow=none;" edge="1" parent="1" source="or" target="H3.3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="430" y="329" />
+              <mxPoint x="676" y="329" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="note" value="Sequence numbers track order within a session. Sample age needs its own check." style="html=1;whiteSpace=wrap;rounded=0;fillColor=none;strokeColor=none;fontSize=14;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="0" y="424" width="1120" height="28" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
