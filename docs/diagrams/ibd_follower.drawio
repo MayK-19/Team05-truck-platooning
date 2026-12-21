@@ -1,0 +1,253 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="Internal block diagram of longitudinal following" id="ibd_follower">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1540" pageHeight="799">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="frame" value="" style="html=1;whiteSpace=wrap;rounded=0;fillColor=none;strokeColor=#666666;fontSize=15;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="185" y="65" width="1152" height="675" as="geometry" />
+        </mxCell>
+        <mxCell id="title" value="&lt;b&gt;ibd [block] FollowerController — longitudinal following&lt;/b&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=none;strokeColor=none;fontSize=18;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="199" y="72" width="579" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="outside1" value="&lt;b&gt;Inputs&lt;/b&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=none;strokeColor=none;fontSize=14;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="8" y="82" width="168" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="outside2" value="&lt;b&gt;Output&lt;/b&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=none;strokeColor=none;fontSize=14;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="1354" y="486" width="174" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="b02" value="" style="html=1;whiteSpace=wrap;rounded=0;fillColor=none;strokeColor=#8393a2;fontSize=15;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="400" y="109" width="739" height="141" as="geometry" />
+        </mxCell>
+        <mxCell id="b02_name" value="&lt;b&gt;msgMonitor : MessageMonitor (B02)&lt;/b&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=none;strokeColor=none;fontSize=14;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="411" y="115" width="321" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="b07" value="" style="html=1;whiteSpace=wrap;rounded=0;fillColor=none;strokeColor=#8393a2;fontSize=15;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="410" y="311" width="314" height="99" as="geometry" />
+        </mxCell>
+        <mxCell id="b07_name" value="&lt;b&gt;safety : SafetySupervisor (B07)&lt;/b&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=none;strokeColor=none;fontSize=14;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="418" y="316" width="285" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="pred" value="&lt;b&gt;Preceding truck&lt;/b&gt;&lt;br&gt;T2 routine update" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontSize=13;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="12" y="146" width="153" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="radar" value="&lt;b&gt;Simulated radar&lt;/b&gt;&lt;br&gt;Gap, speed, validity" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontSize=13;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="12" y="345" width="153" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="speed" value="&lt;b&gt;Own-speed sensor&lt;/b&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontSize=13;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="12" y="505" width="153" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="vehicle" value="&lt;b&gt;Vehicle dynamics&lt;/b&gt;&lt;br&gt;Acceleration command" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontSize=13;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="1354" y="563" width="172" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="b01" value="&lt;b&gt;radio : V2VInterface&lt;/b&gt;&lt;br&gt;B01" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="206" y="146" width="153" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="sender" value="&lt;b&gt;sender : SenderFilter&lt;/b&gt;&lt;br&gt;D01" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="420" y="147" width="157" height="53" as="geometry" />
+        </mxCell>
+        <mxCell id="sequence" value="&lt;b&gt;seq : SequenceGate&lt;/b&gt;&lt;br&gt;D02" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="660" y="147" width="167" height="53" as="geometry" />
+        </mxCell>
+        <mxCell id="freshness" value="&lt;b&gt;timer : FreshnessTimer&lt;/b&gt;&lt;br&gt;D03" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="958" y="147" width="162" height="53" as="geometry" />
+        </mxCell>
+        <mxCell id="b05" value="&lt;b&gt;radarIn : RadarInterface&lt;/b&gt;&lt;br&gt;B05" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="206" y="345" width="153" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="fault" value="&lt;b&gt;detector : RadarLossDetector&lt;/b&gt;&lt;br&gt;D04" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="446" y="345" width="236" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="b06" value="&lt;b&gt;speedIn : OwnSpeed&lt;/b&gt;&lt;br&gt;B06" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="206" y="505" width="153" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="mode" value="&lt;b&gt;mode : ModeManager&lt;/b&gt;&lt;br&gt;B08" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="909" y="345" width="210" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="gap" value="&lt;b&gt;gap : GapPolicy&lt;/b&gt;&lt;br&gt;B09" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="676" y="471" width="180" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="control" value="&lt;b&gt;ctrl : DistanceController&lt;/b&gt;&lt;br&gt;B10" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="909" y="548" width="210" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="limit" value="" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#f5f5f5;strokeColor=#666666;fontSize=13;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="1164" y="543" width="158" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="limit_name" value="&lt;b&gt;limit : CommandLimiter (B11)&lt;/b&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=none;strokeColor=none;fontSize=10;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="1166" y="547" width="155" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="saturator" value="&lt;b&gt;sat : Saturator&lt;/b&gt;&lt;br&gt;D05" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="1171" y="577" width="144" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="rx" value="" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#465566;fontSize=15;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="181" y="168" width="8" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="radar_port" value="" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#465566;fontSize=15;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="181" y="367" width="8" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="speed_port" value="" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#465566;fontSize=15;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="181" y="527" width="8" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="command_port" value="" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#ffffff;strokeColor=#465566;fontSize=15;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="1333" y="586" width="8" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="front_input" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#465566;strokeWidth=1.5;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;endArrow=block;endFill=1;" edge="1" parent="1" source="pred" target="rx">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rx_link" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#465566;strokeWidth=1.5;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;endArrow=block;endFill=1;" edge="1" parent="1" source="rx" target="b01">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="radio_to_filter" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#465566;strokeWidth=1.5;exitX=1;exitY=0.5;entryX=0;entryY=0.4716981132075472;exitPerimeter=0;entryPerimeter=0;endArrow=block;endFill=1;" edge="1" parent="1" source="b01" target="sender">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sender_to_seq" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#465566;strokeWidth=1.5;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;endArrow=block;endFill=1;" edge="1" parent="1" source="sender" target="sequence">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sender_to_seq_label" value="same sender" style="html=1;whiteSpace=wrap;rounded=0;fillColor=none;strokeColor=none;fontSize=12;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="576" y="137" width="84" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="seq_to_timer" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#465566;strokeWidth=1.5;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;endArrow=block;endFill=1;" edge="1" parent="1" source="sequence" target="freshness">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="seq_to_timer_label" value="accepted update" style="html=1;whiteSpace=wrap;rounded=0;fillColor=none;strokeColor=none;fontSize=12;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="831" y="137" width="123" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="fresh_to_mode" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#465566;strokeWidth=1.5;exitX=0.55;exitY=1;entryX=0.47;entryY=0;exitPerimeter=0;entryPerimeter=0;endArrow=block;endFill=1;" edge="1" parent="1" source="freshness" target="mode">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1047.1" y="285" />
+              <mxPoint x="1007.7" y="285" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fresh_to_mode_label" value="fresh / expired" style="html=1;whiteSpace=wrap;rounded=0;fillColor=none;strokeColor=none;fontSize=12;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="268" width="129" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="radar_input" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#465566;strokeWidth=1.5;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;endArrow=block;endFill=1;" edge="1" parent="1" source="radar" target="radar_port">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="radar_to_interface" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#465566;strokeWidth=1.5;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;endArrow=block;endFill=1;" edge="1" parent="1" source="radar_port" target="b05">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="detect_radar_loss" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#465566;strokeWidth=1.5;exitX=1;exitY=0.5;entryX=0;entryY=0.5416666666666666;exitPerimeter=0;entryPerimeter=0;endArrow=block;endFill=1;" edge="1" parent="1" source="b05" target="fault">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="detect_radar_loss_label" value="validity" style="html=1;whiteSpace=wrap;rounded=0;fillColor=none;strokeColor=none;fontSize=12;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="360" y="326" width="84" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="safe_stop" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#465566;strokeWidth=1.5;exitX=1;exitY=0.5;entryX=0;entryY=0.4;exitPerimeter=0;entryPerimeter=0;endArrow=block;endFill=1;" edge="1" parent="1" source="fault" target="mode">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="788" y="369" />
+              <mxPoint x="788" y="367.4" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="safe_stop_label" value="radar-loss event" style="html=1;whiteSpace=wrap;rounded=0;fillColor=none;strokeColor=none;fontSize=12;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="743" y="337" width="140" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="own_speed" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#465566;strokeWidth=1.5;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;endArrow=block;endFill=1;" edge="1" parent="1" source="speed" target="speed_port">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="speed_in" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#465566;strokeWidth=1.5;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;endArrow=block;endFill=1;" edge="1" parent="1" source="speed_port" target="b06">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="speed_to_gap" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#465566;strokeWidth=1.5;exitX=1;exitY=0.32;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;endArrow=block;endFill=1;" edge="1" parent="1" source="b06" target="gap">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="515" y="521.64" />
+              <mxPoint x="515" y="498" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="speed_to_gap_label" value="own speed" style="html=1;whiteSpace=wrap;rounded=0;fillColor=none;strokeColor=none;fontSize=12;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="534" y="473" width="118" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="speed_to_ctrl" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#465566;strokeWidth=1.5;exitX=1;exitY=0.75;entryX=0;entryY=0.8;exitPerimeter=0;entryPerimeter=0;endArrow=block;endFill=1;" edge="1" parent="1" source="b06" target="control">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="461" y="544" />
+              <mxPoint x="461" y="613.6" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="speed_to_ctrl_label" value="own speed" style="html=1;whiteSpace=wrap;rounded=0;fillColor=none;strokeColor=none;fontSize=12;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="525" y="586" width="117" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="gap_to_ctrl" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#465566;strokeWidth=1.5;exitX=0.68;exitY=1;entryX=0;entryY=0.48;exitPerimeter=0;entryPerimeter=0;endArrow=block;endFill=1;" edge="1" parent="1" source="gap" target="control">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="798.4" y="587.36" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="gap_to_ctrl_label" value="target gap" style="html=1;whiteSpace=wrap;rounded=0;fillColor=none;strokeColor=none;fontSize=12;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="737" y="547" width="83" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="mode_to_gap" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#465566;strokeWidth=1.5;exitX=0;exitY=0.88;entryX=1;entryY=0.5;exitPerimeter=0;entryPerimeter=0;endArrow=block;endFill=1;" edge="1" parent="1" source="mode" target="gap">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="893" y="394.28" />
+              <mxPoint x="893" y="498" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mode_to_gap_label" value="mode" style="html=1;whiteSpace=wrap;rounded=0;fillColor=none;strokeColor=none;fontSize=12;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="894" y="438" width="53" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="mode_to_ctrl" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#465566;strokeWidth=1.5;exitX=0.67;exitY=1;entryX=0.67;entryY=0;exitPerimeter=0;entryPerimeter=0;endArrow=block;endFill=1;" edge="1" parent="1" source="mode" target="control">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="mode_to_ctrl_label" value="mode / SafeStop" style="html=1;whiteSpace=wrap;rounded=0;fillColor=none;strokeColor=none;fontSize=12;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="1032" y="437" width="119" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="sample_to_ctrl" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#465566;strokeWidth=1.5;exitX=0.21;exitY=1;entryX=0;entryY=0.29;exitPerimeter=0;entryPerimeter=0;endArrow=block;endFill=1;" edge="1" parent="1" source="sequence" target="control">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="695.07" y="276" />
+              <mxPoint x="741" y="276" />
+              <mxPoint x="741" y="419" />
+              <mxPoint x="625" y="419" />
+              <mxPoint x="625" y="571.78" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sample_to_ctrl_label" value="validated acceleration" style="html=1;whiteSpace=wrap;rounded=0;fillColor=none;strokeColor=none;fontSize=12;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="518" y="248" width="172" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="sensed_to_ctrl" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#465566;strokeWidth=1.5;exitX=1;exitY=0.82;entryX=0;entryY=0.12;exitPerimeter=0;entryPerimeter=0;endArrow=block;endFill=1;" edge="1" parent="1" source="b05" target="control">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="382" y="387.64" />
+              <mxPoint x="382" y="433" />
+              <mxPoint x="878" y="433" />
+              <mxPoint x="878" y="557.84" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sensed_to_ctrl_label" value="gap and front speed" style="html=1;whiteSpace=wrap;rounded=0;fillColor=none;strokeColor=none;fontSize=12;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="746" y="400" width="128" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="ctrl_to_sat" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#465566;strokeWidth=1.5;exitX=1;exitY=0.6;entryX=0;entryY=0.49;exitPerimeter=0;entryPerimeter=0;endArrow=block;endFill=1;" edge="1" parent="1" source="control" target="saturator">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ctrl_to_sat_label" value="request" style="html=1;whiteSpace=wrap;rounded=0;fillColor=none;strokeColor=none;fontSize=12;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="1119" y="567" width="53" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="sat_to_port" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#465566;strokeWidth=1.5;exitX=1;exitY=0.3023255813953488;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;endArrow=block;endFill=1;" edge="1" parent="1" source="saturator" target="command_port">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="port_to_vehicle" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#465566;strokeWidth=1.5;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;endArrow=block;endFill=1;" edge="1" parent="1" source="command_port" target="vehicle">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bottom" value="CACC: radar and V2V. ACC: radar only. SafeStop: detected radar loss." style="html=1;whiteSpace=wrap;rounded=0;fillColor=none;strokeColor=none;fontSize=14;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="197" y="683" width="1120" height="39" as="geometry" />
+        </mxCell>
+        <mxCell id="scope" value="Scope: following, communication timeout and radar loss." style="html=1;whiteSpace=wrap;rounded=0;fillColor=none;strokeColor=none;fontSize=14;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="10" y="751" width="1517" height="31" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

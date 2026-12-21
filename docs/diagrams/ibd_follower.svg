@@ -1,0 +1,105 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1540" height="799" viewBox="0 0 1540 799" role="img">
+  <title>Internal block diagram of longitudinal following</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#465566" />
+    </marker>
+  </defs>
+  <rect width="1540" height="799" fill="#ffffff" />
+  <rect x="185" y="65" width="1152" height="675" fill="none" stroke="#666666" />
+  <text x="488.5" y="87.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#263746">ibd [block] FollowerController — longitudinal following</text>
+  <text x="92.0" y="95.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#263746">Inputs</text>
+  <text x="1441.0" y="499.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#263746">Output</text>
+  <rect x="400" y="109" width="739" height="141" fill="none" stroke="#8393a2" />
+  <text x="571.5" y="127.5" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#263746">msgMonitor : MessageMonitor (B02)</text>
+  <rect x="410" y="311" width="314" height="99" fill="none" stroke="#8393a2" />
+  <text x="560.5" y="327.5" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#263746">safety : SafetySupervisor (B07)</text>
+  <rect x="12" y="146" width="153" height="52" fill="#f5f5f5" stroke="#666666" />
+  <text x="88.5" y="163.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#263746">Preceding truck</text>
+  <text x="88.5" y="181.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="normal" fill="#263746">T2 routine update</text>
+  <rect x="12" y="345" width="153" height="52" fill="#f5f5f5" stroke="#666666" />
+  <text x="88.5" y="362.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#263746">Simulated radar</text>
+  <text x="88.5" y="380.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="normal" fill="#263746">Gap, speed, validity</text>
+  <rect x="12" y="505" width="153" height="52" fill="#f5f5f5" stroke="#666666" />
+  <text x="88.5" y="531.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#263746">Own-speed sensor</text>
+  <rect x="1354" y="563" width="172" height="54" fill="#f5f5f5" stroke="#666666" />
+  <text x="1440.0" y="581.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#263746">Vehicle dynamics</text>
+  <text x="1440.0" y="599.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="normal" fill="#263746">Acceleration command</text>
+  <rect x="206" y="146" width="153" height="52" fill="#dae8fc" stroke="#6c8ebf" />
+  <text x="282.5" y="163.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#263746">radio : V2VInterface</text>
+  <text x="282.5" y="181.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="normal" fill="#263746">B01</text>
+  <rect x="420" y="147" width="157" height="53" fill="#dae8fc" stroke="#6c8ebf" />
+  <text x="498.5" y="164.5" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#263746">sender : SenderFilter</text>
+  <text x="498.5" y="182.5" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="normal" fill="#263746">D01</text>
+  <rect x="660" y="147" width="167" height="53" fill="#dae8fc" stroke="#6c8ebf" />
+  <text x="743.5" y="164.5" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#263746">seq : SequenceGate</text>
+  <text x="743.5" y="182.5" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="normal" fill="#263746">D02</text>
+  <rect x="958" y="147" width="162" height="53" fill="#dae8fc" stroke="#6c8ebf" />
+  <text x="1039.0" y="164.5" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#263746">timer : FreshnessTimer</text>
+  <text x="1039.0" y="182.5" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="normal" fill="#263746">D03</text>
+  <rect x="206" y="345" width="153" height="52" fill="#dae8fc" stroke="#6c8ebf" />
+  <text x="282.5" y="362.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#263746">radarIn : RadarInterface</text>
+  <text x="282.5" y="380.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="normal" fill="#263746">B05</text>
+  <rect x="446" y="345" width="236" height="48" fill="#dae8fc" stroke="#6c8ebf" />
+  <text x="564.0" y="360.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#263746">detector : RadarLossDetector</text>
+  <text x="564.0" y="378.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="normal" fill="#263746">D04</text>
+  <rect x="206" y="505" width="153" height="52" fill="#dae8fc" stroke="#6c8ebf" />
+  <text x="282.5" y="522.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#263746">speedIn : OwnSpeed</text>
+  <text x="282.5" y="540.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="normal" fill="#263746">B06</text>
+  <rect x="909" y="345" width="210" height="56" fill="#d5e8d4" stroke="#82b366" />
+  <text x="1014.0" y="364.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#263746">mode : ModeManager</text>
+  <text x="1014.0" y="382.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="normal" fill="#263746">B08</text>
+  <rect x="676" y="471" width="180" height="54" fill="#dae8fc" stroke="#6c8ebf" />
+  <text x="766.0" y="489.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#263746">gap : GapPolicy</text>
+  <text x="766.0" y="507.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="normal" fill="#263746">B09</text>
+  <rect x="909" y="548" width="210" height="82" fill="#d5e8d4" stroke="#82b366" />
+  <text x="1014.0" y="580.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#263746">ctrl : DistanceController</text>
+  <text x="1014.0" y="598.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="normal" fill="#263746">B10</text>
+  <rect x="1164" y="543" width="158" height="92" fill="#f5f5f5" stroke="#666666" />
+  <text x="1243.5" y="560.5" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#263746">limit : CommandLimiter (B11)</text>
+  <rect x="1171" y="577" width="144" height="43" fill="#dae8fc" stroke="#6c8ebf" />
+  <text x="1243.0" y="590.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#263746">sat : Saturator</text>
+  <text x="1243.0" y="607.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="normal" fill="#263746">D05</text>
+  <rect x="181" y="168" width="8" height="8" fill="#ffffff" stroke="#465566" />
+  <rect x="181" y="367" width="8" height="8" fill="#ffffff" stroke="#465566" />
+  <rect x="181" y="527" width="8" height="8" fill="#ffffff" stroke="#465566" />
+  <rect x="1333" y="586" width="8" height="8" fill="#ffffff" stroke="#465566" />
+  <polyline points="165,172.0 181,172.0" fill="none" stroke="#465566" stroke-width="1.5" marker-end="url(#arrow)" />
+  <polyline points="189,172.0 206,172.0" fill="none" stroke="#465566" stroke-width="1.5" marker-end="url(#arrow)" />
+  <polyline points="359,172.0 420,172.0" fill="none" stroke="#465566" stroke-width="1.5" marker-end="url(#arrow)" />
+  <polyline points="577,173.5 660,173.5" fill="none" stroke="#465566" stroke-width="1.5" marker-end="url(#arrow)" />
+  <text x="618.0" y="153.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="normal" fill="#263746">same sender</text>
+  <polyline points="827,173.5 958,173.5" fill="none" stroke="#465566" stroke-width="1.5" marker-end="url(#arrow)" />
+  <text x="892.5" y="153.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="normal" fill="#263746">accepted update</text>
+  <polyline points="1047.1,200 1047.1,285 1007.7,285 1007.7,345" fill="none" stroke="#465566" stroke-width="1.5" marker-end="url(#arrow)" />
+  <text x="1094.5" y="284.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="normal" fill="#263746">fresh / expired</text>
+  <polyline points="165,371.0 181,371.0" fill="none" stroke="#465566" stroke-width="1.5" marker-end="url(#arrow)" />
+  <polyline points="189,371.0 206,371.0" fill="none" stroke="#465566" stroke-width="1.5" marker-end="url(#arrow)" />
+  <polyline points="359,371.0 446,371.0" fill="none" stroke="#465566" stroke-width="1.5" marker-end="url(#arrow)" />
+  <text x="402.0" y="342.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="normal" fill="#263746">validity</text>
+  <polyline points="682,369.0 788,369 788,367.4 909,367.4" fill="none" stroke="#465566" stroke-width="1.5" marker-end="url(#arrow)" />
+  <text x="813.0" y="353.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="normal" fill="#263746">radar-loss event</text>
+  <polyline points="165,531.0 181,531.0" fill="none" stroke="#465566" stroke-width="1.5" marker-end="url(#arrow)" />
+  <polyline points="189,531.0 206,531.0" fill="none" stroke="#465566" stroke-width="1.5" marker-end="url(#arrow)" />
+  <polyline points="359,521.64 515,521.64 515,498 676,498.0" fill="none" stroke="#465566" stroke-width="1.5" marker-end="url(#arrow)" />
+  <text x="593.0" y="489.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="normal" fill="#263746">own speed</text>
+  <polyline points="359,544.0 461,544 461,613.6 909,613.6" fill="none" stroke="#465566" stroke-width="1.5" marker-end="url(#arrow)" />
+  <text x="583.5" y="602.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="normal" fill="#263746">own speed</text>
+  <polyline points="798.4,525 798.4,587.36 909,587.36" fill="none" stroke="#465566" stroke-width="1.5" marker-end="url(#arrow)" />
+  <text x="778.5" y="563.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="normal" fill="#263746">target gap</text>
+  <polyline points="909,394.28 893,394.28 893,498 856,498.0" fill="none" stroke="#465566" stroke-width="1.5" marker-end="url(#arrow)" />
+  <text x="920.5" y="454.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="normal" fill="#263746">mode</text>
+  <polyline points="1049.7,401 1049.7,548" fill="none" stroke="#465566" stroke-width="1.5" marker-end="url(#arrow)" />
+  <text x="1091.5" y="453.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="normal" fill="#263746">mode / SafeStop</text>
+  <polyline points="695.07,200 695.07,276 741,276 741,419 625,419 625,571.78 909,571.78" fill="none" stroke="#465566" stroke-width="1.5" marker-end="url(#arrow)" />
+  <text x="604.0" y="264.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="normal" fill="#263746">validated acceleration</text>
+  <polyline points="359,387.64 382,387.64 382,433 878,433 878,557.84 909,557.84" fill="none" stroke="#465566" stroke-width="1.5" marker-end="url(#arrow)" />
+  <text x="810.0" y="416.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="normal" fill="#263746">gap and front speed</text>
+  <polyline points="1119,597.2 1171,598.07" fill="none" stroke="#465566" stroke-width="1.5" marker-end="url(#arrow)" />
+  <text x="1145.5" y="583.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="normal" fill="#263746">request</text>
+  <polyline points="1315,590.0 1333,590.0" fill="none" stroke="#465566" stroke-width="1.5" marker-end="url(#arrow)" />
+  <polyline points="1341,590.0 1354,590.0" fill="none" stroke="#465566" stroke-width="1.5" marker-end="url(#arrow)" />
+  <text x="757.0" y="702.5" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="normal" fill="#263746">CACC: radar and V2V. ACC: radar only. SafeStop: detected radar loss.</text>
+  <text x="768.5" y="766.5" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="normal" fill="#263746">Scope: following, communication timeout and radar loss.</text>
+</svg>
