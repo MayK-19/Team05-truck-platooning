@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="440" viewBox="0 0 920 440" role="img">
+  <title>Vehicle roles interacting with one follower controller</title>
+  <rect x="204" y="12" width="512" height="414" fill="none" stroke="#555" stroke-dasharray="7 5" />
+  <text x="460" y="36" font-family="Arial, sans-serif" font-size="15" text-anchor="middle" font-weight="bold" fill="#263746">Follower truck platooning controller</text>
+  <line x1="807" y1="77" x2="611.0" y2="77.0" stroke="#555" stroke-width="1.5" />
+  <ellipse cx="460" cy="77" rx="151" ry="25" fill="#dae8fc" stroke="#6c8ebf" />
+  <text x="460" y="82" font-family="Arial, sans-serif" font-size="15" text-anchor="middle" font-weight="normal" fill="#263746">Follow preceding truck</text>
+  <line x1="807" y1="151" x2="611.0" y2="151.0" stroke="#555" stroke-width="1.5" />
+  <ellipse cx="460" cy="151" rx="151" ry="25" fill="#dae8fc" stroke="#6c8ebf" />
+  <text x="460" y="156" font-family="Arial, sans-serif" font-size="15" text-anchor="middle" font-weight="normal" fill="#263746">Share driving update</text>
+  <line x1="112" y1="228" x2="309.1877757049987" y2="226.24638201896695" stroke="#555" stroke-width="1.5" />
+  <ellipse cx="460" cy="225" rx="151" ry="25" fill="#dae8fc" stroke="#6c8ebf" />
+  <text x="460" y="230" font-family="Arial, sans-serif" font-size="15" text-anchor="middle" font-weight="normal" fill="#263746">Join platoon</text>
+  <line x1="112" y1="228" x2="362.44151925566723" y2="279.91831368361534" stroke="#555" stroke-width="1.5" />
+  <ellipse cx="460" cy="299" rx="151" ry="25" fill="#dae8fc" stroke="#6c8ebf" />
+  <text x="460" y="304" font-family="Arial, sans-serif" font-size="15" text-anchor="middle" font-weight="normal" fill="#263746">Leave platoon</text>
+  <line x1="112" y1="228" x2="402.18329526406325" y2="349.9051730393641" stroke="#555" stroke-width="1.5" />
+  <ellipse cx="460" cy="373" rx="151" ry="25" fill="#dae8fc" stroke="#6c8ebf" />
+  <text x="460" y="378" font-family="Arial, sans-serif" font-size="15" text-anchor="middle" font-weight="normal" fill="#263746">Receive emergency notification</text>
+  <circle cx="97" cy="210" r="6" fill="white" stroke="#333" />
+  <path d="M97 216v20 M82 225h30 M97 236l-12 15 M97 236l12 15" fill="none" stroke="#333" stroke-width="1.6" />
+  <text x="97" y="269" font-family="Arial, sans-serif" font-size="15" text-anchor="middle" font-weight="normal" fill="#263746">Leader truck</text>
+  <circle cx="822" cy="59" r="6" fill="white" stroke="#333" />
+  <path d="M822 65v20 M807 74h30 M822 85l-12 15 M822 85l12 15" fill="none" stroke="#333" stroke-width="1.6" />
+  <text x="822" y="118" font-family="Arial, sans-serif" font-size="15" text-anchor="middle" font-weight="normal" fill="#263746">Preceding truck</text>
+  <circle cx="822" cy="133" r="6" fill="white" stroke="#333" />
+  <path d="M822 139v20 M807 148h30 M822 159l-12 15 M822 159l12 15" fill="none" stroke="#333" stroke-width="1.6" />
+  <text x="822" y="192" font-family="Arial, sans-serif" font-size="15" text-anchor="middle" font-weight="normal" fill="#263746">Following truck</text>
+</svg>
