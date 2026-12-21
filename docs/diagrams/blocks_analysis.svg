@@ -1,0 +1,75 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="577" viewBox="0 0 1220 577" role="img">
+  <title>Follower controller block definition</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#465566" />
+    </marker>
+  </defs>
+  <rect width="1220" height="577" fill="#ffffff" />
+  <text x="610.0" y="25.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#263746">Follower controller block definition</text>
+  <rect x="382" y="52" width="456" height="62" fill="#d5e8d4" stroke="#82b366" />
+  <text x="610.0" y="72.5" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#263746">«block»</text>
+  <text x="610.0" y="93.5" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="normal" fill="#263746">Follower platooning controller</text>
+  <rect x="56" y="175" width="340" height="66" fill="#dae8fc" stroke="#6c8ebf" />
+  <text x="226.0" y="199.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#263746">B01  V2V interface</text>
+  <text x="226.0" y="217.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="normal" fill="#263746">Send and receive platoon messages</text>
+  <polygon points="496.0,114 500.0,122.0 496.0,130.0 492.0,122.0" fill="#465566" />
+  <polyline points="496.0,130.0 496.0,130 34,130 34,208 56,208.0" fill="none" stroke="#465566" stroke-width="1.5" />
+  <rect x="56" y="266" width="340" height="66" fill="#dae8fc" stroke="#6c8ebf" />
+  <text x="226.0" y="290.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#263746">B02  Predecessor message monitor</text>
+  <text x="226.0" y="308.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="normal" fill="#263746">Check sender and sequence; track freshness</text>
+  <polygon points="496.0,114 500.0,122.0 496.0,130.0 492.0,122.0" fill="#465566" />
+  <polyline points="496.0,130.0 496.0,130 34,130 34,299 56,299.0" fill="none" stroke="#465566" stroke-width="1.5" />
+  <rect x="56" y="357" width="340" height="66" fill="#dae8fc" stroke="#6c8ebf" />
+  <text x="226.0" y="381.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#263746">B03  Driving update publisher</text>
+  <text x="226.0" y="399.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="normal" fill="#263746">Publish one update per control cycle</text>
+  <polygon points="496.0,114 500.0,122.0 496.0,130.0 492.0,122.0" fill="#465566" />
+  <polyline points="496.0,130.0 496.0,130 34,130 34,390 56,390.0" fill="none" stroke="#465566" stroke-width="1.5" />
+  <rect x="56" y="448" width="340" height="66" fill="#dae8fc" stroke="#6c8ebf" />
+  <text x="226.0" y="472.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#263746">B04  Membership manager</text>
+  <text x="226.0" y="490.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="normal" fill="#263746">Apply a membership change after leader approval</text>
+  <polygon points="496.0,114 500.0,122.0 496.0,130.0 492.0,122.0" fill="#465566" />
+  <polyline points="496.0,130.0 496.0,130 34,130 34,481 56,481.0" fill="none" stroke="#465566" stroke-width="1.5" />
+  <rect x="457" y="175" width="340" height="66" fill="#dae8fc" stroke="#6c8ebf" />
+  <text x="627.0" y="199.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#263746">B05  Radar interface</text>
+  <text x="627.0" y="217.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="normal" fill="#263746">Read gap, front speed and availability</text>
+  <polygon points="610.0,114 614.0,122.0 610.0,130.0 606.0,122.0" fill="#465566" />
+  <polyline points="610.0,130.0 610.0,150 435,150 435,208 457,208.0" fill="none" stroke="#465566" stroke-width="1.5" />
+  <rect x="457" y="266" width="340" height="66" fill="#dae8fc" stroke="#6c8ebf" />
+  <text x="627.0" y="290.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#263746">B06  Own-speed interface</text>
+  <text x="627.0" y="308.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="normal" fill="#263746">Read follower speed</text>
+  <polygon points="610.0,114 614.0,122.0 610.0,130.0 606.0,122.0" fill="#465566" />
+  <polyline points="610.0,130.0 610.0,150 435,150 435,299 457,299.0" fill="none" stroke="#465566" stroke-width="1.5" />
+  <rect x="457" y="357" width="340" height="66" fill="#dae8fc" stroke="#6c8ebf" />
+  <text x="627.0" y="381.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#263746">B07  Safety supervisor</text>
+  <text x="627.0" y="399.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="normal" fill="#263746">Request SafeStop on detected radar loss</text>
+  <polygon points="610.0,114 614.0,122.0 610.0,130.0 606.0,122.0" fill="#465566" />
+  <polyline points="610.0,130.0 610.0,150 435,150 435,390 457,390.0" fill="none" stroke="#465566" stroke-width="1.5" />
+  <rect x="457" y="448" width="340" height="66" fill="#dae8fc" stroke="#6c8ebf" />
+  <text x="627.0" y="472.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#263746">B08  Mode manager</text>
+  <text x="627.0" y="490.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="normal" fill="#263746">Select CACC or ACC; give SafeStop priority</text>
+  <polygon points="610.0,114 614.0,122.0 610.0,130.0 606.0,122.0" fill="#465566" />
+  <polyline points="610.0,130.0 610.0,150 435,150 435,481 457,481.0" fill="none" stroke="#465566" stroke-width="1.5" />
+  <rect x="858" y="175" width="340" height="66" fill="#dae8fc" stroke="#6c8ebf" />
+  <text x="1028.0" y="199.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#263746">B09  Gap policy</text>
+  <text x="1028.0" y="217.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="normal" fill="#263746">Compute target gap for the current mode</text>
+  <polygon points="724.0,114 728.0,122.0 724.0,130.0 720.0,122.0" fill="#465566" />
+  <polyline points="724.0,130.0 724.0,130 836,130 836,208 858,208.0" fill="none" stroke="#465566" stroke-width="1.5" />
+  <rect x="858" y="266" width="340" height="66" fill="#dae8fc" stroke="#6c8ebf" />
+  <text x="1028.0" y="290.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#263746">B10  Distance controller</text>
+  <text x="1028.0" y="308.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="normal" fill="#263746">Compute longitudinal acceleration</text>
+  <polygon points="724.0,114 728.0,122.0 724.0,130.0 720.0,122.0" fill="#465566" />
+  <polyline points="724.0,130.0 724.0,130 836,130 836,299 858,299.0" fill="none" stroke="#465566" stroke-width="1.5" />
+  <rect x="858" y="357" width="340" height="66" fill="#dae8fc" stroke="#6c8ebf" />
+  <text x="1028.0" y="381.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#263746">B11  Command limiter</text>
+  <text x="1028.0" y="399.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="normal" fill="#263746">Bound the command and pass it to the vehicle</text>
+  <polygon points="724.0,114 728.0,122.0 724.0,130.0 720.0,122.0" fill="#465566" />
+  <polyline points="724.0,130.0 724.0,130 836,130 836,390 858,390.0" fill="none" stroke="#465566" stroke-width="1.5" />
+  <rect x="858" y="448" width="340" height="66" fill="#dae8fc" stroke="#6c8ebf" />
+  <text x="1028.0" y="472.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#263746">B12  Emergency notification handler</text>
+  <text x="1028.0" y="490.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="normal" fill="#263746">Receive the leader event at the follower</text>
+  <polygon points="724.0,114 728.0,122.0 724.0,130.0 720.0,122.0" fill="#465566" />
+  <polyline points="724.0,130.0 724.0,130 836,130 836,481 858,481.0" fill="none" stroke="#465566" stroke-width="1.5" />
+  <text x="610.0" y="555.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="normal" fill="#263746">Filled diamonds show composition. Each of the 12 parts represents an analysis responsibility.</text>
+</svg>

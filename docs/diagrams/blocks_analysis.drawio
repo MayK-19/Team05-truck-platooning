@@ -1,0 +1,164 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="Follower controller block definition" id="blocks_analysis">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1220" pageHeight="577">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b&gt;Follower controller block definition&lt;/b&gt;" style="html=1;whiteSpace=wrap;rounded=0;fillColor=none;strokeColor=none;fontSize=20;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="0" y="8" width="1220" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="whole" value="&lt;b&gt;«block»&lt;/b&gt;&lt;br&gt;Follower platooning controller" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=16;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="382" y="52" width="456" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="B01" value="&lt;b&gt;B01  V2V interface&lt;/b&gt;&lt;br&gt;Send and receive platoon messages" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="56" y="175" width="340" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="B01_part" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#465566;strokeWidth=1.5;exitX=0.25;exitY=1;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;startArrow=diamondThin;startFill=1;endArrow=none;" edge="1" parent="1" source="whole" target="B01">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="496.0" y="130" />
+              <mxPoint x="34" y="130" />
+              <mxPoint x="34" y="208" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="B02" value="&lt;b&gt;B02  Predecessor message monitor&lt;/b&gt;&lt;br&gt;Check sender and sequence; track freshness" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="56" y="266" width="340" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="B02_part" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#465566;strokeWidth=1.5;exitX=0.25;exitY=1;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;startArrow=diamondThin;startFill=1;endArrow=none;" edge="1" parent="1" source="whole" target="B02">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="496.0" y="130" />
+              <mxPoint x="34" y="130" />
+              <mxPoint x="34" y="299" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="B03" value="&lt;b&gt;B03  Driving update publisher&lt;/b&gt;&lt;br&gt;Publish one update per control cycle" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="56" y="357" width="340" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="B03_part" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#465566;strokeWidth=1.5;exitX=0.25;exitY=1;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;startArrow=diamondThin;startFill=1;endArrow=none;" edge="1" parent="1" source="whole" target="B03">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="496.0" y="130" />
+              <mxPoint x="34" y="130" />
+              <mxPoint x="34" y="390" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="B04" value="&lt;b&gt;B04  Membership manager&lt;/b&gt;&lt;br&gt;Apply a membership change after leader approval" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="56" y="448" width="340" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="B04_part" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#465566;strokeWidth=1.5;exitX=0.25;exitY=1;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;startArrow=diamondThin;startFill=1;endArrow=none;" edge="1" parent="1" source="whole" target="B04">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="496.0" y="130" />
+              <mxPoint x="34" y="130" />
+              <mxPoint x="34" y="481" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="B05" value="&lt;b&gt;B05  Radar interface&lt;/b&gt;&lt;br&gt;Read gap, front speed and availability" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="457" y="175" width="340" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="B05_part" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#465566;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;startArrow=diamondThin;startFill=1;endArrow=none;" edge="1" parent="1" source="whole" target="B05">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="610.0" y="150" />
+              <mxPoint x="435" y="150" />
+              <mxPoint x="435" y="208" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="B06" value="&lt;b&gt;B06  Own-speed interface&lt;/b&gt;&lt;br&gt;Read follower speed" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="457" y="266" width="340" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="B06_part" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#465566;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;startArrow=diamondThin;startFill=1;endArrow=none;" edge="1" parent="1" source="whole" target="B06">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="610.0" y="150" />
+              <mxPoint x="435" y="150" />
+              <mxPoint x="435" y="299" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="B07" value="&lt;b&gt;B07  Safety supervisor&lt;/b&gt;&lt;br&gt;Request SafeStop on detected radar loss" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="457" y="357" width="340" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="B07_part" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#465566;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;startArrow=diamondThin;startFill=1;endArrow=none;" edge="1" parent="1" source="whole" target="B07">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="610.0" y="150" />
+              <mxPoint x="435" y="150" />
+              <mxPoint x="435" y="390" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="B08" value="&lt;b&gt;B08  Mode manager&lt;/b&gt;&lt;br&gt;Select CACC or ACC; give SafeStop priority" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="457" y="448" width="340" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="B08_part" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#465566;strokeWidth=1.5;exitX=0.5;exitY=1;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;startArrow=diamondThin;startFill=1;endArrow=none;" edge="1" parent="1" source="whole" target="B08">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="610.0" y="150" />
+              <mxPoint x="435" y="150" />
+              <mxPoint x="435" y="481" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="B09" value="&lt;b&gt;B09  Gap policy&lt;/b&gt;&lt;br&gt;Compute target gap for the current mode" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="858" y="175" width="340" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="B09_part" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#465566;strokeWidth=1.5;exitX=0.75;exitY=1;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;startArrow=diamondThin;startFill=1;endArrow=none;" edge="1" parent="1" source="whole" target="B09">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="724.0" y="130" />
+              <mxPoint x="836" y="130" />
+              <mxPoint x="836" y="208" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="B10" value="&lt;b&gt;B10  Distance controller&lt;/b&gt;&lt;br&gt;Compute longitudinal acceleration" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="858" y="266" width="340" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="B10_part" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#465566;strokeWidth=1.5;exitX=0.75;exitY=1;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;startArrow=diamondThin;startFill=1;endArrow=none;" edge="1" parent="1" source="whole" target="B10">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="724.0" y="130" />
+              <mxPoint x="836" y="130" />
+              <mxPoint x="836" y="299" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="B11" value="&lt;b&gt;B11  Command limiter&lt;/b&gt;&lt;br&gt;Bound the command and pass it to the vehicle" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="858" y="357" width="340" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="B11_part" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#465566;strokeWidth=1.5;exitX=0.75;exitY=1;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;startArrow=diamondThin;startFill=1;endArrow=none;" edge="1" parent="1" source="whole" target="B11">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="724.0" y="130" />
+              <mxPoint x="836" y="130" />
+              <mxPoint x="836" y="390" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="B12" value="&lt;b&gt;B12  Emergency notification handler&lt;/b&gt;&lt;br&gt;Receive the leader event at the follower" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="858" y="448" width="340" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="B12_part" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#465566;strokeWidth=1.5;exitX=0.75;exitY=1;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;startArrow=diamondThin;startFill=1;endArrow=none;" edge="1" parent="1" source="whole" target="B12">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="724.0" y="130" />
+              <mxPoint x="836" y="130" />
+              <mxPoint x="836" y="481" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="note" value="Filled diamonds show composition. Each of the 12 parts represents an analysis responsibility." style="html=1;whiteSpace=wrap;rounded=0;fillColor=none;strokeColor=none;fontSize=14;align=center;verticalAlign=middle;fontColor=#263746;" vertex="1" parent="1">
+          <mxGeometry x="0" y="541" width="1220" height="28" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
