@@ -1,0 +1,4 @@
+threads=1 trucks=100000 steps=1000: steps with a different truck state=0, smallest gap equal, largest difference of the average speed=0.0e+00 m/s -> PASS
+threads=2 trucks=100000 steps=1000: steps with a different truck state=0, smallest gap equal, largest difference of the average speed=4.9e-11 m/s -> PASS
+threads=4 trucks=100000 steps=1000: steps with a different truck state=0, smallest gap equal, largest difference of the average speed=4.7e-11 m/s -> PASS
+threads=8 trucks=100000 steps=1000: steps with a different truck state=0, smallest gap equal, largest difference of the average speed=4.5e-11 m/s -> PASS
