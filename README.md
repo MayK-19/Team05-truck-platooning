@@ -62,29 +62,6 @@ There is no code on this branch. The code belongs to Phase 5 and later.
 4. The reviewer checks it and merges it. Nobody merges their own work.
 5. A task is **done** when the "done when" list is met, it is reviewed, and the status here is updated.
 
-## Backlog
-
-Order of work: requirements → design and models → code → analysis and tests.
-
-| Issue | Task | Phase | Done when | Req. | Owner / Reviewer | Status |
-|---|---|---|---|---|---|---|
-| #1 | Write requirements | 2 | Each has an ID and a check method | all | Daniel Rfaiee / Devashish Despande | Review |
-| #2 | Use case, block, activity diagrams | 2, 3 | Diagrams show on GitHub | R1, R2 | Daniel Rfaiee / Devashish Despande | Review |
-| #3 | Communication design (DDS topics, QoS) | 4 | Data, state machine, sequence diagram | R5-R7 | Devashish Despande / Deepa Halapeti | Review |
-| #4 | Distance control design | 4 | Formula and assumptions written | R3, R4, R9 | Deepa Halapeti / Prasad Hule | Review |
-| #15 | Concurrency, synchronization and timing design | 4 | Decisions D6 to D9 written | R10, R11 | Prasad Hule / Mayuresh Kumbhar | Review |
-| #5 | Improve the Pthreads simulation | 5 | Runs with 3 trucks and stops cleanly | R10 | Prasad Hule / Mayuresh Kumbhar | Baseline exists |
-| #6 | Improve the OpenMP speed test | 5 | Same result with 1, 2, 4, 8 threads | R11 | Mayuresh Kumbhar / Daniel Rfaiee | Baseline exists |
-| #13 | Integrate DDS (one program per truck) | 5 | 3 trucks run as 3 programs | R2, R5 | Devashish Despande / Prasad Hule | To do (prototype in commit `a1b2e25`) |
-| #7 | Detect lost messages | 5 | Follower switches to radar after 300 ms | R7 | Devashish Despande / Deepa Halapeti | In progress |
-| #14 | Use DDS Deadline and Liveliness QoS | 5 | The 300 ms timeout comes from DDS | R7 | Devashish Despande / Deepa Halapeti | To do |
-| #12 | Join, leave, emergency | 5 | Works in the simulation | R8, R14 | Devashish Despande / Deepa Halapeti | To do |
-| #9 | Timing analysis (WCET, RMS) | 6 | Execution times measured, RMS check | - | Prasad Hule / Mayuresh Kumbhar | To do |
-| #8 | Test cases | 7 | One test each for R3-R7 | R3-R7 | Mayuresh Kumbhar / Daniel Rfaiee | To do |
-| #10 | Fault trees and parametric diagram | 7 | 2 fault trees, 1 parametric diagram | R4, R12 | Daniel Rfaiee / Devashish Despande | To do |
-| #11 | Stability check | 7 | 5 trucks, distance error does not grow | R13 | Deepa Halapeti / Prasad Hule | To do |
-| #16 | Final evaluation against the baseline | 8 | Same scenarios, results compared | all | to assign | To do |
-| #17 | IEEE paper, presentation, contribution record | 9 | Handed in | - | to assign | To do |
 
 ## Risks and open points
 
