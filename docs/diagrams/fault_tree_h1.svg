@@ -1,0 +1,145 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1496" height="628" viewBox="0 0 1496 628" role="img">
+  <title>H1 fault tree — follower strikes the preceding truck</title>
+  <desc>An AND gate combines a braking demand, relative gap closure, and at least one contributor. Three OR branches link eight basic events and two transferred events for H2 and H3.</desc>
+  <rect width="1496" height="628" fill="#ffffff" />
+  <polyline points="747,111 747,124" fill="none" stroke="#465566" stroke-width="1.5" data-source="h1" data-target="root_gate" />
+  <polyline points="747,166 747,179 155,179 155,194" fill="none" stroke="#465566" stroke-width="1.5" data-source="root_gate" data-target="d" />
+  <polyline points="747,166 747,194" fill="none" stroke="#465566" stroke-width="1.5" data-source="root_gate" data-target="f" />
+  <polyline points="747,166 747,179 1339,179 1339,194" fill="none" stroke="#465566" stroke-width="1.5" data-source="root_gate" data-target="k" />
+  <polyline points="747,244 747,259" fill="none" stroke="#465566" stroke-width="1.5" data-source="f" data-target="f_gate" />
+  <polyline points="747,293 747,313 155,313 155,329" fill="none" stroke="#465566" stroke-width="1.5" data-source="f_gate" data-target="a" />
+  <polyline points="155,375 155,390" fill="none" stroke="#465566" stroke-width="1.5" data-source="a" data-target="a_gate" />
+  <polyline points="747,293 747,329" fill="none" stroke="#465566" stroke-width="1.5" data-source="f_gate" data-target="b" />
+  <polyline points="747,375 747,390" fill="none" stroke="#465566" stroke-width="1.5" data-source="b" data-target="b_gate" />
+  <polyline points="747,293 747,313 1339,313 1339,329" fill="none" stroke="#465566" stroke-width="1.5" data-source="f_gate" data-target="c" />
+  <polyline points="1339,375 1339,390" fill="none" stroke="#465566" stroke-width="1.5" data-source="c" data-target="c_gate" />
+  <polyline points="155,424 155,447 81,447 81,467" fill="none" stroke="#465566" stroke-width="1.5" data-source="a_gate" data-target="e1" />
+  <polyline points="155,424 155,447 229,447 229,467" fill="none" stroke="#465566" stroke-width="1.5" data-source="a_gate" data-target="e2" />
+  <polyline points="747,424 747,447 377,447 377,467" fill="none" stroke="#465566" stroke-width="1.5" data-source="b_gate" data-target="e3" />
+  <polyline points="747,424 747,447 525,447 525,467" fill="none" stroke="#465566" stroke-width="1.5" data-source="b_gate" data-target="e8" />
+  <polyline points="747,424 747,447 673,447 673,467" fill="none" stroke="#465566" stroke-width="1.5" data-source="b_gate" data-target="e7" />
+  <polyline points="747,424 747,447 821,447 821,467" fill="none" stroke="#465566" stroke-width="1.5" data-source="b_gate" data-target="e4" />
+  <polyline points="747,424 747,447 969,447 969,467" fill="none" stroke="#465566" stroke-width="1.5" data-source="b_gate" data-target="h2" />
+  <polyline points="747,424 747,447 1117,447 1117,467" fill="none" stroke="#465566" stroke-width="1.5" data-source="b_gate" data-target="h3" />
+  <polyline points="1339,424 1339,447 1265,447 1265,467" fill="none" stroke="#465566" stroke-width="1.5" data-source="c_gate" data-target="e5" />
+  <polyline points="1339,424 1339,447 1413,447 1413,467" fill="none" stroke="#465566" stroke-width="1.5" data-source="c_gate" data-target="e6" />
+  <g id="title">
+    <text x="748.0" y="26.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="bold" fill="#263746">H1 fault tree — follower strikes the preceding truck</text>
+  </g>
+  <g id="h1">
+    <rect x="565" y="62" width="364" height="49" fill="#f5f5f5" stroke="#465566" stroke-width="1.5" />
+    <text x="747.0" y="86.5" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#263746">H1. Simulated gap reaches zero</text>
+  </g>
+  <g id="root_gate">
+    <path d="M 0 42 L 0 23 C 0 10 10 0 23 0 C 36 0 46 10 46 23 L 46 42 Z" transform="translate(724 124)" fill="#ffffff" stroke="#465566" stroke-width="1.5" />
+    <text x="747.0" y="149.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#263746">AND</text>
+  </g>
+  <g id="d">
+    <rect x="36" y="194" width="238" height="50" fill="#f5f5f5" stroke="#465566" stroke-width="1.5" />
+    <text x="155.0" y="211.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#263746">D. Braking demand</text>
+    <text x="155.0" y="227.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="normal" fill="#263746">Predecessor commands braking</text>
+  </g>
+  <g id="f">
+    <rect x="601" y="194" width="292" height="50" fill="#f5f5f5" stroke="#465566" stroke-width="1.5" />
+    <text x="747.0" y="219.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#263746">F. One or more contributors</text>
+  </g>
+  <g id="k">
+    <rect x="1205" y="194" width="268" height="50" fill="#f5f5f5" stroke="#465566" stroke-width="1.5" />
+    <text x="1339.0" y="211.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#263746">K. Enough relative closure</text>
+    <text x="1339.0" y="227.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="normal" fill="#263746">Replay closes the initial gap</text>
+  </g>
+  <g id="f_gate">
+    <path d="M 23 0 C 10 7 3 21 0 42 Q 23 26 46 42 C 43 21 36 7 23 0 Z" transform="translate(724 259)" fill="#ffffff" stroke="#465566" stroke-width="1.5" />
+    <text x="747.0" y="284.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#263746">OR</text>
+  </g>
+  <g id="a">
+    <rect x="20" y="329" width="270" height="46" fill="#e8eef4" stroke="#465566" stroke-width="1.5" />
+    <text x="155.0" y="352.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#263746">A. Starting conditions</text>
+  </g>
+  <g id="b">
+    <rect x="592" y="329" width="310" height="46" fill="#e8eef4" stroke="#465566" stroke-width="1.5" />
+    <text x="747.0" y="352.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#263746">B. Sensing and control</text>
+  </g>
+  <g id="c">
+    <rect x="1204" y="329" width="270" height="46" fill="#e8eef4" stroke="#465566" stroke-width="1.5" />
+    <text x="1339.0" y="352.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#263746">C. Brake application</text>
+  </g>
+  <g id="a_gate">
+    <path d="M 23 0 C 10 7 3 21 0 42 Q 23 26 46 42 C 43 21 36 7 23 0 Z" transform="translate(132 390)" fill="#ffffff" stroke="#465566" stroke-width="1.5" />
+    <text x="155.0" y="415.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#263746">OR</text>
+  </g>
+  <g id="b_gate">
+    <path d="M 23 0 C 10 7 3 21 0 42 Q 23 26 46 42 C 43 21 36 7 23 0 Z" transform="translate(724 390)" fill="#ffffff" stroke="#465566" stroke-width="1.5" />
+    <text x="747.0" y="415.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#263746">OR</text>
+  </g>
+  <g id="c_gate">
+    <path d="M 23 0 C 10 7 3 21 0 42 Q 23 26 46 42 C 43 21 36 7 23 0 Z" transform="translate(1316 390)" fill="#ffffff" stroke="#465566" stroke-width="1.5" />
+    <text x="1339.0" y="415.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#263746">OR</text>
+  </g>
+  <g id="e1">
+    <circle cx="81.0" cy="516.0" r="49" fill="#ffffff" stroke="#465566" stroke-width="1.5" />
+    <text x="81.0" y="500.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#263746">E1</text>
+    <text x="81.0" y="516.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="normal" fill="#263746">Short initial</text>
+    <text x="81.0" y="532.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="normal" fill="#263746">gap</text>
+  </g>
+  <g id="e2">
+    <circle cx="229.0" cy="516.0" r="49" fill="#ffffff" stroke="#465566" stroke-width="1.5" />
+    <text x="229.0" y="500.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#263746">E2</text>
+    <text x="229.0" y="516.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="normal" fill="#263746">Strong brake</text>
+    <text x="229.0" y="532.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="normal" fill="#263746">profile</text>
+  </g>
+  <g id="e3">
+    <circle cx="377.0" cy="516.0" r="49" fill="#ffffff" stroke="#465566" stroke-width="1.5" />
+    <text x="377.0" y="500.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#263746">E3</text>
+    <text x="377.0" y="516.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="normal" fill="#263746">Radar outage</text>
+    <text x="377.0" y="532.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="normal" fill="#263746">not flagged</text>
+  </g>
+  <g id="e8">
+    <circle cx="525.0" cy="516.0" r="49" fill="#ffffff" stroke="#465566" stroke-width="1.5" />
+    <text x="525.0" y="500.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#263746">E8</text>
+    <text x="525.0" y="516.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="normal" fill="#263746">Incorrect radar</text>
+    <text x="525.0" y="532.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="normal" fill="#263746">still usable</text>
+  </g>
+  <g id="e7">
+    <circle cx="673.0" cy="516.0" r="49" fill="#ffffff" stroke="#465566" stroke-width="1.5" />
+    <text x="673.0" y="500.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#263746">E7</text>
+    <text x="673.0" y="516.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="normal" fill="#263746">Wrong or late</text>
+    <text x="673.0" y="532.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="normal" fill="#263746">output</text>
+  </g>
+  <g id="e4">
+    <circle cx="821.0" cy="516.0" r="49" fill="#ffffff" stroke="#465566" stroke-width="1.5" />
+    <text x="821.0" y="500.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#263746">E4</text>
+    <text x="821.0" y="516.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="normal" fill="#263746">Wrong sender</text>
+    <text x="821.0" y="532.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="normal" fill="#263746">input used</text>
+  </g>
+  <g id="h2">
+    <path d="M 32 0 L 64 59 L 0 59 Z" transform="translate(937 467)" fill="#ffffff" stroke="#465566" stroke-width="1.5" />
+    <text x="969.0" y="507.5" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#263746">H2</text>
+  </g>
+  <g id="h2_label">
+    <text x="969.0" y="542.5" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="normal" fill="#263746">Expired cache used</text>
+  </g>
+  <g id="h3">
+    <path d="M 32 0 L 64 59 L 0 59 Z" transform="translate(1085 467)" fill="#ffffff" stroke="#465566" stroke-width="1.5" />
+    <text x="1117.0" y="507.5" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#263746">H3</text>
+  </g>
+  <g id="h3_label">
+    <text x="1117.0" y="542.5" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="normal" fill="#263746">Stale update used</text>
+  </g>
+  <g id="e5">
+    <circle cx="1265.0" cy="516.0" r="49" fill="#ffffff" stroke="#465566" stroke-width="1.5" />
+    <text x="1265.0" y="500.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#263746">E5</text>
+    <text x="1265.0" y="516.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="normal" fill="#263746">Braking</text>
+    <text x="1265.0" y="532.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="normal" fill="#263746">applied late</text>
+  </g>
+  <g id="e6">
+    <circle cx="1413.0" cy="516.0" r="49" fill="#ffffff" stroke="#465566" stroke-width="1.5" />
+    <text x="1413.0" y="500.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#263746">E6</text>
+    <text x="1413.0" y="516.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="normal" fill="#263746">Braking</text>
+    <text x="1413.0" y="532.0" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="normal" fill="#263746">too weak</text>
+  </g>
+  <g id="footer">
+    <text x="748.0" y="602.5" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="normal" fill="#263746">Point-vehicle simulation. H2 and H3 are transfers to PR #64.</text>
+  </g>
+</svg>
