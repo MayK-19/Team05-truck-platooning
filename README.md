@@ -1,119 +1,122 @@
-# Truck Platooning (DPS + ESE)
+# Issue #17 – SafeStop Implementation
 
-Semester project, FH Dortmund.
+## 1. Objective
 
-A **leader truck** is driven by a person. The **follower trucks** drive behind it automatically and keep a safe distance. Each follower uses its **radar** and **wireless messages** from the truck in front. If the messages stop, it uses only the radar and keeps a bigger distance. If the radar data stops, it brakes to a stop.
+Implement SafeStop behaviour for a follower truck when valid radar data is lost.
 
-The trucks exchange their messages with **DDS** (decision D1 in Phase 4; reasons at the [end of this page](#why-dds-and-not-mqtt)). Our prototype is a software simulation in C.
+The follower must activate SafeStop, apply braking and stop safely. Normal driving behaviour must remain unchanged when radar data is valid.
 
-![DDS architecture](docs/diagrams/dds_architecture.svg)
+**Related requirements:** R9, R12
 
-## Project lifecycle
+## 2. Implementation Overview
 
-We work in 9 phases. **Phases 1 to 4 (design) are done and in review. Phases 5 to 9 are still open.**
+The implementation consists of three main components:
 
-| Phase | Content | Status | Where |
-|---|---|---|---|
-| 1 | Problem definition | Done, in review | [docs/01-problem-definition.md](docs/01-problem-definition.md) |
-| 2 | Requirements and system analysis (ESE) | Done, in review | [docs/02-requirements.md](docs/02-requirements.md) |
-| 3 | System architecture and behaviour modelling (ESE + DPS) | Done, in review | [docs/03-architecture-behaviour.md](docs/03-architecture-behaviour.md) |
-| 4 | Technical design and decisions (DPS + ESE) | Done, in review | [docs/04-technical-design.md](docs/04-technical-design.md) |
-| 5 | Implementation (DPS): improve the baseline, integrate DDS | **Open** (baseline: tag `baseline-sprint1`, first DDS prototype: commit `a1b2e25` in the history) | - |
-| 6 | Scheduling and performance analysis | Open | - |
-| 7 | Verification, validation and safety (ESE) | Open | - |
-| 8 | Integration and final evaluation, comparison with the baseline | Open | - |
-| 9 | Documentation and presentation (IEEE paper, repository, slides, contribution record) | Open | - |
-
-## Files
-
-| File | Content |
+| Component | Responsibility |
 |---|---|
-| [docs/01-problem-definition.md](docs/01-problem-definition.md) | Problem, why it is needed, objectives, scope |
-| [docs/02-requirements.md](docs/02-requirements.md) | Boundary, actors, use cases, scenarios, requirements R1 to R14 |
-| [docs/03-architecture-behaviour.md](docs/03-architecture-behaviour.md) | Block, activity, sequence and state diagrams |
-| [docs/04-technical-design.md](docs/04-technical-design.md) | Decisions: communication (DDS), control, concurrency, synchronization, timing |
-| [docs/diagrams/](docs/diagrams/) | All diagrams as editable draw.io files (+ SVG pictures) |
-| [docs/Truck_Platooning_Communication_Recommendation_EN.pdf](docs/Truck_Platooning_Communication_Recommendation_EN.pdf) | Written recommendation for the communication choice |
-| tag `baseline-sprint1` | **Baseline code** (Sprint 1: Pthreads and OpenMP). Not in the `test` branch, because Phase 5 has not started. |
-| commit `a1b2e25` | First DDS prototype (Phase 5 preview), only in the git history |
+| `Truck` | Simulates truck speed, position and acceleration. |
+| `RadarSensor` | Simulates radar validity and measures distance and relative speed. |
+| `DistanceController` | Detects radar failure and activates SafeStop. |
 
-## Code
+## 3. SafeStop Control Behaviour
 
-There is no code on this branch. The code belongs to Phase 5 and later.
+The follower continuously checks radar validity inside its control loop.
 
-- **Baseline (Sprint 1):** the Pthreads simulation and the OpenMP speed test. In Phase 5 we improve it, and in Phase 8 we compare the result with it. Get it with `git checkout baseline-sprint1`.
-- **DDS prototype:** one program per truck over DDS, in the git history at commit `a1b2e25`. Look at it with `git show a1b2e25:src/platoon_dds.c`.
+### Normal Operation
 
-## Team
+When radar data is valid:
+- SafeStop remains inactive.
+- The existing normal-driving behaviour continues.
+- The follower maintains its initial speed in the current basic simulation.
 
-| Member | Area |
-|---|---|
-| Devashish Despande | Communication |
-| Deepa Halapeti | Distance control |
-| Prasad Hule | Pthreads, synchronization, timing |
-| Mayuresh Kumbhar | OpenMP, performance, testing |
-| Daniel Rfaiee | Requirements, models, safety (ESE) |
+### Radar Failure
 
-## How we work on GitHub
+When radar data becomes invalid:
+- SafeStop is activated.
+- The controller commands a braking acceleration of -6 m/s².
+- The follower gradually reduces its speed.
+- The follower stops when its speed reaches zero.
 
-1. Every task is an **issue** with a goal, a "done when" list, an owner and a reviewer.
-2. The board has the columns **To do, In progress, Review, Done**.
-3. We work on a **branch** (for example `issue-7-timeout`) and open a **pull request** that says `Closes #7`.
-4. The reviewer checks it and merges it. Nobody merges their own work.
-5. A task is **done** when the "done when" list is met, it is reviewed, and the status here is updated.
+SafeStop remains active even if radar validity is restored. Automatic recovery is not implemented.
 
+## 4. Acceleration Limits – R9
 
-## Risks and open points
+The project specifies an acceleration range of:
 
-| Risk / open point | What we will do |
-|---|---|
-| We cannot prove stability mathematically yet | Show it by simulation first (Phase 7) |
-| Everything runs on one PC, so real wireless delay is not tested | DDS runs one process per truck. Later: test over a real network |
-| DDS discovery needs multicast, which may not work in WSL or Wi-Fi | Set a fixed peer list in the DDS configuration if needed |
-| DDS is harder to learn than MQTT | Keep the DDS code small; only a few lines are DDS |
-| Values (300 ms, control gains) are first guesses | Check them in Phases 6 and 7 |
-| The ESE-only member needs input from the others | Short meeting before each work step |
+- Minimum acceleration: -6 m/s²
+- Maximum acceleration: +2 m/s²
 
-**Questions for the lecturers:** see [Phase 1](docs/01-problem-definition.md#open-questions-for-the-lecturers).
+The SafeStop controller uses -6 m/s² for braking, which is within the specified range.
 
-## Why DDS and not MQTT?
+## 5. Integrated Follower Control Loop
 
-Both are "publish and subscribe": a sender writes to a topic, receivers subscribe to the topic. The big difference is **who is in the middle**.
+SafeStop is integrated into the follower control loop.
 
-![MQTT versus DDS](docs/diagrams/mqtt_vs_dds.svg)
+The control loop performs the following operations:
 
-### Advantages and disadvantages
+1. Check radar validity.
+2. If radar is valid, continue normal-driving behaviour.
+3. If radar is invalid, activate SafeStop.
+4. Calculate the follower's acceleration command.
+5. Apply the acceleration to the follower.
+6. Update truck movement.
+7. Repeat until the follower stops.
 
-| | Advantages | Disadvantages |
+## 6. Testing and Simulation
+
+The following tests and simulations were performed.
+
+| Test | Description | Result |
 |---|---|---|
-| **MQTT** | Very simple, small, quick to learn<br>Runs on very small devices<br>Huge number of tutorials, tools and brokers<br>Works over the internet and through firewalls easily | **Needs a broker.** If the broker or the link to it fails, nobody gets any message (single point of failure)<br>All messages take a detour: sender → broker → receiver<br>Runs over TCP: a lost packet is re-sent and blocks the newer data behind it<br>No way to say "this data must arrive within 300 ms"<br>Message content is not described (just bytes or text)<br>A dead sender is noticed only after a keep-alive timer (often seconds) |
-| **DDS** | **No broker**, the trucks talk directly<br>Automatic discovery, no addresses to configure<br>Many QoS settings: deadline, liveliness, history, reliability, latency budget<br>Runs over UDP: lost data can be skipped, newest data is not blocked<br>Typed messages from an IDL file, so sender and receiver cannot disagree about the format<br>Standard in robotics (ROS 2) and used in vehicles<br>Has a security standard (DDS Security) | Harder to learn, more settings<br>Bigger library than an MQTT client<br>Fewer beginner tutorials<br>Automatic discovery often uses multicast, which can be blocked in some networks (for example Wi-Fi or WSL)<br>Needs a build step for the IDL file |
+| Test 1 | Normal operation with valid radar | Passed |
+| Test 2 | SafeStop activation after radar failure | Passed |
+| Test 3 | SafeStop remains active after radar recovery | Passed |
+| Test 4 | Follower stops successfully | Passed |
+| Integrated loop | Radar failure during continuous follower operation | Passed |
+| Leader braking simulation | Leader brakes while follower activates SafeStop | Demonstrated |
 
-### Comparison for our platoon
+### Integrated Loop Simulation Results
 
-| Question | MQTT | DDS | Why it matters for platooning |
-|---|---|---|---|
-| Central server? | Yes, the broker | No | A truck platoon on a road cannot depend on one server that can fail |
-| Path of a message | sender → broker → receiver | sender → receiver | Less delay, and less that can break |
-| Transport | TCP | UDP (RTPS) | We want the newest data, not old data that is re-sent |
-| Detect missing data | only by own timer | built in: **Deadline** and **Liveliness** QoS | This is our 300 ms rule (R7) |
-| Old data | Retained message or queue may deliver old values | **History keep-last 1**: only the newest value | An old brake command is dangerous |
-| Lost message | QoS 1 or 2 re-sends it (more delay) | best effort: skip it, the next comes in 100 ms | In control, late data is worse than missing data |
-| Message format | free text or bytes | typed (IDL) | Fewer mistakes between sender and receiver |
-| Many receivers | each through the broker | one write, DDS delivers to all | Leader data goes to all followers |
-| Security | TLS and passwords on the broker | DDS Security (authentication, encryption, access control) | Out of scope for now |
-| Effort | low | medium | The price of DDS: more to learn |
+Initial conditions:
+- Leader speed: 20 m/s
+- Follower speed: 20 m/s
+- Initial distance: 25 m
+- Time step: 0.1 seconds
 
-### What this means for safety
+Observed behaviour:
+- Radar remains valid during the first 0.5 seconds.
+- Radar failure occurs at 0.6 seconds.
+- SafeStop activates immediately after radar failure.
+- Follower braking acceleration: -6 m/s².
+- Follower reaches zero speed at approximately 3.9 seconds.
 
-- **No single point of failure.** If one truck fails, the other trucks still talk to each other.
-- **Failure is detected, not guessed.** DDS has settings to say "I expect new data every 100 ms" (Deadline) and "tell me if the sender is gone" (Liveliness). That is the safety rule R7 as a setting. In the Sprint 1 baseline we count the missed cycles ourselves. Using the DDS deadline instead is planned for Phase 5.
-- **Newest data wins.** Keep-last-1 and best-effort mean a follower never acts on a queue of old messages.
-- **The fallback does not depend on the network.** In any case the follower switches to radar-only (ACC) when messages stop. DDS makes the detection simple, but the safe behaviour is our own control logic.
+The simulation confirms that SafeStop is activated within the integrated follower loop and that normal constant-speed behaviour is maintained before radar failure.
 
-### What we do NOT claim
+## 7. Files Implemented
 
-- Neither DDS nor MQTT is a safety-certified protocol by itself. The safety comes from our design (timeout, fallback, bigger distance).
-- We did not measure the delay of MQTT in this project. The advantages above come from how the two protocols work, not from our own measurement. Our simulation runs on one PC, so it does not show real wireless delay.
-- Real V2V platooning on the road uses special vehicle radio standards (for example ITS-G5 or C-V2X). DDS here is the software layer in our prototype.
-- MQTT would still be the better choice for sending slow data (for example truck status) to a cloud server. It does not have to be either-or in a full system.
+| File | Purpose |
+|---|---|
+| `truck.h` | Truck class declaration |
+| `truck.cpp` | Truck movement implementation |
+| `radar_sensor.h` | Radar sensor declaration |
+| `radar_sensor.cpp` | Radar sensor simulation |
+| `distance_controller.h` | Distance controller declaration |
+| `distance_controller.cpp` | SafeStop control implementation |
+| `test_safestop.cpp` | SafeStop test cases |
+| `Truck platooning - Distance Control.cpp` | Main program and simulations |
+
+## 8. Limitations
+
+- The current normal-driving simulation maintains constant speed; full ACC/CACC distance control is not part of this implementation.
+- Radar failure is simulated by manually changing the radar status.
+- SafeStop uses a fixed braking acceleration of -6 m/s².
+- Automatic SafeStop recovery is not implemented.
+- This is a simplified software simulation, not a validated real-world vehicle safety system.
+
+## 9. Conclusion
+
+SafeStop behaviour has been implemented and integrated into the follower control loop.
+
+The implementation demonstrates radar failure detection, SafeStop activation, braking and follower stopping. Normal constant-speed operation remains unchanged while radar data is valid.
+
+The implementation addresses the two acceptance criteria of Issue #17. Pull request review and merging remain part of the Definition of Done.
