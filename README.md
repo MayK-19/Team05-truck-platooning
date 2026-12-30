@@ -1,119 +1,393 @@
-# Truck Platooning (DPS + ESE)
+# Issue #12 – Control Behaviour Design
 
-Semester project, FH Dortmund.
+## 1. Issue Information
 
-A **leader truck** is driven by a person. The **follower trucks** drive behind it automatically and keep a safe distance. Each follower uses its **radar** and **wireless messages** from the truck in front. If the messages stop, it uses only the radar and keeps a bigger distance. If the radar data stops, it brakes to a stop.
-
-The trucks exchange their messages with **DDS** (decision D1 in Phase 4; reasons at the [end of this page](#why-dds-and-not-mqtt)). Our prototype is a software simulation in C.
-
-![DDS architecture](docs/diagrams/dds_architecture.svg)
-
-## Project lifecycle
-
-We work in 9 phases. **Phases 1 to 4 (design) are done and in review. Phases 5 to 9 are still open.**
-
-| Phase | Content | Status | Where |
-|---|---|---|---|
-| 1 | Problem definition | Done, in review | [docs/01-problem-definition.md](docs/01-problem-definition.md) |
-| 2 | Requirements and system analysis (ESE) | Done, in review | [docs/02-requirements.md](docs/02-requirements.md) |
-| 3 | System architecture and behaviour modelling (ESE + DPS) | Done, in review | [docs/03-architecture-behaviour.md](docs/03-architecture-behaviour.md) |
-| 4 | Technical design and decisions (DPS + ESE) | Done, in review | [docs/04-technical-design.md](docs/04-technical-design.md) |
-| 5 | Implementation (DPS): improve the baseline, integrate DDS | **Open** (baseline: tag `baseline-sprint1`, first DDS prototype: commit `a1b2e25` in the history) | - |
-| 6 | Scheduling and performance analysis | Open | - |
-| 7 | Verification, validation and safety (ESE) | Open | - |
-| 8 | Integration and final evaluation, comparison with the baseline | Open | - |
-| 9 | Documentation and presentation (IEEE paper, repository, slides, contribution record) | Open | - |
-
-## Files
-
-| File | Content |
+| Field | Details |
 |---|---|
-| [docs/01-problem-definition.md](docs/01-problem-definition.md) | Problem, why it is needed, objectives, scope |
-| [docs/02-requirements.md](docs/02-requirements.md) | Boundary, actors, use cases, scenarios, requirements R1 to R14 |
-| [docs/03-architecture-behaviour.md](docs/03-architecture-behaviour.md) | Block, activity, sequence and state diagrams |
-| [docs/04-technical-design.md](docs/04-technical-design.md) | Decisions: communication (DDS), control, concurrency, synchronization, timing |
-| [docs/diagrams/](docs/diagrams/) | All diagrams as editable draw.io files (+ SVG pictures) |
-| [docs/Truck_Platooning_Communication_Recommendation_EN.pdf](docs/Truck_Platooning_Communication_Recommendation_EN.pdf) | Written recommendation for the communication choice |
-| tag `baseline-sprint1` | **Baseline code** (Sprint 1: Pthreads and OpenMP). Not in the `test` branch, because Phase 5 has not started. |
-| commit `a1b2e25` | First DDS prototype (Phase 5 preview), only in the git history |
+| Issue | #12 – Control Behaviour Design |
+| Phase | Phase 4 – Technical Design and Decisions |
+| Sprint | Sprint 2 |git checkout deepa/12-control-behaviour-design
+| Owner | Deepa Halapeti |
+| Reviewer | Prasad Hule |
+| Priority | High |
+| Requirements | R3, R4, R9 |
+| Main document | `docs/03-control-behaviour.md` |
+| Technical design | `docs/04-technical-design.md` |
 
-## Code
+## 2. Objective
 
-There is no code on this branch. The code belongs to Phase 5 and later.
+The objective of this issue is to design a distance controller that can be clearly explained, implemented and tested.
 
-- **Baseline (Sprint 1):** the Pthreads simulation and the OpenMP speed test. In Phase 5 we improve it, and in Phase 8 we compare the result with it. Get it with `git checkout baseline-sprint1`.
-- **DDS prototype:** one program per truck over DDS, in the git history at commit `a1b2e25`. Look at it with `git show a1b2e25:src/platoon_dds.c`.
+The controller is responsible for maintaining the desired following distance between a follower truck and the truck directly ahead of it.
 
-## Team
+The design describes:
 
-| Member | Area |
-|---|---|
-| Devashish Despande | Communication |
-| Deepa Halapeti | Distance control |
-| Prasad Hule | Pthreads, synchronization, timing |
-| Mayuresh Kumbhar | OpenMP, performance, testing |
-| Daniel Rfaiee | Requirements, models, safety (ESE) |
+- Desired following distance calculation.
+- CACC and ACC operating modes.
+- Distance error calculation.
+- Acceleration and deceleration calculation.
+- Acceleration limits.
+- Controller assumptions.
+- Expected behaviour during communication and sensor failures.
 
-## How we work on GitHub
+## 3. Control Behaviour Overview
 
-1. Every task is an **issue** with a goal, a "done when" list, an owner and a reviewer.
-2. The board has the columns **To do, In progress, Review, Done**.
-3. We work on a **branch** (for example `issue-7-timeout`) and open a **pull request** that says `Closes #7`.
-4. The reviewer checks it and merges it. Nobody merges their own work.
-5. A task is **done** when the "done when" list is met, it is reviewed, and the status here is updated.
+The leader truck is controlled by a human driver, while the follower trucks use an automated distance controller.
 
+The follower uses radar information to obtain the distance and speed of the truck ahead. Vehicle-to-Vehicle (V2V) communication provides additional information, including the front truck's acceleration.
 
-## Risks and open points
+The controller calculates the desired following distance based on the follower's current speed and the selected time gap. It then compares the actual distance with the desired distance and calculates the required acceleration or deceleration.
 
-| Risk / open point | What we will do |
-|---|---|
-| We cannot prove stability mathematically yet | Show it by simulation first (Phase 7) |
-| Everything runs on one PC, so real wireless delay is not tested | DDS runs one process per truck. Later: test over a real network |
-| DDS discovery needs multicast, which may not work in WSL or Wi-Fi | Set a fixed peer list in the DDS configuration if needed |
-| DDS is harder to learn than MQTT | Keep the DDS code small; only a few lines are DDS |
-| Values (300 ms, control gains) are first guesses | Check them in Phases 6 and 7 |
-| The ESE-only member needs input from the others | Short meeting before each work step |
+The controller operates in two modes:
 
-**Questions for the lecturers:** see [Phase 1](docs/01-problem-definition.md#open-questions-for-the-lecturers).
+- **Cooperative Adaptive Cruise Control (CACC):** Uses radar information and valid V2V communication.
+- **Adaptive Cruise Control (ACC):** Uses radar information when V2V communication is unavailable and maintains a larger following distance.
 
-## Why DDS and not MQTT?
+If no new valid V2V message is received for three consecutive control cycles (300 ms), the follower switches from CACC to ACC.
 
-Both are "publish and subscribe": a sender writes to a topic, receivers subscribe to the topic. The big difference is **who is in the middle**.
+If radar information becomes unavailable, the follower enters SafeStop behaviour.
 
-![MQTT versus DDS](docs/diagrams/mqtt_vs_dds.svg)
+## 4. Desired Following Distance
 
-### Advantages and disadvantages
+### 4.1 Formula
 
-| | Advantages | Disadvantages |
+The desired distance between the follower truck and the truck ahead depends on the follower's current speed and the selected time gap.
+
+\[
+d_{desired}=d_{base}+(T_g \times v_{own})
+\]
+
+Where:
+
+| Variable | Description | Unit |
 |---|---|---|
-| **MQTT** | Very simple, small, quick to learn<br>Runs on very small devices<br>Huge number of tutorials, tools and brokers<br>Works over the internet and through firewalls easily | **Needs a broker.** If the broker or the link to it fails, nobody gets any message (single point of failure)<br>All messages take a detour: sender → broker → receiver<br>Runs over TCP: a lost packet is re-sent and blocks the newer data behind it<br>No way to say "this data must arrive within 300 ms"<br>Message content is not described (just bytes or text)<br>A dead sender is noticed only after a keep-alive timer (often seconds) |
-| **DDS** | **No broker**, the trucks talk directly<br>Automatic discovery, no addresses to configure<br>Many QoS settings: deadline, liveliness, history, reliability, latency budget<br>Runs over UDP: lost data can be skipped, newest data is not blocked<br>Typed messages from an IDL file, so sender and receiver cannot disagree about the format<br>Standard in robotics (ROS 2) and used in vehicles<br>Has a security standard (DDS Security) | Harder to learn, more settings<br>Bigger library than an MQTT client<br>Fewer beginner tutorials<br>Automatic discovery often uses multicast, which can be blocked in some networks (for example Wi-Fi or WSL)<br>Needs a build step for the IDL file |
+| \(d_{desired}\) | Desired following distance | m |
+| \(d_{base}\) | Base distance (5) | m |
+| \(T_g\) | Selected time gap | s |
+| \(v_{own}\) | Current speed of the follower truck | m/s |
 
-### Comparison for our platoon
+### 4.2 Time Gap Values
 
-| Question | MQTT | DDS | Why it matters for platooning |
-|---|---|---|---|
-| Central server? | Yes, the broker | No | A truck platoon on a road cannot depend on one server that can fail |
-| Path of a message | sender → broker → receiver | sender → receiver | Less delay, and less that can break |
-| Transport | TCP | UDP (RTPS) | We want the newest data, not old data that is re-sent |
-| Detect missing data | only by own timer | built in: **Deadline** and **Liveliness** QoS | This is our 300 ms rule (R7) |
-| Old data | Retained message or queue may deliver old values | **History keep-last 1**: only the newest value | An old brake command is dangerous |
-| Lost message | QoS 1 or 2 re-sends it (more delay) | best effort: skip it, the next comes in 100 ms | In control, late data is worse than missing data |
-| Message format | free text or bytes | typed (IDL) | Fewer mistakes between sender and receiver |
-| Many receivers | each through the broker | one write, DDS delivers to all | Leader data goes to all followers |
-| Security | TLS and passwords on the broker | DDS Security (authentication, encryption, access control) | Out of scope for now |
-| Effort | low | medium | The price of DDS: more to learn |
+The system uses different time gaps depending on the operating mode.
 
-### What this means for safety
+| Control mode | Time gap |
+|---|---:|
+| CACC | 0.8 s |
+| ACC | 1.6 s |
 
-- **No single point of failure.** If one truck fails, the other trucks still talk to each other.
-- **Failure is detected, not guessed.** DDS has settings to say "I expect new data every 100 ms" (Deadline) and "tell me if the sender is gone" (Liveliness). That is the safety rule R7 as a setting. In the Sprint 1 baseline we count the missed cycles ourselves. Using the DDS deadline instead is planned for Phase 5.
-- **Newest data wins.** Keep-last-1 and best-effort mean a follower never acts on a queue of old messages.
-- **The fallback does not depend on the network.** In any case the follower switches to radar-only (ACC) when messages stop. DDS makes the detection simple, but the safe behaviour is our own control logic.
+CACC uses a smaller time gap because additional information is available through V2V communication. ACC uses a larger time gap when the follower relies on radar information alone.
 
-### What we do NOT claim
+### 4.3 Example Calculation
 
-- Neither DDS nor MQTT is a safety-certified protocol by itself. The safety comes from our design (timeout, fallback, bigger distance).
-- We did not measure the delay of MQTT in this project. The advantages above come from how the two protocols work, not from our own measurement. Our simulation runs on one PC, so it does not show real wireless delay.
-- Real V2V platooning on the road uses special vehicle radio standards (for example ITS-G5 or C-V2X). DDS here is the software layer in our prototype.
-- MQTT would still be the better choice for sending slow data (for example truck status) to a cloud server. It does not have to be either-or in a full system.
+Assume the follower truck is travelling at 20 m/s (72 km/h).
+
+**CACC mode:**
+
+\[
+d_{desired}=5+(0.8 \times 20)
+\]
+
+\[
+d_{desired}=21\,m
+\]
+
+**ACC mode:**
+
+\[
+d_{desired}=5+(1.6 \times 20)
+\]
+
+\[
+d_{desired}=37\,m
+\]
+
+Therefore, at 20 m/s, the desired following distance is 21 m in CACC mode and 37 m in ACC mode.
+
+### 4.4 Minimum Distance Constraint (R4)
+
+The system defines 3 m as the minimum permitted distance between consecutive trucks.
+
+This is a separate constraint from the 5 m base distance used in the desired-gap formula.
+
+If the measured distance approaches or falls below the minimum permitted distance, the controller must respond by reducing acceleration or applying braking.
+
+The 3 m value is a design constraint; it should not be interpreted as a guarantee that the actual distance can never fall below 3 m under every braking, sensor or communication failure condition.
+
+**Related requirements:** R3, R4, R7.
+
+## 5. CACC and ACC Operating Modes
+
+### 5.1 CACC Mode
+
+CACC mode is used when the follower receives valid and updated V2V messages from the truck ahead.
+
+In this mode:
+
+- Radar provides the measured distance to the front truck.
+- V2V messages provide additional information, including front truck acceleration.
+- The desired time gap is 0.8 seconds.
+- The controller uses distance error, relative speed and front truck acceleration to calculate the required acceleration.
+
+### 5.2 ACC Mode
+
+ACC mode is activated when no new valid V2V message is received for three consecutive control cycles (300 ms).
+
+In this mode:
+
+- The follower relies on radar information.
+- The desired time gap increases to 1.6 seconds.
+- The controller uses distance error and relative speed to calculate the required acceleration.
+- Front truck acceleration from V2V communication is not used for normal following control.
+
+### 5.3 Switching Between Modes
+
+| Condition | Operating mode | Time gap |
+|---|---|---:|
+| Valid and updated V2V messages available | CACC | 0.8 s |
+| No valid V2V message for 300 ms | ACC | 1.6 s |
+| Valid V2V messages received again | CACC | 0.8 s |
+
+When communication is lost, the follower switches from CACC to ACC and increases its desired following distance.
+
+When valid V2V communication is restored, the follower can return to CACC mode.
+
+The transition between the two time gaps may cause a sudden change in the desired following distance. This behaviour should be considered during controller validation.
+
+**Related requirements:** R3, R5, R6, R7.
+
+## 6. Distance Error and Acceleration Calculation
+
+### 6.1 Distance Error
+
+The controller compares the actual distance with the desired distance.
+
+\[
+e=d_{real}-d_{desired}
+\]
+
+Where:
+
+| Variable | Description |
+|---|---|
+| \(e\) | Distance error (m) |
+| \(d_{real}\) | Actual distance between trucks (m) |
+| \(d_{desired}\) | Desired distance between trucks (m) |
+
+The distance error determines whether the follower is closer to or farther from the front truck than the desired distance.
+
+### 6.2 ACC Acceleration Formula
+
+In ACC mode, the acceleration command is calculated using the distance error and relative speed.
+
+\[
+a=0.2e+0.8(v_{front}-v_{own})
+\]
+
+Where:
+
+| Variable | Description |
+|---|---|
+| \(a\) | Calculated acceleration command (m/s²) |
+| \(e\) | Distance error (m) |
+| \(v_{front}\) | Speed of the truck ahead (m/s) |
+| \(v_{own}\) | Speed of the follower truck (m/s) |
+| 0.2 | Distance-error gain |
+| 0.8 | Relative-speed gain |
+
+### 6.3 CACC Acceleration Formula
+
+In CACC mode, the acceleration of the front truck is also considered.
+
+\[
+a=0.2e+0.8(v_{front}-v_{own})+0.5a_{front}
+\]
+
+Where:
+
+- \(a_{front}\) = Acceleration of the truck ahead (m/s²).
+- 0.5 = Gain applied to the front truck's acceleration.
+
+The additional acceleration information allows the follower to respond earlier to changes in the front truck's movement.
+
+### 6.4 Controller Behaviour
+
+- When the actual distance is greater than the desired distance, the distance error is positive and the controller tends to accelerate.
+- When the actual distance is smaller than the desired distance, the distance error is negative and the controller tends to decelerate.
+- When the front truck is moving slower, the relative-speed term reduces the acceleration command.
+- In CACC mode, front truck acceleration provides additional information for the controller.
+
+The gains 0.2, 0.8 and 0.5 are initial controller design parameters. Their suitability must be evaluated through simulation and testing. They are not claimed to be optimal values.
+
+## 7. Acceleration and Deceleration Limits (R9)
+
+The calculated acceleration command is restricted to prevent unrealistic acceleration and braking values.
+
+| Parameter | Value |
+|---|---:|
+| Maximum acceleration | +2 m/s² |
+| Maximum deceleration | -6 m/s² |
+
+The acceleration command is limited using:
+
+\[
+a_{command}=\min(2,\max(-6,a))
+\]
+
+This ensures that:
+
+- Acceleration does not exceed +2 m/s².
+- Deceleration does not exceed the configured limit of -6 m/s².
+- Values within the allowed range are used without modification.
+
+These limits must be verified against the controller implementation and through testing.
+
+**Related requirement:** R9.
+
+## 8. Assumptions
+
+The current controller design is based on the following assumptions:
+
+1. Trucks travel on a straight road.
+2. Trucks move forward and can accelerate or brake.
+3. Radar measurements provide the distance and speed information needed by the follower.
+4. Radar information is represented through the RoadState topic in the current simulation. A physical radar sensor is not modelled.
+5. The follower reacts immediately to the calculated acceleration command. Real braking and actuation delays are not modelled.
+6. All trucks are assumed to have the same braking capability.
+7. V2V messages are expected approximately every 100 ms.
+8. The desired distance is calculated using the current speed of the follower truck.
+9. Truck length is not separately modelled in the distance calculation.
+
+These assumptions simplify the control design and support initial implementation and testing. They also limit how directly the simulation results can be applied to real vehicles.
+
+## 9. Failure Handling
+
+### 9.1 V2V Communication Failure
+
+If no new valid V2V message is received for three consecutive control cycles (300 ms):
+
+- The follower switches from CACC to ACC.
+- The controller stops using the front truck's V2V acceleration information.
+- The desired time gap increases from 0.8 seconds to 1.6 seconds.
+- The follower continues normal following using radar information.
+
+When valid V2V messages return, the follower can switch back to CACC.
+
+### 9.2 Radar Data Loss
+
+If radar data becomes unavailable:
+
+- The follower enters SafeStop behaviour.
+- The follower applies maximum braking using the configured deceleration limit.
+- The truck continues braking until it reaches a standstill.
+- The controller must not continue normal distance control using the last available radar value.
+- Other trucks should be notified about the emergency condition.
+
+SafeStop behaviour must be verified separately against its implementation.
+
+### 9.3 Emergency Braking
+
+If the leader performs emergency braking:
+
+- Emergency braking information is communicated through the EmergencyBrake topic.
+- Follower trucks use the available emergency information to respond.
+- The controller applies the configured acceleration limits.
+
+The emergency response should be tested to ensure that followers react to the received information.
+
+## 10. Example Controller Calculation
+
+Consider a follower truck operating in CACC mode.
+
+### Given values
+
+| Parameter | Value |
+|---|---:|
+| Follower speed (`v_own`) | 20 m/s |
+| Front truck speed (`v_front`) | 18 m/s |
+| Actual distance (`d_real`) | 25 m |
+| Time gap (`T_g`) | 0.8 s |
+| Front truck acceleration (`a_front`) | -1 m/s² |
+
+### Step 1: Calculate the desired distance
+
+\[
+d_{desired}=5+(0.8 \times 20)
+\]
+
+\[
+d_{desired}=21\,m
+\]
+
+### Step 2: Calculate the distance error
+
+\[
+e=25-21
+\]
+
+\[
+e=4\,m
+\]
+
+### Step 3: Calculate the acceleration
+
+\[
+a=0.2e+0.8(v_{front}-v_{own})+0.5a_{front}
+\]
+
+Substitute the values:
+
+\[
+a=0.2(4)+0.8(18-20)+0.5(-1)
+\]
+
+\[
+a=0.8-1.6-0.5
+\]
+
+\[
+a=-1.3\,m/s^2
+\]
+
+### Step 4: Apply acceleration limits
+
+The calculated acceleration is within the allowed range of -6 to +2 m/s².
+
+Therefore:
+
+\[
+a_{command}=-1.3\,m/s^2
+\]
+
+### Result
+
+The follower truck receives a deceleration command of -1.3 m/s².
+
+Although the actual distance is greater than the desired distance, the front truck is moving slower and is also decelerating. These factors cause the controller to command braking.
+
+## 11. Design Decisions and Limitations
+
+### 11.1 Design Decisions
+
+| Decision | Description | Reason |
+|---|---|---|
+| Speed-dependent gap | Desired distance depends on follower speed and time gap. | Provides a larger distance at higher speeds. |
+| CACC time gap | 0.8 seconds. | Allows closer following when V2V information is available. |
+| ACC time gap | 1.6 seconds. | Provides a larger following distance without V2V information. |
+| Proportional distance controller | Uses distance error and relative speed. | Keeps the controller understandable and testable. |
+| Front acceleration term | Included in CACC. | Allows the follower to use additional information from the front truck. |
+| Acceleration limits | +2 m/s² and -6 m/s². | Restricts acceleration and braking commands. |
+| Communication fallback | Switch to ACC after 300 ms without a new valid message. | Allows continued operation using radar information. |
+| Radar failure response | Enter SafeStop. | Prevents normal driving without required distance information. |
+
+### 11.2 Design Limitations and Open Points
+
+The following points require further validation:
+
+1. **Minimum distance:** The 3 m constraint does not by itself guarantee that the actual distance will never fall below 3 m during sudden braking or failures.
+2. **Mode transition:** Switching from a 0.8-second to a 1.6-second time gap can cause a sudden change in desired distance.
+3. **Sensor data age:** Delayed or outdated radar information can affect the controller's response.
+4. **Controller gains:** The selected gains require further validation through simulation.
+5. **Braking delay:** The current design does not fully model real braking and actuation delays.
+6. **String stability:** The controller design alone does not prove that disturbances will not amplify from one truck to another. This requires separate testing.
+
+These limitations should be considered during later implementation and validation activities.
