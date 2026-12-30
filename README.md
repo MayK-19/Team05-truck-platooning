@@ -65,7 +65,7 @@ This diagram describes how a new truck requests permission to join an existing p
 
 ## 5. Activity Diagram – Emergency Braking
 
-**File:** `[activity_emergency.drawio](https://raw.githubusercontent.com/MayK-19/Team05-truck-platooning/24b0d6370680c39014562e9cb8ce8779581cbb03/3.%20docs/diagrams/Activity_Emergency.svg)`
+**File:** `[State Machine Diagram](state_machine.drawio)
 
 This diagram describes the behaviour of a follower truck when an emergency braking notification is received.
 
