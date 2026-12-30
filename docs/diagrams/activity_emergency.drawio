@@ -1,0 +1,140 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="activity" name="act - emergency braking: follower response">
+    <mxGraphModel dx="1200" dy="850" grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1200" pageHeight="850" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="act - emergency braking: follower response" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=26;fontColor=#222222;strokeColor=#6c8ebf;fillColor=#dae8fc;strokeWidth=2;shape=rectangle;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="48" y="20" width="1120" height="33" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Existing DDS cycle plus the marked, planned R14 emergency branch. Current SafeStop takes priority; the emergency message is not implemented yet." style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=14;fontColor=#222222;strokeColor=#6c8ebf;fillColor=#dae8fc;strokeWidth=2;shape=rectangle;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="48" y="57" width="1120" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="initial" value="" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=16;fontColor=#222222;strokeColor=#6c8ebf;fillColor=#dae8fc;strokeWidth=2;shape=ellipse;fillColor=#222222;strokeColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="493" y="96" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="read" value="Take WirelessMsg; require valid_data,&lt;br&gt;truck_id = id - 1 and a higher seq" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=14;fontColor=#222222;strokeColor=#6c8ebf;fillColor=#dae8fc;strokeWidth=2;rounded=1;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="335" y="130" width="335" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="mode" value="connected = link_update(link, front_seq)&lt;br&gt;Three missed cycles -&amp;gt; ACC" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=14;fontColor=#222222;strokeColor=#82b366;fillColor=#d5e8d4;strokeWidth=2;rounded=1;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="335" y="196" width="335" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="sensors" value="Take RoadState from id - 1;&lt;br&gt;update front.position / front.speed" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=14;fontColor=#222222;strokeColor=#6c8ebf;fillColor=#dae8fc;strokeWidth=2;rounded=1;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="335" y="255" width="335" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="radarcheck" value="Update radar_missed from got_radar;&lt;br&gt;if &amp;gt;= 3: safe_stop = 1 (latched)" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=14;fontColor=#222222;strokeColor=#6c8ebf;fillColor=#dae8fc;strokeWidth=2;rounded=1;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="335" y="321" width="335" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="healthy" value="safe_stop&lt;br&gt;== 1?" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=14;fontColor=#222222;strokeColor=#d6b656;fillColor=#fff2cc;strokeWidth=2;shape=rhombus;" vertex="1" parent="1">
+          <mxGeometry x="448" y="399" width="110" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="safe" value="Set accel = MAX_BRAKE (-6 m/s²)&lt;br&gt;Current DDS SafeStop behaviour" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=14;fontColor=#222222;strokeColor=#b85450;fillColor=#f8cecc;strokeWidth=2;rounded=1;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="820" y="401" width="280" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="emergency" value="Emergency?&lt;br&gt;(planned)" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#222222;strokeColor=#d6b656;fillColor=#fff2cc;strokeWidth=2;shape=rhombus;" vertex="1" parent="1">
+          <mxGeometry x="440" y="486" width="126" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="normal" value="Controller: normal following demand&lt;br&gt;CACC / ACC according to connected" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=14;fontColor=#222222;strokeColor=#82b366;fillColor=#d5e8d4;strokeWidth=2;rounded=1;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="65" y="578" width="335" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="urgent" value="EmergencyHandler: braking demand&lt;br&gt;EmergencyBrake event (planned)" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=14;fontColor=#222222;strokeColor=#d6b656;fillColor=#fff2cc;strokeWidth=2;rounded=1;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="595" y="578" width="335" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="merge" value="" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=16;fontColor=#222222;strokeColor=#d6b656;fillColor=#fff2cc;strokeWidth=2;shape=rhombus;" vertex="1" parent="1">
+          <mxGeometry x="486" y="650" width="34" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="limit" value="Bound demand to [-6, +2] m/s²" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=14;fontColor=#222222;strokeColor=#6c8ebf;fillColor=#dae8fc;strokeWidth=2;rounded=1;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="335" y="690" width="335" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="applymerge" value="" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=16;fontColor=#222222;strokeColor=#d6b656;fillColor=#fff2cc;strokeWidth=2;shape=rhombus;" vertex="1" parent="1">
+          <mxGeometry x="486" y="739" width="34" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="apply" value="move_truck(); publish RoadState;&lt;br&gt;WirelessMsg only when link enabled" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=14;fontColor=#222222;strokeColor=#6c8ebf;fillColor=#dae8fc;strokeWidth=2;rounded=1;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="335" y="772" width="335" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="final" value="" style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=16;fontColor=#222222;strokeColor=#6c8ebf;fillColor=#dae8fc;strokeWidth=2;shape=doubleEllipse;fillColor=#222222;strokeColor=#222222;" vertex="1" parent="1">
+          <mxGeometry x="491" y="824" width="24" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="note1" value="Driving loop only.&lt;br&gt;DDS startup/discovery is separate.&lt;br&gt;&lt;br&gt;WirelessMsg loss alone: ACC.&lt;br&gt;RoadState loss: latched SafeStop.&lt;br&gt;Both use local cycle counters,&lt;br&gt;not DDS Deadline callbacks." style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=14;fontColor=#222222;strokeColor=#6c8ebf;fillColor=#dae8fc;strokeWidth=2;shape=rectangle;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="110" width="250" height="184" as="geometry" />
+        </mxCell>
+        <mxCell id="note2" value="PLANNED (R14): EmergencyBrake is not&lt;br&gt;in the IDL or executable logic yet.&lt;br&gt;Define its read/validation, accepted&lt;br&gt;sources, braking profile and reset rule.&lt;br&gt;Until then, the current path goes&lt;br&gt;from safe_stop = 0 to normal control.&lt;br&gt;&lt;br&gt;A normal WirelessMsg must not clear&lt;br&gt;the latched safe_stop flag." style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=14;fontColor=#222222;strokeColor=#6c8ebf;fillColor=#dae8fc;strokeWidth=2;shape=rectangle;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="790" y="109" width="343" height="213" as="geometry" />
+        </mxCell>
+        <mxCell id="note3" value="KEEP_LAST(1) is not an age guarantee.&lt;br&gt;RoadState has no seq/timestamp.&lt;br&gt;SafeStop has no recovery reset in code." style="html=1;whiteSpace=wrap;fontFamily=Helvetica;fontSize=13;fontColor=#222222;strokeColor=#6c8ebf;fillColor=#dae8fc;strokeWidth=2;shape=rectangle;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="790" y="672" width="330" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" value="" style="html=1;rounded=0;strokeColor=#666666;fontSize=13;fontColor=#222222;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;endArrow=block;endFill=1;" edge="1" parent="1" source="initial" target="read">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="" style="html=1;rounded=0;strokeColor=#666666;fontSize=13;fontColor=#222222;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;endArrow=block;endFill=1;" edge="1" parent="1" source="read" target="mode">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="" style="html=1;rounded=0;strokeColor=#666666;fontSize=13;fontColor=#222222;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;endArrow=block;endFill=1;" edge="1" parent="1" source="mode" target="sensors">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="" style="html=1;rounded=0;strokeColor=#666666;fontSize=13;fontColor=#222222;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;endArrow=block;endFill=1;" edge="1" parent="1" source="sensors" target="radarcheck">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="" style="html=1;rounded=0;strokeColor=#666666;fontSize=13;fontColor=#222222;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;endArrow=block;endFill=1;" edge="1" parent="1" source="radarcheck" target="healthy">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="" style="html=1;rounded=0;strokeColor=#666666;fontSize=13;fontColor=#222222;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;endArrow=block;endFill=1;" edge="1" parent="1" source="merge" target="limit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="" style="html=1;rounded=0;strokeColor=#666666;fontSize=13;fontColor=#222222;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;endArrow=block;endFill=1;" edge="1" parent="1" source="limit" target="applymerge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="" style="html=1;rounded=0;strokeColor=#666666;fontSize=13;fontColor=#222222;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;endArrow=block;endFill=1;" edge="1" parent="1" source="applymerge" target="apply">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="" style="html=1;rounded=0;strokeColor=#666666;fontSize=13;fontColor=#222222;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;endArrow=block;endFill=1;" edge="1" parent="1" source="apply" target="final">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" value="[no]" style="html=1;rounded=0;strokeColor=#666666;fontSize=13;fontColor=#222222;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1.0;exitPerimeter=0;entryX=0.5;entryY=0.0;entryPerimeter=0;endArrow=block;endFill=1;" edge="1" parent="1" source="healthy" target="emergency">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="[yes]" style="html=1;rounded=0;strokeColor=#666666;fontSize=13;fontColor=#222222;labelBackgroundColor=#ffffff;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;endArrow=block;endFill=1;" edge="1" parent="1" source="healthy" target="safe">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" value="" style="html=1;rounded=0;strokeColor=#666666;fontSize=13;fontColor=#222222;labelBackgroundColor=#ffffff;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=1.0;entryY=0.5;entryPerimeter=0;endArrow=block;endFill=1;" edge="1" parent="1" source="safe" target="applymerge">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1150" y="429" />
+              <mxPoint x="1150" y="750" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" value="[no]" style="html=1;rounded=0;strokeColor=#666666;fontSize=13;fontColor=#222222;labelBackgroundColor=#ffffff;exitX=0.0;exitY=0.5;exitPerimeter=0;entryX=0.49850746268656715;entryY=0.0;entryPerimeter=0;endArrow=block;endFill=1;" edge="1" parent="1" source="emergency" target="normal">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="232" y="516" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e13" value="[yes]" style="html=1;rounded=0;strokeColor=#666666;fontSize=13;fontColor=#222222;labelBackgroundColor=#ffffff;exitX=1.0;exitY=0.5;exitPerimeter=0;entryX=0.49850746268656715;entryY=0.0;entryPerimeter=0;endArrow=block;endFill=1;" edge="1" parent="1" source="emergency" target="urgent">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="762" y="516" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e14" value="" style="html=1;rounded=0;strokeColor=#666666;fontSize=13;fontColor=#222222;labelBackgroundColor=#ffffff;exitX=0.49850746268656715;exitY=1.0;exitPerimeter=0;entryX=0.0;entryY=0.5;entryPerimeter=0;endArrow=block;endFill=1;" edge="1" parent="1" source="normal" target="merge">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="232" y="663" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e15" value="" style="html=1;rounded=0;strokeColor=#666666;fontSize=13;fontColor=#222222;labelBackgroundColor=#ffffff;exitX=0.49850746268656715;exitY=1.0;exitPerimeter=0;entryX=1.0;entryY=0.5;entryPerimeter=0;endArrow=block;endFill=1;" edge="1" parent="1" source="urgent" target="merge">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="762" y="663" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

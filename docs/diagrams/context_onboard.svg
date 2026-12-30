@@ -1,0 +1,88 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850" role="img" font-family="Helvetica, Arial, sans-serif" aria-labelledby="title desc">
+  <title id="title">Context - follower truck system</title>
+  <desc id="desc">Aligned with test a1b2e25: a follower system and its environment. Normal DDS data exchange is implemented; membership and emergency events remain planned.</desc>
+  <rect width="1200" height="850" fill="white" />
+  <text x="48" y="42" fill="#222222" font-size="25" text-anchor="start">
+    <tspan x="48" y="42.0">Context - follower truck system</tspan>
+  </text>
+  <text x="48" y="72" fill="#222222" font-size="14" text-anchor="start">
+    <tspan x="48" y="72.0">Aligned with test a1b2e25: a follower system and its environment. Normal DDS data exchange is implemented; membership and emergency events remain planned.</tspan>
+  </text>
+  <polyline points="600,185 600,260" fill="none" stroke="#666666" stroke-width="1.8" stroke-linejoin="round" />
+  <polygon points="600,260 596.0853101929989,251.8959760788259 603.9146898070011,251.8959760788259" fill="#666666" />
+  <rect x="568.65" y="202.5" width="62.7" height="17" fill="white" />
+  <text x="600.0" y="215.5" fill="#222222" font-size="12" text-anchor="middle">
+    <tspan x="600.0" y="215.5">RoadState</tspan>
+  </text>
+  <polyline points="265,310 390,310" fill="none" stroke="#666666" stroke-width="1.8" stroke-linejoin="round" />
+  <polygon points="390,310 381.8959760788259,313.9146898070011 381.8959760788259,306.0853101929989" fill="#666666" />
+  <rect x="290.168" y="290.0" width="74.664" height="17" fill="white" />
+  <text x="327.5" y="303.0" fill="#222222" font-size="12" text-anchor="middle">
+    <tspan x="327.5" y="303.0">WirelessMsg</tspan>
+  </text>
+  <polyline points="810,310 935,310" fill="none" stroke="#666666" stroke-width="1.8" stroke-linejoin="round" />
+  <polygon points="935,310 926.8959760788259,313.9146898070011 926.8959760788259,306.0853101929989" fill="#666666" />
+  <rect x="826.15" y="290.0" width="92.7" height="17" fill="white" />
+  <text x="872.5" y="303.0" fill="#222222" font-size="12" text-anchor="middle">
+    <tspan x="872.5" y="303.0">both DDS topics</tspan>
+  </text>
+  <polyline points="935,585 865,585 865,452 810,452" fill="none" stroke="#666666" stroke-width="1.8" stroke-linejoin="round" />
+  <polygon points="810,452 818.1040239211741,448.0853101929989 818.1040239211741,455.9146898070011" fill="#666666" />
+  <polygon points="935,585 926.8959760788259,588.9146898070011 926.8959760788259,581.0853101929989" fill="#666666" />
+  <polyline points="600,505 600,660" fill="none" stroke="#666666" stroke-width="1.8" stroke-linejoin="round" />
+  <polygon points="600,660 596.0853101929989,651.8959760788259 603.9146898070011,651.8959760788259" fill="#666666" />
+  <polygon points="600,505 603.9146898070011,513.1040239211741 596.0853101929989,513.1040239211741" fill="#666666" />
+  <rect x="489.618" y="562.5" width="220.764" height="17" fill="white" />
+  <text x="600.0" y="575.5" fill="#222222" font-size="12" text-anchor="middle">
+    <tspan x="600.0" y="575.5">longitudinal command / motion feedback</tspan>
+  </text>
+  <rect x="390" y="260" width="420" height="245" rx="0" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.8" />
+  <text x="600.0" y="322.745" fill="#222222" font-size="19" text-anchor="middle">
+    <tspan x="600.0" y="322.745">«block»</tspan>
+    <tspan x="600.0" y="344.975">FollowerTruckPlatooningSystem</tspan>
+    <tspan x="600.0" y="367.205" />
+    <tspan x="600.0" y="389.435">Radio, radar proxy, own-speed input,</tspan>
+    <tspan x="600.0" y="411.66499999999996">control and longitudinal actuation</tspan>
+    <tspan x="600.0" y="433.895" />
+    <tspan x="600.0" y="456.125">DDS: WirelessMsg + RoadState</tspan>
+  </text>
+  <rect x="30" y="265" width="235" height="95" rx="7" fill="#f5f5f5" stroke="#666666" stroke-width="1.8" />
+  <text x="147.5" y="299.62" fill="#222222" font-size="16" text-anchor="middle">
+    <tspan x="147.5" y="299.62">External: truck in front</tspan>
+    <tspan x="147.5" y="318.34000000000003">WirelessMsg publisher</tspan>
+    <tspan x="147.5" y="337.06">truck_id = own id - 1</tspan>
+  </text>
+  <rect x="935" y="265" width="235" height="95" rx="7" fill="#f5f5f5" stroke="#666666" stroke-width="1.8" />
+  <text x="1052.5" y="299.62" fill="#222222" font-size="16" text-anchor="middle">
+    <tspan x="1052.5" y="299.62">External: truck behind</tspan>
+    <tspan x="1052.5" y="318.34000000000003">Consumes this truck's</tspan>
+    <tspan x="1052.5" y="337.06">WirelessMsg / RoadState</tspan>
+  </text>
+  <rect x="935" y="535" width="235" height="100" rx="7" fill="#f5f5f5" stroke="#666666" stroke-width="1.8" />
+  <text x="1052.5" y="562.76" fill="#222222" font-size="16" text-anchor="middle">
+    <tspan x="1052.5" y="562.76">«external»</tspan>
+    <tspan x="1052.5" y="581.48">LeaderTruckSystem</tspan>
+    <tspan x="1052.5" y="600.2">Membership / emergency</tspan>
+    <tspan x="1052.5" y="618.92">coordination</tspan>
+  </text>
+  <rect x="390" y="100" width="420" height="85" rx="7" fill="#f5f5f5" stroke="#666666" stroke-width="1.8" />
+  <text x="600.0" y="138.98" fill="#222222" font-size="16" text-anchor="middle">
+    <tspan x="600.0" y="138.98">External: simulated radar data source</tspan>
+    <tspan x="600.0" y="157.7">RoadState from the preceding truck process</tspan>
+  </text>
+  <rect x="390" y="660" width="420" height="85" rx="7" fill="#f5f5f5" stroke="#666666" stroke-width="1.8" />
+  <text x="600.0" y="698.98" fill="#222222" font-size="16" text-anchor="middle">
+    <tspan x="600.0" y="698.98">External domain: vehicle / road dynamics</tspan>
+    <tspan x="600.0" y="717.7">Locally represented by Truck state and move_truck()</tspan>
+  </text>
+  <text x="48" y="554.15" fill="#222222" font-size="15" text-anchor="start">
+    <tspan x="48" y="554.15">Simulation coupling:</tspan>
+    <tspan x="48" y="571.6999999999999">WirelessMsg and RoadState come</tspan>
+    <tspan x="48" y="589.25">from the same preceding process.</tspan>
+    <tspan x="48" y="606.8">A crash can stop both streams.</tspan>
+  </text>
+  <text x="56" y="807.6099999999999" fill="#222222" font-size="14" text-anchor="start">
+    <tspan x="56" y="807.6099999999999">Two roles above may be the same process. RoadState is a simulation proxy, not a radio-independent radar. Emergency routing to all trucks remains planned.</tspan>
+  </text>
+</svg>
