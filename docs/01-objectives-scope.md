@@ -81,7 +81,7 @@ A criterion is **met** only when a recorded run or document on `main` shows it, 
 | SC1 | Platoons of 2, 3, 4 and 5 trucks complete S1. Each follower follows the truck directly in front without driver input. | R1, R2 | #40 | – |
 | SC2 | In steady driving, each follower holds the target gap of 5 m + time gap × own speed within the tolerance. | R3 | #30, #44 | **Open:** tolerance, settling time, final time gaps (test start: 0.8 s CACC, 1.6 s ACC) |
 | SC3 | The gap between every pair of neighbouring trucks is at least 3 m at every simulation step of S1 to S9. | R4 | #30, #40 | **Open:** start speeds and gaps per scenario |
-| SC4 | With radar available, a follower changes to ACC once 300 ms have passed without a new valid message, and returns to CACC with the next valid one. | R7 | #30, #32 | **Open:** allowed delay after 300 ms. Proposal: one control cycle (100 ms) |
+| SC4 | With radar available, a follower changes to ACC once 300 ms have passed without a new valid message, and returns to CACC with the next valid one. | R7 | #30, #32 | **Open:** allowed delay after 300 ms. Proposal: at most 100 ms, so ACC starts 300 to 400 ms after the last valid message. Messages are checked once per 100 ms cycle, so a shorter delay cannot be guaranteed. |
 | SC5 | Repeated, older and wrong-sender messages change neither the control input nor the timeout. | R6 | #30, #32 | – |
 | SC6 | After radar loss is detected, the follower enters SafeStop and brakes to standstill, with and without wireless messages. | R12 | #32 | **Open:** maximum detection time |
 | SC7 | With five trucks in S9, the largest gap error does not grow from one follower to the next. | R13 | #35 | – |
